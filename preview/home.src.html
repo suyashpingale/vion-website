@@ -78,8 +78,8 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 
 /* the band, with leader-line annotations */
 .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
-.tw{position:relative;width:min(100%,clamp(560px,38vw,760px));flex:1;min-height:0;display:grid;place-items:center}
-.bb{position:relative;height:92%;aspect-ratio:901/1087;max-width:64%}
+.tw{position:relative;width:min(100%,clamp(560px,38vw,760px));flex:none;height:82%;min-height:0;display:grid;place-items:center}
+.bb{cursor:pointer;position:relative;height:92%;aspect-ratio:901/1087;max-width:64%}
 .obj{position:absolute;inset:0;transform-origin:50% 50%;opacity:0;will-change:transform}
 .obj img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 40px 44px rgba(13,13,13,.22))}
 .glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));mix-blend-mode:screen;opacity:.25;animation:read 3.4s infinite;pointer-events:none}
@@ -87,7 +87,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .glow.g2{left:59.4%;top:49.2%;width:10.4%;height:2.8%;animation-delay:.35s}
 .glow.g3{left:61.6%;top:56%;width:6.8%;height:2.6%;animation-delay:.7s}
 @keyframes read{0%,100%{opacity:.15}20%,42%{opacity:1}62%{opacity:.3}}
-.floor{position:absolute;left:18%;right:18%;bottom:-3%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(13,13,13,.24),transparent);filter:blur(7px);opacity:0;transition:opacity 1s}
+.floor{position:absolute;left:20%;right:20%;bottom:2%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(13,13,13,.24),transparent);filter:blur(7px);opacity:0;transition:opacity 1s}
 #ann{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
 #ann path{fill:none;stroke:var(--graphite);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
 #ann circle{fill:var(--maroon);opacity:0;transition:opacity .4s}
@@ -99,7 +99,10 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .lab b{font-weight:700}
 
 .tw.on .lab{opacity:1}
-.what{margin:clamp(6px,1.2vh,14px) 0 0;max-width:24em;text-wrap:balance;text-align:center;font:italic 300 clamp(17px,1.3vw,23px)/1.35 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+#ann path{transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
+.lab{transition:opacity .35s .25s}
+.tw:not(.on) .lab{transition:opacity .2s}
+.what{position:relative;z-index:2;margin:calc(-1*clamp(4px,1vh,12px)) 0 0;max-width:26em;text-wrap:balance;text-align:center;font:italic 400 clamp(15px,1.08vw,19px)/1.4 var(--sans);letter-spacing:-.01em;color:#161616}
 .what b{font-weight:700}
 
 /* proof */
@@ -289,13 +292,17 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
       else if(t<3){const k=ease((t-1.5)/1.5);th=BASE-18*(1-k);s=.95+.05*k;op=Math.min(1,(t-1.5)/.9);dy=10*(1-k);}
       else{const u=t-3;th=BASE+5*Math.sin(u*2*Math.PI/9);dy=-7*Math.sin(u*2*Math.PI/6);}
       obj.style.opacity=op; floor.style.opacity=op; place(th,dy,s);
-      if(!on&&t>2.8){on=true;showLines();}
       requestAnimationFrame(frame);
     };
-    if(still){ obj.style.opacity=1; floor.style.opacity=1; showLines(); new ResizeObserver(()=>place(BASE,0,1)).observe(tw); }
+    if(still){ obj.style.opacity=1; floor.style.opacity=1; new ResizeObserver(()=>place(BASE,0,1)).observe(tw); }
     else requestAnimationFrame(frame);
   };
   window.__vion.flat();
+  /* features appear only while the pointer is on the band (tap on touch screens) */
+  const hide=()=>{ ann.classList.remove('on'); tw.classList.remove('on'); };
+  bb.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') showLines(); });
+  bb.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hide(); });
+  bb.addEventListener('click',()=>{ tw.classList.contains('on')?hide():showLines(); });
 
   /* ---- screen two: drift chart ---- */
   const K=[3.80,3.82,3.79,3.76,3.78,3.75,3.80,3.87,3.78,3.77,3.83,3.82,3.81,3.76,3.85,3.99,4.00,4.15,4.18,4.31,4.39,4.57,4.63,4.81];
