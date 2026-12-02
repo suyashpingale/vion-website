@@ -37,9 +37,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--maroon);outline-off
 /* navigation bar */
 .bar{position:sticky;top:0;z-index:50;background:rgba(251,251,250,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(184,184,184,.55)}
 nav{display:flex;align-items:center;gap:clamp(24px,3vw,48px);min-height:96px}
-.brand{display:flex;align-items:center;gap:16px;margin-right:auto}
-.brand svg{width:48px;height:auto}
-.brand span{font:700 40px/1 var(--sans);letter-spacing:.04em;color:var(--black)}
+.brand{display:flex;align-items:flex-end;gap:3px;margin-right:auto}
+.brand svg{width:31px;height:auto;margin-bottom:0}
+.brand span{font:700 41px/.72 var(--sans);letter-spacing:.03em;color:var(--black)}
 .links{display:flex;gap:clamp(22px,2.4vw,44px);font-size:17.5px;color:#2b2b2b}
 .links a{position:relative;padding-block:8px}
 .links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--maroon);transition:right .3s}
@@ -54,7 +54,7 @@ nav{display:flex;align-items:center;gap:clamp(24px,3vw,48px);min-height:96px}
   background:radial-gradient(40% 70% at 76% 46%,#ffffff 0%,rgba(255,255,255,0) 72%),var(--paper)}
 .hgrid{height:100%;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,3vw,64px);padding-block:clamp(22px,4vh,52px) clamp(18px,3vh,36px)}
 .left{align-self:center;display:flex;flex-direction:column;min-height:0}
-.below{margin-top:clamp(36px,6.5vh,76px)}
+.below{margin-top:clamp(72px,17vh,210px)}
 h1{font:300 clamp(44px,4.65vw,98px)/1.05 var(--sans);letter-spacing:-.01em;margin:0;color:var(--ink);text-wrap:pretty}
 h1 b{font-weight:800}
 h1 em{font-style:normal;color:var(--maroon)}
@@ -102,8 +102,8 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 #ann path{transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
 .lab{transition:opacity .35s .25s}
 .tw:not(.on) .lab{transition:opacity .2s}
-.what{position:relative;z-index:2;margin:calc(-1*clamp(4px,1vh,12px)) 0 0;max-width:26em;text-wrap:balance;text-align:center;font:italic 400 clamp(15px,1.08vw,19px)/1.4 var(--sans);letter-spacing:-.01em;color:#161616}
-.what b{font-weight:700}
+.what{position:relative;z-index:2;margin:calc(-1*clamp(4px,1vh,12px)) 0 0;max-width:26em;text-wrap:balance;text-align:center;font:italic 500 clamp(15px,1.08vw,19px)/1.4 var(--sans);letter-spacing:-.01em;color:#161616}
+.what b{font-weight:800}
 
 /* proof */
 .proof{background:var(--black);color:var(--paper)}
@@ -134,7 +134,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   .stage{transform:none}
   :root{--nav:73px}
   .links,.talk{display:none}.menu{display:inline-block}
-  nav{min-height:72px}.brand svg{width:36px}.brand span{font-size:28px}
+  nav{min-height:72px}.brand svg{width:22px}.brand span{font-size:29px}
   .hero{height:auto;min-height:0}
   .hgrid{grid-template-columns:1fr;height:auto}
   .tw{height:min(70vh,560px);flex:none}
@@ -162,7 +162,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
     <nav aria-label="Main">
       <a class="brand" href="#" aria-label="VION home">
         <svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103" fill="#0D0D0D"/></svg>
-        <span>VION</span>
+        <span aria-hidden="true">ION</span>
       </a>
       <div class="links">
         <a class="cur" href="#" aria-current="page">Home</a><a href="#science">Science</a><a href="#technology">Technology</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#vision">Vision</a><a href="#press">Press</a>
