@@ -118,7 +118,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 @keyframes ping{70%{box-shadow:0 0 0 11px rgba(95,174,156,0)}100%{box-shadow:0 0 0 0 rgba(95,174,156,0)}}
 
 /* the problem: one person's year, scroll-driven */
-.prob{position:relative;height:320vh;background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
+.prob{position:relative;height:280vh;background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
 .pin{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.62fr);gap:clamp(28px,4vw,80px);align-items:center;padding-block:clamp(24px,5vh,56px)}
 .prob h2{font:300 clamp(34px,3.3vw,64px)/1.06 var(--sans);letter-spacing:-.022em;margin:0;color:var(--ink);text-wrap:balance}
 .prob h2 b{font-weight:800}
@@ -128,13 +128,9 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .beat.on{opacity:1}.beat.on::before{background:var(--maroon)}
 .beat b{display:block;font:700 clamp(17px,1.25vw,21px)/1.25 var(--sans);color:var(--ink)}
 .beat span{display:block;margin-top:3px;font-size:clamp(14.5px,1vw,16.5px);line-height:1.5;color:#4a4a4a}
-.lens{display:inline-flex;margin-top:clamp(24px,4.5vh,44px);padding:4px;border-radius:999px;background:#fff;border:1px solid rgba(184,184,184,.7);box-shadow:0 10px 24px -20px rgba(13,13,13,.3)}
-.lens button{font:500 15px/1 var(--sans);border:0;background:none;color:#4a4a4a;padding:12px 18px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s;min-height:44px}
-.lens button[aria-pressed="true"]{background:var(--graphite);color:var(--paper)}
-.lens button.you[aria-pressed="true"]{background:var(--maroon)}
-.yfig{position:relative;height:min(100%,640px);min-height:340px}
+.yfig{position:relative;height:min(62%,460px);min-height:280px}
 .yfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.yfig svg text{font-family:var(--mono)}
+.yfig svg text{font-family:var(--sans)}
 .ycap{position:absolute;left:0;right:0;bottom:-6px;transform:translateY(100%);padding-top:10px;font:12.5px/1.4 var(--mono);color:var(--ion);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 
 @media(max-width:1400px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cell{border-bottom:1px solid rgba(243,243,241,.12)}}
@@ -161,7 +157,6 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   #ann,.lab{display:none}
   .grid{grid-template-columns:1fr}
   .yfig{height:320px}
-  .lens button{font-size:13.5px;padding:10px 13px}
 }
 @media(prefers-reduced-motion:reduce){
   h1 .w,.rise{animation:none;opacity:1;transform:none}
@@ -239,18 +234,14 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
     <div>
       <h2><b>One test a year.</b> 364 days nobody sees.</h2>
       <ol class="beats">
-        <li class="beat on"><b>Tested once a year</b><span>A blood test captures a single day, and the report says normal.</span></li>
-        <li class="beat"><b>Read against everyone</b><span>Results are compared with population ranges, so a person can change a lot and still read normal.</span></li>
-        <li class="beat"><b>Blind in between</b><span>Nothing measures the months in between, so change surfaces at the next test, or later.</span></li>
+        <li class="beat on"><b>Tested once a year</b><span>One day is measured. The report says normal, and the line keeps moving.</span></li>
+        <li class="beat"><b>Read against everyone</b><span>A wide "normal" range hides real change. Against your own normal, it shows.</span></li>
+        <li class="beat"><b>Blind in between</b><span>Nothing watches the months in between. VION does, and flags the change.</span></li>
       </ol>
-      <div class="lens" role="group" aria-label="Compare this person's readings">
-        <button type="button" class="all" aria-pressed="true">Compared with everyone</button>
-        <button type="button" class="you" aria-pressed="false">Compared with you</button>
-      </div>
     </div>
-    <div class="yfig" id="yfig" role="img" aria-label="Illustration of one person's potassium over a year. One blood test in January reads normal. Over the following months potassium drifts upward but stays inside the population range of 3.5 to 5.1 mmol/L. Measured against the person's own range, the drift is flagged in October, three months before the next blood test.">
-      <svg id="ysvg"></svg>
-      <div class="ycap"><span>Illustrative · one person · potassium across a year</span><span>Population range 3.5–5.1 mmol/L</span></div>
+    <div class="yfig" id="yfig" role="img" aria-label="Illustration: one smooth line climbs slowly across a year but stays inside the grey band marked normal. A narrow maroon band marked your normal then appears around where the line started; when the line leaves it, an amber dot marks the drift."><svg id="ysvg"></svg>
+      <div class="ycap"><span>Illustrative · one person over a year</span></div>
+    </div>
     </div>
   </div>
 </section>
@@ -325,95 +316,56 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   bb.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hide(); });
   bb.addEventListener('click',()=>{ tw.classList.contains('on')?hide():showLines(); });
 
-  /* ---- the problem: one person's year, drawn as you scroll ---- */
+  /* ---- the problem: one line, one band ---- */
   {
     const sec=document.getElementById('problem'), fig=document.getElementById('yfig'), svg=document.getElementById('ysvg');
-    const beats=[...sec.querySelectorAll('.beat')], bAll=sec.querySelector('.lens .all'), bYou=sec.querySelector('.lens .you');
-    let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-    const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
-    const N=365, TEST=20, D=[];
-    for(let d=0;d<N;d++){ const dr=d>140?0.95*Math.pow((d-140)/224,1.6):0; D.push(3.8+dr+gauss()*.045); }
-    const S=D.map((_,i)=>{let a=0,n=0;for(let j=Math.max(0,i-3);j<=Math.min(N-1,i+3);j++){a+=D[j];n++;}return a/n;});
-    const UP=4.33, DN=3.42, POP=[3.5,5.1], YMIN=3.25, YMAX=5.35;
-    const FLAG=S.findIndex((v,i)=>i>TEST&&v>UP);
-    const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const mon=d=>MON[Math.min(11,Math.floor(d/30.42))];
-    const MONTH_FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const ahead=Math.round((N+TEST-FLAG)/30.42);
-    let p=0, lens='all', touched=false;
-    const setLens=l=>{ lens=l; bAll.setAttribute('aria-pressed',l==='all'); bYou.setAttribute('aria-pressed',l==='you'); draw(); };
-    bAll.addEventListener('click',()=>{touched=true;setLens('all');});
-    bYou.addEventListener('click',()=>{touched=true;setLens('you');});
-
+    const beats=[...sec.querySelectorAll('.beat')];
+    /* a calm line: flat, then a slow climb that never leaves "normal" */
+    const f=t=>.30+.40*Math.pow(Math.max(0,(t-.32)/.68),1.7);   // 0..1 within the strip
+    const BAND=[.12,.92], MINE=[.20,.40], EXIT=(()=>{for(let t=0;t<=1;t+=.002) if(f(t)>MINE[1]) return t; return 1;})();
+    const sm=(a,b,v)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
+    let p=0;
     const draw=()=>{
-      const W=fig.clientWidth,H=fig.clientHeight, nar=W<620;
-      const L=nar?34:56, R=nar?10:20, T=nar?44:56, B=34;
-      const x=d=>L+(W-L-R)*(d/(N-1)), y=v=>T+(H-T-B)*(1-(v-YMIN)/(YMAX-YMIN));
-      const shown=Math.round(Math.min(1,Math.max(0,(p-.14)/.56))*N);
-      const you=lens==='you';
+      const W=fig.clientWidth,H=fig.clientHeight, nar=W<620, L=nar?2:8, R=nar?70:120, T=10, B=10;
+      const x=t=>L+(W-L-R)*t, y=v=>T+(H-T-B)*(1-v);
+      const draw1=sm(.04,.46,p), mine=sm(.50,.66,p), flag=sm(.72,.80,p);
       let s='';
-      /* population range */
-      s+=`<rect x="${L}" y="${y(POP[1])}" width="${W-L-R}" height="${y(POP[0])-y(POP[1])}" fill="rgba(217,214,209,.5)" stroke="#B8B8B8" stroke-dasharray="4 5"/>`;
-      s+=`<text x="${L+12}" y="${y(POP[1])+20}" fill="#5C6B73" font-size="${nar?11:12.5}">population range · reads "normal"</text>`;
-      /* the person's own range */
-      s+=`<g style="transition:opacity .5s" opacity="${you?1:0}"><rect x="${L}" y="${y(UP)}" width="${W-L-R}" height="${y(DN)-y(UP)}" fill="rgba(110,15,18,.08)" stroke="rgba(110,15,18,.5)"/>
-          <text x="${L+12}" y="${y(DN)-10}" fill="#6E0F12" font-size="${nar?11:12.5}">this person's own range</text></g>`;
-      /* y ticks */
-      for(const t of (nar?[3.5,4.5]:[3.5,4.0,4.5,5.0])) s+=`<text x="${L-10}" y="${y(t)+4}" text-anchor="end" fill="#5C6B73" font-size="11.5">${t.toFixed(1)}</text>`;
-      /* months */
-      MON.forEach((m,i)=>{ if(nar&&i%2) return; const xx=x(i*30.42+15); s+=`<text x="${xx}" y="${H-8}" text-anchor="middle" fill="#5C6B73" font-size="11.5">${m}</text>`; });
-      /* unseen stretch */
-      const uo=you?0:Math.max(0,Math.min(1,(p-.03)/.1));
-      s+=`<g opacity="${uo}"><line x1="${x(TEST)+10}" x2="${x(N-1)}" y1="${T-18}" y2="${T-18}" stroke="#1E1E1E" stroke-width="1"/>
-          <line x1="${x(N-1)}" x2="${x(N-1)}" y1="${T-24}" y2="${T-12}" stroke="#1E1E1E"/>
-          <text x="${(x(TEST)+x(N-1))/2}" y="${T-26}" text-anchor="middle" fill="#1E1E1E" font-size="${nar?11.5:13}" font-weight="500">364 days with no data</text></g>`;
-      /* the year's chemistry */
-      if(shown>1){
-        const pts=S.slice(0,shown).map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1));
-        if(!you){
-          s+=`<path d="M${pts.join(' L')}" fill="none" stroke="#1E1E1E" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>`;
-          if(shown>200) s+=`<text x="${x(shown-1)-8}" y="${y(S[shown-1])-14}" text-anchor="end" fill="#5C6B73" font-size="12">happening, but unmeasured</text>`;
-        } else {
-          const cut=Math.min(shown,FLAG);
-          s+=`<path d="M${pts.slice(0,cut).join(' L')}" fill="none" stroke="#1E1E1E" stroke-width="1.9" stroke-linejoin="round"/>`;
-          if(shown>FLAG) s+=`<path d="M${pts.slice(FLAG-1).join(' L')}" fill="none" stroke="#A65A2E" stroke-width="2.4" stroke-linejoin="round"/>`;
-          for(let i=0;i<shown;i+=7) s+=`<circle cx="${x(i)}" cy="${y(D[i])}" r="1.7" fill="${i>=FLAG?'#A65A2E':'#1E1E1E'}" opacity=".55"/>`;
-        }
+      /* "normal": the population band */
+      s+=`<rect x="${L}" y="${y(BAND[1])}" width="${W-L-R}" height="${y(BAND[0])-y(BAND[1])}" rx="14" fill="rgba(217,214,209,.55)"/>`;
+      s+=`<text x="${W-R+16}" y="${y(BAND[1])+22}" fill="#5C6B73" font-size="${nar?13:16}" font-weight="500">normal</text>`;
+      /* "your normal": slides in around the start of the line */
+      if(mine>0){
+        const w=(W-L-R)*mine;
+        s+=`<rect x="${L}" y="${y(MINE[1])}" width="${w}" height="${y(MINE[0])-y(MINE[1])}" rx="10" fill="rgba(110,15,18,.10)" stroke="rgba(110,15,18,.55)"/>`;
+        s+=`<text x="${W-R+16}" y="${(y(MINE[1])+y(MINE[0]))/2+6}" fill="#6E0F12" font-size="${nar?13:16}" font-weight="600" opacity="${mine}">your normal</text>`;
       }
-      /* the one blood test */
-      s+=`<line x1="${x(TEST)}" x2="${x(TEST)}" y1="${T-6}" y2="${H-B}" stroke="#6E0F12" stroke-opacity=".35"/>
-          <circle cx="${x(TEST)}" cy="${y(S[TEST])}" r="${nar?6:7.5}" fill="#6E0F12"/>
-          <circle cx="${x(TEST)}" cy="${y(S[TEST])}" r="${nar?11:14}" fill="none" stroke="#6E0F12" stroke-opacity=".35"/>
-          <text x="${x(TEST)+14}" y="${y(S[TEST])+30}" fill="#6E0F12" font-size="${nar?11.5:13}" font-weight="500">blood test · reads normal</text>`;
-      /* the flag */
-      if(you && shown>FLAG){
-        const fx=x(FLAG), fy=y(S[FLAG]);
-        s+=`<line x1="${fx}" x2="${fx}" y1="${fy-14}" y2="${fy-(nar?46:70)}" stroke="#A65A2E"/>
-            <circle cx="${fx}" cy="${fy}" r="9" fill="none" stroke="#A65A2E" stroke-width="1.5">${still?'':'<animate attributeName="r" values="7;20;7" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite"/>'}</circle>
-            <text x="${fx-10}" y="${fy-(nar?52:92)}" text-anchor="end" fill="#A65A2E" font-size="${nar?12:14.5}" font-weight="500">VION flags it in ${MONTH_FULL[Math.floor(FLAG/30.42)]}</text>
-            ${nar?'':`<text x="${fx-10}" y="${fy-72}" text-anchor="end" fill="#1E1E1E" font-size="12.5">${ahead} months before the next blood test · still "normal"</text>`}`;
+      /* the line */
+      const n=160, end=Math.max(2,Math.round(n*draw1)), pts=[];
+      for(let i=0;i<=end;i++){ const t=i/n; pts.push([x(t),y(f(t))]); }
+      const d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
+      s+=`<path d="${d}" fill="none" stroke="#1E1E1E" stroke-width="${nar?2.4:3}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if(flag>0){
+        const ei=Math.round(EXIT*n), amb=pts.slice(ei);
+        if(amb.length>1) s+=`<path d="M${amb.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L')}" fill="none" stroke="#A65A2E" stroke-width="${nar?2.6:3.2}" stroke-linecap="round" opacity="${flag}"/>`;
+        const fx=x(EXIT), fy=y(f(EXIT));
+        s+=`<circle cx="${fx}" cy="${fy}" r="${nar?6:8}" fill="#A65A2E" opacity="${flag}"/>`;
+        s+=`<circle cx="${fx}" cy="${fy}" r="${nar?11:15}" fill="none" stroke="#A65A2E" stroke-opacity="${.45*flag}">${still?'':'<animate attributeName="r" values="10;24;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0;.5" dur="2.6s" repeatCount="indefinite"/>'}</circle>`;
+        s+=`<text x="${fx}" y="${fy-(nar?20:28)}" text-anchor="middle" fill="#A65A2E" font-size="${nar?13:16}" font-weight="600" opacity="${flag}">changed</text>`;
+      } else if(draw1>0){
+        const q=pts[pts.length-1]; s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${nar?4:5}" fill="#1E1E1E"/>`;
       }
       svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=s;
-      const bi=p<.34?0:p<.62?1:2; beats.forEach((b,i)=>b.classList.toggle('on',i<=bi));
+      const bi=p<.48?0:p<.7?1:2; beats.forEach((b,i)=>b.classList.toggle('on',i<=bi));
     };
-
-    const pinned=()=>getComputedStyle(sec.querySelector('.pin')).position==='sticky';
-    const onScroll=()=>{
-      if(!pinned()) return;
-      const r=sec.getBoundingClientRect(), span=sec.offsetHeight-sec.querySelector('.pin').offsetHeight;
-      p=Math.min(1,Math.max(0,-r.top/span));
-      if(!touched){ const l=p>.8?'you':'all'; if(l!==lens){ lens=l; bAll.setAttribute('aria-pressed',l==='all'); bYou.setAttribute('aria-pressed',l==='you'); } }
-      draw();
-    };
+    const pin=sec.querySelector('.pin');
+    const pinned=()=>getComputedStyle(pin).position==='sticky';
+    const onScroll=()=>{ if(!pinned()) return; const r=sec.getBoundingClientRect(); p=Math.min(1,Math.max(0,-r.top/(sec.offsetHeight-pin.offsetHeight))); draw(); };
     addEventListener('scroll',onScroll,{passive:true});
     new ResizeObserver(()=>{ onScroll(); draw(); }).observe(fig);
-    /* without the pinned layout (narrow screens), play it once when it comes into view */
     const io=new IntersectionObserver(e=>{
       if(!e[0].isIntersecting || pinned()) return; io.disconnect();
       if(still){ p=1; draw(); return; }
-      const t0=performance.now();
-      const step=now=>{ p=Math.min(1,(now-t0)/4200); if(!touched&&p>.8&&lens==='all') setLens('you'); draw(); if(p<1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
+      const t0=performance.now(); const step=now=>{ p=Math.min(1,(now-t0)/4200); draw(); if(p<1) requestAnimationFrame(step); }; requestAnimationFrame(step);
     },{threshold:.35});
     io.observe(fig);
     draw();
