@@ -219,18 +219,21 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .talkus h2{font:300 clamp(44px,4.6vw,94px)/1.04 var(--sans);letter-spacing:-.024em;margin:0}
 .talkus h2 b{font-weight:800}.talkus h2 .ln{display:block}
 .talkus .mail{display:inline-block;margin-top:clamp(24px,4vh,44px);font:600 clamp(20px,1.9vw,34px)/1 var(--sans);color:var(--maroon);border-bottom:2px solid currentColor;padding-bottom:6px}
-.ways{list-style:none;margin:0;padding:0}
-.ways a{display:grid;grid-template-columns:auto 1fr auto;column-gap:20px;align-items:center;padding:clamp(20px,3vh,32px) 0;border-top:1px solid rgba(184,184,184,.8);color:inherit;transition:padding .3s}
-.ways li:last-child a{border-bottom:1px solid rgba(184,184,184,.8)}
+.ways{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,1.6vh,18px)}
+.ways a{display:grid;grid-template-columns:auto 1fr auto;column-gap:22px;align-items:center;padding:clamp(20px,2.8vh,30px) clamp(20px,1.8vw,32px);background:#fff;border:1px solid rgba(30,30,30,.26);border-radius:18px;color:inherit;transition:border-color .3s,box-shadow .3s,transform .3s}
 .ways i{font:500 13px/1 var(--mono);font-style:normal;color:var(--maroon)}
 .ways b{display:block;font:700 clamp(22px,1.8vw,32px)/1.2 var(--sans)}
 .ways span{display:block;margin-top:5px;font:italic 400 clamp(15.5px,1.15vw,19px)/1.45 var(--sans);color:#3e3e3e}
-.ways em{font:400 28px/1 var(--sans);font-style:normal;color:var(--maroon);transition:transform .3s}
-.ways a:hover{padding-left:10px}.ways a:hover em{transform:translateX(8px)}
+.ways em{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(110,15,18,.5);font:400 20px/1 var(--sans);font-style:normal;color:var(--maroon);transition:background .3s,color .3s,transform .3s}
+.ways a:hover{border-color:var(--maroon);box-shadow:0 24px 40px -30px rgba(110,15,18,.5);transform:translateY(-2px)}.ways a:hover em{background:var(--maroon);color:#F3F3F1;transform:translateX(4px)}
+.tels{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font:500 clamp(15px,1.15vw,19px)/1.3 var(--mono);letter-spacing:.02em}
+.tels a{color:var(--ink)}.tels a:hover{color:var(--maroon)}
 /* footer */
 .foot{background:#0D0D0D;color:#b9b6b1;font-size:clamp(14px,1.02vw,16.5px);line-height:1.6}
 .foot .wrap{padding-block:clamp(48px,7vh,84px) 28px}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1.4fr;gap:clamp(28px,4vw,80px)}
+.fgrid{display:grid;grid-template-columns:1.35fr .95fr .8fr 1.5fr;gap:clamp(28px,3.4vw,70px)}
+.foot .fline{margin:20px 0 0;max-width:none;font:300 clamp(24px,2.2vw,42px)/1.12 var(--sans);letter-spacing:-.02em;color:#F3F3F1}.foot .fline b{font-weight:800;display:block}
+.foot ul.one{grid-template-columns:1fr}
 .foot .brand{color:#F3F3F1;display:inline-flex}.foot .brand span{color:#F3F3F1}.foot .brand svg polygon{fill:#F3F3F1}
 .foot p{margin:16px 0 0;max-width:420px}
 .foot h4{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;color:#8d8a85}
@@ -468,11 +471,12 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
       <span class="engr" aria-hidden="true">Talk to us</span>
       <h2><span class="ln">Help us see</span> <span class="ln"><b>the other 364 days.</b></span></h2>
       <a class="mail" href="mailto:contact@vion-global.com">contact@vion-global.com</a>
+      <div class="tels"><a href="tel:+919665437830">+91 96654 37830</a><a href="tel:+918669338496">+91 86693 38496</a></div>
     </div>
     <ul class="ways">
-      <li><a href="mailto:contact@vion-global.com?subject=Hospital%20enquiry"><i>01</i><div><b>Hospitals</b><span>Bring daily readings to your preventive-health and chronic-care patients.</span></div><em aria-hidden="true">&rarr;</em></a></li>
-      <li><a href="mailto:contact@vion-global.com?subject=Research%20collaboration"><i>02</i><div><b>Researchers</b><span>Work with us on sweat chemistry and personal baselines.</span></div><em aria-hidden="true">&rarr;</em></a></li>
-      <li><a href="mailto:contact@vion-global.com?subject=Investor%20enquiry"><i>03</i><div><b>Investors</b><span>Follow the build, one gate at a time.</span></div><em aria-hidden="true">&rarr;</em></a></li>
+      <li><a href="mailto:contact@vion-global.com?subject=Hospital%20enquiry"><i>01</i><div><b>Hospitals</b><span>Offer your members a reading every day, not one a year.</span></div><em aria-hidden="true">&rarr;</em></a></li>
+      <li><a href="mailto:contact@vion-global.com?subject=Research%20collaboration"><i>02</i><div><b>Researchers</b><span>Help write the first personal baselines for sweat.</span></div><em aria-hidden="true">&rarr;</em></a></li>
+      <li><a href="mailto:contact@vion-global.com?subject=Investor%20enquiry"><i>03</i><div><b>Investors</b><span>Back the layer India is missing.</span></div><em aria-hidden="true">&rarr;</em></a></li>
     </ul>
   </div>
 </section>
@@ -482,18 +486,22 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
     <div class="fgrid">
       <div>
         <a class="brand" href="#top" aria-label="VION home"><svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103"/></svg><span>ION</span></a>
-        <p>A wearable that reads your sweat every day and tells your doctor when something changes. VION does not diagnose. Clinical decisions rest with the treating doctor.</p>
+        <p class="fline">Building <b>India&rsquo;s missing health layer.</b></p>
       </div>
       <div>
         <h4>EXPLORE</h4>
         <ul><li><a href="#">Science</a></li><li><a href="#">Technology</a></li><li><a href="#">Roadmap</a></li><li><a href="#">Team</a></li><li><a href="#">Vision</a></li><li><a href="#">Press</a></li></ul>
       </div>
       <div>
+        <h4>IN THE PRESS</h4>
+        <ul class="one"><li><a href="https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/" target="_blank" rel="noopener">ETV Bharat &#8599;</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener">Rajasthan Patrika &#8599;</a></li><li><a href="https://www.youtube.com/watch?v=RvF5IHInav4" target="_blank" rel="noopener">Watch the demo &#8599;</a></li></ul>
+      </div>
+      <div>
         <h4>COMPANY</h4>
-        <address><b>VION Health Technologies Private Limited</b><br>Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7,<br>Deccan Gymkhana, Pune 411004, Maharashtra, India<br>CIN U26511PN2026PTC254313<br><a href="mailto:contact@vion-global.com">contact@vion-global.com</a></address>
+        <address><b>VION Health Technologies Private Limited</b><br>Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7,<br>Deccan Gymkhana, Pune 411004, Maharashtra, India<br>CIN U26511PN2026PTC254313<br><a href="mailto:contact@vion-global.com">contact@vion-global.com</a><br><a href="tel:+919665437830">+91 96654 37830</a> · <a href="tel:+918669338496">+91 86693 38496</a></address>
       </div>
     </div>
-    <div class="fend"><span>&copy; 2026 VION Health Technologies Private Limited</span><span>DPIIT-recognised startup · Made in India</span></div>
+    <div class="fend"><span>&copy; 2026 VION Health Technologies Private Limited · DPIIT-recognised startup · Made in India</span><span>VION does not diagnose. Clinical decisions rest with the treating doctor.</span></div>
   </div>
 </footer>
 
