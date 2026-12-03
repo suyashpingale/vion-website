@@ -209,7 +209,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .wt .f .txm{font:800 clamp(26px,2.3vw,40px)/1 var(--sans);letter-spacing:-.02em;color:#F3F3F1;border:1.5px dashed rgba(243,243,241,.4);border-radius:999px;padding:22px 16px}
 .wt .f{transition:border-color .3s,background .3s}.wt:hover .f{border-color:rgba(243,243,241,.4)}
 .wppl{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px clamp(16px,2vw,40px);margin-top:clamp(30px,4.6vh,52px);padding-top:20px;border-top:1px solid rgba(243,243,241,.16)}
-.wppl span{font:italic 400 clamp(14px,1.05vw,17.5px)/1.4 var(--sans);color:#a9a6a1}.wppl{justify-content:space-between}.wppl span b{font-weight:700;color:#F3F3F1;margin-right:8px}
+.wppl{flex-wrap:nowrap}.wppl span{white-space:nowrap;font:italic 400 clamp(11.5px,.93vw,16.5px)/1.4 var(--sans);color:#a9a6a1}.wppl{justify-content:space-between}.wppl span b{font-weight:700;color:#F3F3F1;margin-right:8px}
 .wppl a{margin-left:auto;font:600 clamp(14px,1.05vw,17px)/1 var(--sans);color:#F3F3F1;border-bottom:1.5px solid rgba(243,243,241,.6);padding-bottom:4px}
 .sky{position:absolute;left:0;right:0;bottom:0;height:clamp(130px,20vh,220px);pointer-events:none}
 .sky svg{width:100%;height:100%;display:block}
@@ -239,8 +239,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .foot h4{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;color:#8d8a85}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
 .foot a{color:#F3F3F1}.foot a:hover{text-decoration:underline;text-underline-offset:4px}
-.foot address{font-style:normal}.foot address b{display:block;color:#F3F3F1;font:700 clamp(16px,1.2vw,20px)/1.3 var(--sans);margin-bottom:12px}
-.foot address span{display:grid;grid-template-columns:150px 1fr;column-gap:14px;padding:7px 0;border-top:1px solid rgba(243,243,241,.1)}.foot address span i{font:500 11px/1.9 var(--mono);font-style:normal;letter-spacing:.1em;color:#8d8a85}
+.foot address{font-style:normal}.foot address b{color:#F3F3F1;font-weight:600}
 .fgrid>div:last-child{justify-self:end}
 .fend{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(36px,5vh,60px);padding-top:20px;border-top:1px solid rgba(243,243,241,.14);font:12.5px/1.5 var(--mono);color:#8d8a85}
 /* the problem: the lab report that says normal */
@@ -296,8 +295,8 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   .sol .pin2{min-height:0;grid-template-columns:1fr;padding-block:64px 40px}.sol .pin2>div:first-child{order:2}
   .sol h2 .ln{display:inline;white-space:normal}.afig{height:340px}.ahead{flex-direction:column;align-items:flex-start}
   .cgrid{grid-template-columns:1fr}
-  .talkus .wrap,.fgrid{grid-template-columns:1fr}.fgrid>div:last-child{justify-self:start}.foot address span{grid-template-columns:1fr}.foot .fline{white-space:normal}
-  .wall h2 .ln{display:inline;white-space:normal}.wppl{flex-direction:column;align-items:flex-start}
+  .talkus .wrap,.fgrid{grid-template-columns:1fr}.fgrid>div:last-child{justify-self:start}.foot .fline{white-space:normal}
+  .wall h2 .ln{display:inline;white-space:normal}.wppl{flex-wrap:wrap}.wppl span{font-size:14px}.wppl{flex-direction:column;align-items:flex-start}
   .wgrid{grid-template-columns:1fr 1fr;width:100%}.wt{height:214px}
   .facts li{grid-template-columns:1fr;row-gap:8px}
   .rcol{align-items:stretch}
@@ -500,11 +499,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
       </div>
       <div>
         <h4>COMPANY</h4>
-        <address><b>VION Health Technologies Private Limited</b>
-          <span><i>REGISTERED OFFICE</i>202, Arc Maestro, Deccan Gymkhana,<br>Pune 411004, Maharashtra, India</span>
-          <span><i>CIN</i>U26511PN2026PTC254313</span>
-          <span><i>WRITE</i><a href="mailto:contact@vion-global.com">contact@vion-global.com</a></span>
-          <span><i>CALL</i><a href="tel:+919665437830">+91 96654 37830</a><br><a href="tel:+918669338496">+91 86693 38496</a></span></address>
+        <address><b>VION Health Technologies Private Limited</b><br>Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7,<br>Deccan Gymkhana, Pune 411004, Maharashtra, India<br>CIN U26511PN2026PTC254313<br><a href="mailto:contact@vion-global.com">contact@vion-global.com</a><br><a href="tel:+919665437830">+91 96654 37830</a> · <a href="tel:+918669338496">+91 86693 38496</a></address>
       </div>
     </div>
     <div class="fend"><span>&copy; 2026 VION Health Technologies Private Limited · DPIIT-recognised startup · Made in India</span><span>VION does not diagnose. Clinical decisions rest with the treating doctor.</span></div>
