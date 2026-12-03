@@ -124,9 +124,10 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 .sys h2{white-space:nowrap;font:300 clamp(30px,3.25vw,68px)/1.05 var(--sans);letter-spacing:-.022em;margin:0}
 .sys h2 b{font-weight:800}
-.snum{display:flex;gap:clamp(28px,3.4vw,64px);flex:none}
-.snum div b{display:block;font:800 clamp(30px,3vw,58px)/1 var(--sans);letter-spacing:-.03em;color:var(--maroon)}
-.snum div span{display:block;margin-top:6px;font:500 11.5px/1.35 var(--mono);letter-spacing:.05em;color:#4a4a4a;max-width:200px}
+.snum{display:flex;flex:none;background:#fff;border:1px solid rgba(30,30,30,.28);border-radius:16px}
+.snum div{padding:13px 22px 14px}.snum div+div{border-left:1px solid rgba(184,184,184,.7)}
+.snum div b,.scap .fx b{display:block;font:800 clamp(24px,2.1vw,40px)/1 var(--sans);letter-spacing:-.03em;color:var(--maroon);white-space:nowrap}
+.snum div span,.scap .fx span{display:block;margin-top:7px;font:500 11px/1.4 var(--mono);letter-spacing:.05em;color:#4a4a4a;max-width:190px}
 .gst{flex:1;display:flex;flex-direction:column;background:#F3F3F1;border:1px solid rgba(184,184,184,.8);border-radius:22px;box-shadow:0 30px 60px -44px rgba(13,13,13,.45);overflow:hidden;min-height:0}
 .stabs{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:stretch;border-bottom:1px solid rgba(184,184,184,.6)}
 .stab{position:relative;appearance:none;border:0;background:none;text-align:left;cursor:pointer;padding:15px 24px 16px;font:600 clamp(14px,1.05vw,17px)/1.2 var(--sans);color:#8a8782;border-right:1px solid rgba(184,184,184,.5);transition:color .3s}
@@ -141,12 +142,11 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .sviz svg text{font-family:var(--mono)}.sviz svg text.s{font-family:var(--sans)}
 .sviz .ghint{position:absolute;right:18px;top:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:#8a8782;opacity:0;transition:opacity .3s}
 .gst.hold .ghint{opacity:1}
-.scap{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:clamp(14px,2.2vh,24px) clamp(22px,2.4vw,40px) clamp(18px,2.6vh,28px);border-top:1px solid rgba(184,184,184,.6)}
-.scap p{margin:0;font:300 clamp(26px,2.9vw,56px)/1.08 var(--sans);letter-spacing:-.022em}
+.scap{display:flex;align-items:center;gap:clamp(24px,2.6vw,48px);padding:clamp(14px,2.2vh,24px) clamp(22px,2.4vw,40px) clamp(18px,2.6vh,28px);border-top:1px solid rgba(184,184,184,.6)}
+.scap p{margin:0;font:italic 300 clamp(26px,2.9vw,56px)/1.08 var(--sans);letter-spacing:-.022em}
 .scap p b{font-weight:800}
-.scap .fx{display:flex;align-items:flex-end;gap:18px;flex:none;text-align:right}
-.scap .fx b{font:800 clamp(34px,3.4vw,66px)/.95 var(--sans);letter-spacing:-.03em;color:var(--maroon);white-space:nowrap}
-.scap .fx span{display:block;max-width:250px;font:500 11.5px/1.45 var(--mono);letter-spacing:.03em;color:#4a4a4a;text-align:left}
+.scap .fx{flex:none;padding-left:clamp(24px,2.6vw,48px);border-left:1px solid rgba(184,184,184,.9)}
+.scap .fx span{max-width:260px}
 .scap .fx a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .scap>*{transition:opacity .35s}.gst.sw .scap>*{opacity:0}
 /* the problem: the lab report that says normal */
@@ -195,7 +195,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   .pin{min-height:0;grid-template-columns:1fr;padding-block:64px 80px}
   .sys .wrap{min-height:0;padding-block:56px 64px}
   .shead,.scap{flex-direction:column;align-items:flex-start;gap:18px}
-  .scap .fx{text-align:left}.snum{gap:28px}
+  .scap .fx{padding-left:0;border-left:0}
   .stab{padding:12px 12px 13px;font-size:12.5px}.stab i{display:block;margin:0 0 5px}
   .stabs{grid-template-columns:1fr 1fr 1fr}.sbtn{display:none}
   .sviz{min-height:300px}.sys h2{white-space:normal}
@@ -404,9 +404,9 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
     const tabs=[...stage.querySelectorAll('.stab')], line=document.getElementById('sline'), big=document.getElementById('sbig'), src=document.getElementById('ssrc');
     const M='#6E0F12', INK='#1E1E1E', AMB='#A65A2E', NAVY='#34508F', SIL='#B8B8B8', PAP='#FAF9F7';
     const CAP=[
-      ['Three visits. One needle. <b>One reading.</b>','1 / 365','DAYS MEASURED. FIVE PHYSICIANS, AND NURSES AND PATIENTS WE INTERVIEWED, CALLED NEEDLE TESTING PAINFUL AND BURDENSOME.'],
-      ['Many labs. <b>No one sees the trend.</b>','&asymp;1','RECORD PER HEALTH ACCOUNT, ON AVERAGE. 93 CRORE+ ACCOUNTS, 104 CRORE+ RECORDS. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466" target="_blank" rel="noopener">ABDM, JULY 2026</a> · OUR CALCULATION'],
-      ['India&rsquo;s normal is borrowed. <b>Yours doesn&rsquo;t exist.</b>','ICMR','STATES THAT THE REFERENCE RANGES USED IN INDIA ARE NOT DERIVED FROM THE INDIAN POPULATION. <a href="https://epms.icmr.org.in/extramuralstaticweb/callforproposal/eoiV03-2025.pdf" target="_blank" rel="noopener">ICMR TERIIP, 2025</a>']];
+      ['Three visits. One needle. <b>One reading.</b>','1 / 365','DAYS MEASURED'],
+      ['Many labs. <b>No one sees the trend.</b>','&asymp;1','RECORD PER HEALTH ACCOUNT · <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466" target="_blank" rel="noopener">ABDM, JULY 2026</a> · OUR AVERAGE'],
+      ['India&rsquo;s normal is borrowed. <b>Yours doesn&rsquo;t exist.</b>','ICMR','INDIA&rsquo;S RANGES ARE NOT DERIVED FROM INDIANS · <a href="https://epms.icmr.org.in/extramuralstaticweb/callforproposal/eoiV03-2025.pdf" target="_blank" rel="noopener">TERIIP, 2025</a>']];
     const sm=(a,b,v)=>Math.min(1,Math.max(0,(v-a)/(b-a))), ez=v=>v*v*(3-2*v);
     let seed=5; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
     const RD=[...Array(60)].map(()=>[rnd(),rnd()]);
@@ -429,7 +429,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
        if(!nar){ o+=txt((xs[0]+xs[1])/2,g-14,'+ TRAVEL',{c:AMB}); o+=txt((xs[1]+xs[2])/2,g-14,'+ DAYS OF WAITING',{c:AMB}); }
        const a=ez(sm(.03,.2,t)), b=ez(sm(.36,.52,t)), px=xs[0]+(xs[1]-xs[0])*a+(xs[2]-xs[1])*b+46*k, po=1-sm(.66,.74,t);
        o+=person(px,g,1.05*k+.25,INK,po);
-       const n=sm(.2,.27,t)*(1-sm(.32,.36,t)); if(n>0){ const nx=px+26, ny=g-64-(1-n)*26; o+=`<g opacity="${n}" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M${nx+26} ${ny-26} L${nx} ${ny} M${nx+18} ${ny-30} l12 12 M${nx+8} ${ny-8} l-9 9"/><circle cx="${nx-10}" cy="${ny+10}" r="${6+n*8}" stroke-opacity="${.6-n*.4}" stroke-width="1.2"/></g>`+txt(nx+34,ny-36,'NEEDLE',{c:AMB,a:'start',o:n,w:700}); }
+       const n=sm(.2,.27,t)*(1-sm(.32,.36,t)); if(n>0){ const nx=px+26, ny=g-64-(1-n)*26; o+=`<g opacity="${n}" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M${nx+26} ${ny-26} L${nx} ${ny} M${nx+18} ${ny-30} l12 12 M${nx+8} ${ny-8} l-9 9"/><circle cx="${nx-10}" cy="${ny+10}" r="${6+n*8}" stroke-opacity="${.6-n*.4}" stroke-width="1.2"/></g>`+txt(xs[1],g-132*k-46,nar?'NEEDLE':'NEEDLE · PAINFUL · BURDENSOME',{c:AMB,o:n,w:700,z:nar?9.5:12}); }
        const r=sm(.54,.6,t)*po; if(r>0){ o+=sheet(px+30,g-62-(1-r)*-10,1.25,true,r)+txt(px+52,g-58,'✓ NORMAL',{c:NAVY,a:'start',o:r,w:700}); }
        const cx0=nar?W*.06:W*.70, cw=nar?W*.88:W*.28, cols=nar?52:28, rows=nar?7:13, cell=Math.min(cw/cols,(nar?H*.16:H*.62)/rows), cy0=nar?12:g-rows*cell-6, shown=Math.round(sm(.6,.96,t)*cols*rows);
        let c=''; for(let i=0;i<Math.min(shown,cols*rows);i++){ const cc=i%cols, rr=(i/cols)|0; c+=`<rect x="${(cx0+cc*cell+1).toFixed(1)}" y="${(cy0+rr*cell+1).toFixed(1)}" width="${(cell-2.4).toFixed(1)}" height="${(cell-2.4).toFixed(1)}" rx="1.5" fill="none" stroke="${i==shown-1?AMB:'#a9a6a0'}" stroke-width="${i==shown-1?1.6:.9}"/>`; }
