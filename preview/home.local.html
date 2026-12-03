@@ -180,6 +180,31 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .ccard s{display:block;font:400 clamp(14.5px,1.05vw,17px)/1.4 var(--sans);color:#9a9792;text-decoration-color:rgba(110,15,18,.55)}
 .ccard b{display:block;margin-top:6px;font:italic 800 clamp(20px,1.7vw,30px)/1.15 var(--sans);letter-spacing:-.015em;color:var(--ink)}
 .ccard p{margin:8px 0 0;font:italic 400 clamp(14.5px,1.05vw,17px)/1.45 var(--sans);color:#4a4a4a}
+/* the wall: who stands behind VION */
+.wall{position:relative;background:radial-gradient(58% 46% at 50% 40%,rgba(110,15,18,.34),rgba(110,15,18,0) 72%),#0D0D0D;color:#F3F3F1;overflow:hidden}
+.wall .wrap{padding-block:clamp(64px,10vh,120px) clamp(150px,22vh,240px)}
+.wall .engr{color:#2c2c2c;text-shadow:0 1px 0 rgba(255,255,255,.07),0 -1px 0 #000}
+.wall h2{font:300 clamp(34px,3.6vw,74px)/1.06 var(--sans);letter-spacing:-.022em;margin:0;max-width:1300px}
+.wall h2 b{font-weight:800}
+.wall .hintl{margin:clamp(10px,1.6vh,16px) 0 0 clamp(2px,.24vw,5px);font:italic 400 clamp(14px,1.05vw,17px)/1.5 var(--sans);color:#9a9792}
+.wrow{margin-top:clamp(34px,5.4vh,60px)}
+.wrow>em{display:block;font:500 12px/1 var(--mono);font-style:normal;letter-spacing:.14em;color:#C98A5E;margin-bottom:16px}
+.wgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.2vw,22px)}
+.wgrid.c4{grid-template-columns:repeat(4,minmax(0,1fr));width:calc(80% - clamp(12px,1.2vw,22px)/5)}
+.wt{position:relative;height:clamp(180px,24vh,240px);perspective:1000px;cursor:pointer;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.wall.go .wt{opacity:1;transform:none}
+.wt .in{position:absolute;inset:0;transition:transform .65s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.wt:hover .in,.wt:focus-visible .in,.wt.on .in{transform:rotateX(180deg)}
+.wt .f,.wt .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1px solid rgba(243,243,241,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.wt .f{background:rgba(243,243,241,.03);gap:16px}
+.wt .f img{max-height:clamp(78px,10.6vh,108px);max-width:80%;width:auto;height:auto;opacity:.94}
+.wt .f span{font:500 11.5px/1.3 var(--mono);letter-spacing:.09em;color:#b9b6b1;text-align:center}
+.wt .b{transform:rotateX(180deg);background:#F3F3F1;color:#1E1E1E;align-items:flex-start;justify-content:center;gap:8px;padding:20px 22px}
+.wt .b i{font:600 11px/1.2 var(--mono);font-style:normal;letter-spacing:.1em;color:#6E0F12}
+.wt .b b{font:800 clamp(17px,1.35vw,23px)/1.15 var(--sans);letter-spacing:-.01em}
+.wt .b span{font:italic 400 clamp(14px,1.05vw,17px)/1.4 var(--sans);color:#3e3e3e}
+.sky{position:absolute;left:0;right:0;bottom:0;height:clamp(130px,20vh,220px);pointer-events:none}
+.sky svg{width:100%;height:100%;display:block}
 /* the problem: the lab report that says normal */
 .prob{position:relative;background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
 .pin{position:relative;min-height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,3.4vw,72px);align-items:stretch;padding-block:clamp(32px,5vh,64px)}
@@ -233,6 +258,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   .sol .pin2{min-height:0;grid-template-columns:1fr;padding-block:64px 40px}.sol .pin2>div:first-child{order:2}
   .sol h2 .ln{display:inline;white-space:normal}.afig{height:340px}.ahead{flex-direction:column;align-items:flex-start}
   .cgrid{grid-template-columns:1fr}
+  .wgrid,.wgrid.c4{grid-template-columns:1fr 1fr;width:100%}.wt{height:170px}
   .facts li{grid-template-columns:1fr;row-gap:8px}
   .rcol{align-items:stretch}
 }
@@ -390,17 +416,15 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   </div>
 </section>
 
-<section class="proof" aria-label="Recognition">
+<section class="wall" id="behind" aria-label="Who stands behind VION">
   <div class="wrap">
-    <div class="grid">
-      <div class="cell now"><b><span class="dot" aria-hidden="true"></span>Now</b><span>Band v0 bench build · Gate 1 of 4 · updated 2 Dec 2026</span></div>
-      <div class="cell"><b>All India Rank 2</b><span>ISSS National Innovation Awards, IISc Bangalore</span></div>
-      <div class="cell"><b>IHFC, IIT Delhi</b><span>Selected for incubation</span></div>
-      <div class="cell"><b>ICMR First in the World</b><span>2026 proposal under review</span></div>
-      <div class="cell"><b>CeNSE/NNFC, IISc</b><span>Fabrication feasibility reviewed</span></div>
-      <div class="cell"><b>NVIDIA Inception</b><span>DPIIT-recognised · privately funded</span></div>
-    </div>
+    <span class="engr" aria-hidden="true">Behind VION</span>
+    <h2>Advised, reviewed and supported by <b>doctors and professors from</b></h2>
+    <p class="hintl">Hover or tap any name for the exact relationship.</p>
+    <div class="wrow"><em>MEDICINE</em><div class="wgrid"><div class="wt" tabindex="0" role="button" aria-label="AIIMS New Delhi: clinical advisor. Dr Sudhir Shetkar DM Cardiology and post-DM fellowship" style="transition-delay:0.00s"><div class="in"><div class="f"><img src="LOGO_aiims" alt="AIIMS New Delhi" loading="lazy"><span>AIIMS NEW DELHI</span></div><div class="b"><i>CLINICAL ADVISOR</i><b>Dr Sudhir Shetkar</b><span>DM Cardiology and post-DM fellowship</span></div></div></div><div class="wt" tabindex="0" role="button" aria-label="Cleveland Clinic: reviewed with. Dr Milind Deogaonkar Fellowships in functional neurosurgery and neurosciences" style="transition-delay:0.09s"><div class="in"><div class="f"><img src="LOGO_cleveland" alt="Cleveland Clinic" loading="lazy"><span>CLEVELAND CLINIC</span></div><div class="b"><i>REVIEWED WITH</i><b>Dr Milind Deogaonkar</b><span>Fellowships in functional neurosurgery and neurosciences</span></div></div></div><div class="wt" tabindex="0" role="button" aria-label="Manipal Hospitals: reviewed with. Dr Milind Deogaonkar Director of Neurosurgery" style="transition-delay:0.18s"><div class="in"><div class="f"><img src="LOGO_manipal" alt="Manipal Hospitals" loading="lazy"><span>MANIPAL HOSPITALS</span></div><div class="b"><i>REVIEWED WITH</i><b>Dr Milind Deogaonkar</b><span>Director of Neurosurgery</span></div></div></div><div class="wt" tabindex="0" role="button" aria-label="Medicover Hospitals: clinical advisor. Dr Sudhir Shetkar Senior Consultant Interventional Cardiologist" style="transition-delay:0.27s"><div class="in"><div class="f"><img src="LOGO_medicover" alt="Medicover Hospitals" loading="lazy"><span>MEDICOVER HOSPITALS</span></div><div class="b"><i>CLINICAL ADVISOR</i><b>Dr Sudhir Shetkar</b><span>Senior Consultant Interventional Cardiologist</span></div></div></div><div class="wt" tabindex="0" role="button" aria-label="West Virginia University: reviewed with. Dr Milind Deogaonkar Professor Emeritus" style="transition-delay:0.36s"><div class="in"><div class="f"><img src="LOGO_wvu" alt="West Virginia University" loading="lazy"><span>WEST VIRGINIA UNIVERSITY</span></div><div class="b"><i>REVIEWED WITH</i><b>Dr Milind Deogaonkar</b><span>Professor Emeritus</span></div></div></div></div></div>
+    <div class="wrow"><em>SCIENCE AND ENGINEERING</em><div class="wgrid c4"><div class="wt" tabindex="0" role="button" aria-label="IISc Bangalore: vion.  Fabrication feasibility reviewed with CeNSE/NNFC" style="transition-delay:0.45s"><div class="in"><div class="f"><img src="LOGO_iisc" alt="IISc Bangalore" loading="lazy"><span>IISC BANGALORE</span></div><div class="b"><i>VION</i><span>Fabrication feasibility reviewed with CeNSE/NNFC</span></div></div></div><div class="wt" tabindex="0" role="button" aria-label="IIT Delhi: vion.  Selected for incubation at IHFC" style="transition-delay:0.54s"><div class="in"><div class="f"><img src="LOGO_iitd" alt="IIT Delhi" loading="lazy"><span>IIT DELHI</span></div><div class="b"><i>VION</i><span>Selected for incubation at IHFC</span></div></div></div><div class="wt" tabindex="0" role="button" aria-label="IIT Kanpur: institutional advisor. Prof. Puneet Tandon PhD and M.Tech." style="transition-delay:0.63s"><div class="in"><div class="f"><img src="LOGO_iitk" alt="IIT Kanpur" loading="lazy"><span>IIT KANPUR</span></div><div class="b"><i>INSTITUTIONAL ADVISOR</i><b>Prof. Puneet Tandon</b><span>PhD and M.Tech.</span></div></div></div><div class="wt" tabindex="0" role="button" aria-label="PDPM IIITDM Jabalpur: where vion began. Prof. Puneet Tandon · Dr Avinash Ravi Raja Academic partner" style="transition-delay:0.72s"><div class="in"><div class="f"><img src="LOGO_iiitdm" alt="PDPM IIITDM Jabalpur" loading="lazy"><span>PDPM IIITDM JABALPUR</span></div><div class="b"><i>WHERE VION BEGAN</i><b>Prof. Puneet Tandon · Dr Avinash Ravi Raja</b><span>Academic partner</span></div></div></div></div></div>
   </div>
+  <div class="sky" aria-hidden="true"><svg id="sky" preserveAspectRatio="none"></svg></div>
 </section>
 
 
@@ -610,6 +634,23 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
     },{threshold:.4}).observe(fig);
     new ResizeObserver(draw).observe(fig); draw();
     window.__ans={set:(pp,mm)=>{cancelAnimationFrame(raf);raf=0;auto=false;p=pp;m=mt=mm;draw();}};
+  }
+  /* ---- the wall: logos rise in, tiles flip on tap, a skyline sits beneath ---- */
+  {
+    const sec=document.getElementById('behind'), sky=document.getElementById('sky');
+    sec.querySelectorAll('.wt').forEach(t=>{ t.addEventListener('click',()=>t.classList.toggle('on')); t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.classList.toggle('on'); } }); });
+    if(still) sec.classList.add('go'); else new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ sec.classList.add('go'); o.disconnect(); } },{threshold:.18}).observe(sec);
+    let seed=23; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const B=[...Array(26)].map(()=>[60+rnd()*90,.3+rnd()*.62,rnd()]);
+    const drawSky=()=>{ const W=sky.parentNode.clientWidth,H=sky.parentNode.clientHeight; let x=-20,o='',i=0;
+      while(x<W+40){ const [w,hf,k]=B[i++%B.length], h=hf*H*.92, t=H-h;
+        o+=`<rect x="${x.toFixed(0)}" y="${t.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="3" fill="#0D0D0D"/>`;
+        const cols=Math.max(2,Math.floor(w/22)), rows=Math.max(1,Math.floor((h-20)/22)), gx=w/(cols+1);
+        for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) o+=`<rect x="${(x+gx*(c+1)-4).toFixed(0)}" y="${(t+12+r*22).toFixed(0)}" width="8" height="8" rx="1.5" stroke-opacity="${(c+r+i)%5==0?1.9:.55}"/>`;
+        if(k>.45) o+=`<path d="M${(x+w/2).toFixed(0)} ${(t-20).toFixed(0)} v12 M${(x+w/2-6).toFixed(0)} ${(t-14).toFixed(0)} h12" stroke-width="1.6"/><line x1="${(x+w/2).toFixed(0)}" y1="${(t-4).toFixed(0)}" x2="${(x+w/2).toFixed(0)}" y2="${t.toFixed(0)}"/>`;
+        x+=w+14+k*30; }
+      sky.setAttribute('viewBox',`0 0 ${W} ${H}`); sky.innerHTML=`<g fill="none" stroke="rgba(243,243,241,.13)" stroke-width="1.2">${o}<line x1="0" x2="${W}" y1="${H-.6}" y2="${H-.6}"/></g>`; };
+    new ResizeObserver(drawSky).observe(sky.parentNode); drawSky();
   }
   /* ---- the problem: the lab report that says normal ---- */
   {
