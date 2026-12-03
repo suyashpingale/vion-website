@@ -118,9 +118,9 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 @keyframes ping{70%{box-shadow:0 0 0 11px rgba(95,174,156,0)}100%{box-shadow:0 0 0 0 rgba(95,174,156,0)}}
 
 /* the problem: one person's year, scroll-driven */
-.prob{position:relative;height:280vh;background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
-.pin{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.9fr);gap:clamp(24px,3vw,56px);align-items:center;padding-block:clamp(24px,5vh,56px)}
-.prob h2{font:300 clamp(34px,3.3vw,64px)/1.06 var(--sans);letter-spacing:-.022em;margin:0;color:var(--ink);text-wrap:balance}
+.prob{position:relative;background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
+.pin{position:relative;height:calc(100svh - var(--nav));min-height:620px;display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,2fr);gap:clamp(28px,3.4vw,64px);align-items:center;padding-block:clamp(24px,5vh,56px)}
+.prob h2{font:300 clamp(32px,2.9vw,56px)/1.08 var(--sans);letter-spacing:-.022em;margin:0;color:var(--ink);text-wrap:balance}
 .prob h2 b{font-weight:800}
 .beats{list-style:none;margin:clamp(24px,4.5vh,48px) 0 0;padding:0;display:grid;gap:clamp(14px,2.4vh,24px)}
 .beat{position:relative;padding-left:22px;opacity:.32;transition:opacity .45s}
@@ -128,7 +128,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .beat.on{opacity:1}.beat.on::before{background:var(--maroon)}
 .beat b{display:block;font:700 clamp(17px,1.25vw,21px)/1.25 var(--sans);color:var(--ink)}
 .beat span{display:block;margin-top:3px;font-size:clamp(14.5px,1vw,16.5px);line-height:1.5;color:#4a4a4a}
-.yfig{position:relative;height:min(78%,600px);min-height:300px}
+.yfig{position:relative;height:88%;min-height:300px}
 .yfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .yfig svg text{font-family:var(--sans)}.yfig svg text.m{font-family:var(--mono)}
 .ycap{position:absolute;left:0;right:0;bottom:-6px;transform:translateY(100%);padding-top:10px;font:12.5px/1.4 var(--mono);color:var(--ion);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
@@ -143,8 +143,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   .hgrid{grid-template-columns:1fr;height:auto}
   .tw{height:min(70vh,560px);flex:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .prob{height:auto}
-  .pin{position:relative;top:0;height:auto;grid-template-columns:1fr;padding-block:64px 80px}
+  .pin{height:auto;min-height:0;grid-template-columns:1fr;padding-block:64px 80px}
   .yfig{height:420px}
 }
 @media(max-width:640px){
@@ -326,21 +325,29 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
     const sm=(a,b,v)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
     let p=0;
     const draw=()=>{
-      const W=fig.clientWidth,H=fig.clientHeight, nar=W<620, L=nar?2:4, R=nar?8:250, T=nar?70:96, B=10;
+      const W=fig.clientWidth,H=fig.clientHeight, nar=W<620, L=nar?2:4, R=nar?8:250, T=nar?70:110, B=nar?26:34;
       const x=t=>L+(W-L-R)*t, y=v=>T+(H-T-B)*(1-v);
       const draw1=sm(.04,.46,p), mine=sm(.50,.66,p), flag=sm(.72,.80,p);
-      const lab=(px,py,lx,ly,title,sub,col,op)=>{             /* leader line + label, the same style as the band */
+      const lab=(px,py,lx,ly,title,sub,col,op)=>{
         if(nar) return '';
         const w=Math.max(title.length*8.6, sub.length*7.2)+6, right=lx>px;
         const x0=right?lx:lx-w, x1=right?lx+w:lx;
         return `<g opacity="${op}"><path d="M${px} ${py} L${lx} ${ly} L${right?x1:x0} ${ly}" fill="none" stroke="#1E1E1E" stroke-width="1"/>
           <circle cx="${px}" cy="${py}" r="3.4" fill="${col}"/>
           <text x="${right?x0:x1}" y="${ly-26}" text-anchor="${right?'start':'end'}" fill="#1E1E1E" font-size="15.5" font-weight="700">${title}</text>
-          <text x="${right?x0:x1}" y="${ly-9}" text-anchor="${right?'start':'end'}" class="m" fill="#3d4a50" font-size="12">${sub}</text></g>`;
+          <text class="m" x="${right?x0:x1}" y="${ly-9}" text-anchor="${right?'start':'end'}" fill="#3d4a50" font-size="12">${sub}</text></g>`;
       };
       let s='';
+      /* chart paper: a fine clinical grid, like a monitor strip */
+      const cw=W-L-R, ch=H-T-B, mn=nar?10:14, mj=mn*5;
+      s+=`<defs><pattern id="gmin" width="${mn}" height="${mn}" patternUnits="userSpaceOnUse" x="${L}" y="${T}"><path d="M${mn} 0V${mn}H0" fill="none" stroke="rgba(110,15,18,.07)" stroke-width="1"/></pattern>
+            <pattern id="gmaj" width="${mj}" height="${mj}" patternUnits="userSpaceOnUse" x="${L}" y="${T}"><path d="M${mj} 0V${mj}H0" fill="none" stroke="rgba(110,15,18,.14)" stroke-width="1"/></pattern>
+            <clipPath id="gclip"><rect x="${L}" y="${T}" width="${cw}" height="${ch}" rx="16"/></clipPath>
+            <filter id="pglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+          <g clip-path="url(#gclip)"><rect x="${L}" y="${T}" width="${cw}" height="${ch}" fill="#fbfaf9"/><rect x="${L}" y="${T}" width="${cw}" height="${ch}" fill="url(#gmin)"/><rect x="${L}" y="${T}" width="${cw}" height="${ch}" fill="url(#gmaj)"/></g>
+          <rect x="${L}" y="${T}" width="${cw}" height="${ch}" rx="16" fill="none" stroke="rgba(184,184,184,.7)"/>`;
       /* the population band */
-      s+=`<rect x="${L}" y="${y(BAND[1])}" width="${W-L-R}" height="${y(BAND[0])-y(BAND[1])}" rx="16" fill="rgba(217,214,209,.6)"/>`;
+      s+=`<rect x="${L}" y="${y(BAND[1])}" width="${W-L-R}" height="${y(BAND[0])-y(BAND[1])}" rx="12" fill="rgba(184,184,184,.30)"/>`;
       s+=lab(x(.995),y(BAND[1])+26, W-R+36, y(BAND[1])+34,'Lab "normal"','one range, for everyone','#8a8a8a',1);
       if(nar) s+=`<text x="${L+12}" y="${y(BAND[1])+22}" fill="#5C6B73" font-size="12.5" font-weight="600">Lab "normal" · for everyone</text>`;
       /* your band */
@@ -363,23 +370,32 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
         if(nar) s+=`<text x="${fx}" y="${fy-20}" text-anchor="middle" fill="#A65A2E" font-size="13" font-weight="700" opacity="${flag}">VION detects this</text>`;
         /* You vs. you */
         s+=`<text x="${L}" y="${T-(nar?26:34)}" fill="#1E1E1E" font-size="${nar?30:52}" font-weight="300" letter-spacing="-1" opacity="${flag}"><tspan font-weight="800">Everyone</tspan> vs. <tspan font-weight="800" fill="#6E0F12">you</tspan>.</text>`;
-      } else if(draw1>0){
-        const q=pts[pts.length-1]; s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${nar?4:5}" fill="#1E1E1E"/>`;
+      } else if(draw1>0 && draw1<1){
+        const q=pts[pts.length-1];
+        s+=`<line x1="${q[0]}" x2="${q[0]}" y1="${T}" y2="${H-B}" stroke="rgba(30,30,30,.18)" stroke-dasharray="2 4"/>
+            <circle cx="${q[0]}" cy="${q[1]}" r="9" fill="#1E1E1E" opacity=".35" filter="url(#pglow)"/>
+            <circle cx="${q[0]}" cy="${q[1]}" r="${nar?4:5}" fill="#1E1E1E"/>`;
+      }
+      /* monitor readout */
+      if(!nar && draw1>0){
+        const t=Math.min(1,draw1), day=Math.max(1,Math.round(t*364)), out=flag>.5, inMine=mine>.5;
+        const st=out?'outside your normal':inMine?'within your normal':'within lab "normal"';
+        s+=`<g><circle cx="${L+22}" cy="${T+24}" r="4.5" fill="${out?'#A65A2E':'#3E6B61'}">${still?'':'<animate attributeName="opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/>'}</circle>
+            <text class="m" x="${L+36}" y="${T+28}" fill="#1E1E1E" font-size="12.5">DAY ${String(day).padStart(3,'0')} · ${st}</text></g>`;
       }
       svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=s;
       const bi=p<.48?0:p<.7?1:2; beats.forEach((b,i)=>b.classList.toggle('on',i<=bi));
     };
-    const pin=sec.querySelector('.pin');
-    const pinned=()=>getComputedStyle(pin).position==='sticky';
-    const onScroll=()=>{ if(!pinned()) return; const r=sec.getBoundingClientRect(); p=Math.min(1,Math.max(0,-r.top/(sec.offsetHeight-pin.offsetHeight))); draw(); };
-    addEventListener('scroll',onScroll,{passive:true});
-    new ResizeObserver(()=>{ onScroll(); draw(); }).observe(fig);
+    /* plays by itself when the section comes into view; replays each time it returns */
+    let raf=0, t0=0;
+    const DUR=8200;
+    const run=now=>{ if(!t0) t0=now; p=Math.min(1,(now-t0)/DUR); draw(); if(p<1) raf=requestAnimationFrame(run); };
     const io=new IntersectionObserver(e=>{
-      if(!e[0].isIntersecting || pinned()) return; io.disconnect();
-      if(still){ p=1; draw(); return; }
-      const t0=performance.now(); const step=now=>{ p=Math.min(1,(now-t0)/4200); draw(); if(p<1) requestAnimationFrame(step); }; requestAnimationFrame(step);
-    },{threshold:.35});
-    io.observe(fig);
+      if(e[0].isIntersecting){ if(still){ p=1; draw(); return; } cancelAnimationFrame(raf); t0=0; p=0; raf=requestAnimationFrame(run); }
+      else { cancelAnimationFrame(raf); }
+    },{threshold:.45});
+    io.observe(sec);
+    new ResizeObserver(draw).observe(fig);
     draw();
   }
 }
