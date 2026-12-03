@@ -119,15 +119,15 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 
 /* the system: three gaps, one stage */
 .sys{background:#D9D6D1;color:var(--ink);border-top:1px solid rgba(184,184,184,.6)}
-.sys .wrap{min-height:calc(100svh - var(--nav));display:flex;flex-direction:column;gap:clamp(16px,2.6vh,30px);padding-block:clamp(26px,4.4vh,54px)}
+.sys .wrap{min-height:calc(100svh - var(--nav));display:flex;flex-direction:column;gap:clamp(14px,2.2vh,26px);padding-block:clamp(20px,3.6vh,48px)}
 .sys .engr{color:#bdb9b3;text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(13,13,13,.14)}
 .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
-.sys h2{white-space:nowrap;font:300 clamp(30px,3.25vw,68px)/1.05 var(--sans);letter-spacing:-.022em;margin:0}
+.sys h2{white-space:nowrap;font:300 clamp(30px,3.4vw,72px)/1.05 var(--sans);letter-spacing:-.022em;margin:0}
 .sys h2 b{font-weight:800}
-.snum{display:flex;flex:none;background:#fff;border:1px solid rgba(30,30,30,.28);border-radius:16px}
-.snum div{padding:13px 22px 14px}.snum div+div{border-left:1px solid rgba(184,184,184,.7)}
-.snum div b,.scap .fx b{display:block;font:800 clamp(24px,2.1vw,40px)/1 var(--sans);letter-spacing:-.03em;color:var(--maroon);white-space:nowrap}
-.snum div span,.scap .fx span{display:block;margin-top:7px;font:500 11px/1.4 var(--mono);letter-spacing:.05em;color:#4a4a4a;max-width:190px}
+.snum{display:grid;grid-template-columns:1fr 1fr;flex:none;width:clamp(420px,31vw,470px);background:#fff;border:1px solid rgba(30,30,30,.28);border-radius:16px}
+.snum div{padding:11px 18px 12px}.snum div+div{border-left:1px solid rgba(184,184,184,.7)}
+.snum div b{display:block;font:800 clamp(24px,2.1vw,40px)/1 var(--sans);letter-spacing:-.03em;color:var(--maroon);white-space:nowrap}
+.snum div span{display:block;margin-top:7px;font:500 11px/1.4 var(--mono);letter-spacing:.05em;color:#4a4a4a;max-width:190px}
 .gst{flex:1;display:flex;flex-direction:column;background:#F3F3F1;border:1px solid rgba(184,184,184,.8);border-radius:22px;box-shadow:0 30px 60px -44px rgba(13,13,13,.45);overflow:hidden;min-height:0}
 .stabs{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:stretch;border-bottom:1px solid rgba(184,184,184,.6)}
 .stab{position:relative;appearance:none;border:0;background:none;text-align:left;cursor:pointer;padding:15px 24px 16px;font:600 clamp(14px,1.05vw,17px)/1.2 var(--sans);color:#8a8782;border-right:1px solid rgba(184,184,184,.5);transition:color .3s}
@@ -137,17 +137,15 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .sbtn{display:flex;align-items:center;gap:8px;padding:0 16px}
 .sbtn button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(30,30,30,.35);background:none;cursor:pointer;font:500 17px/1 var(--sans);color:var(--ink);transition:background .2s,color .2s}
 .sbtn button:hover{background:var(--ink);color:#F3F3F1}
-.sviz{position:relative;flex:1;min-height:clamp(250px,36vh,430px)}
+.sviz{position:relative;flex:1;min-height:clamp(230px,31vh,430px)}
 .sviz svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sviz svg text{font-family:var(--mono)}.sviz svg text.s{font-family:var(--sans)}
 .sviz .ghint{position:absolute;right:18px;top:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:#8a8782;opacity:0;transition:opacity .3s}
 .gst.hold .ghint{opacity:1}
 .scap{display:flex;align-items:center;gap:clamp(24px,2.6vw,48px);padding:clamp(14px,2.2vh,24px) clamp(22px,2.4vw,40px) clamp(18px,2.6vh,28px);border-top:1px solid rgba(184,184,184,.6)}
-.scap p{margin:0;font:italic 300 clamp(26px,2.9vw,56px)/1.08 var(--sans);letter-spacing:-.022em}
+.scap p{margin:0;font:italic 300 clamp(24px,2.7vw,54px)/1.08 var(--sans);letter-spacing:-.022em}
 .scap p b{font-weight:800}
-.scap .fx{flex:none;padding-left:clamp(24px,2.6vw,48px);border-left:1px solid rgba(184,184,184,.9)}
-.scap .fx span{max-width:260px}
-.scap .fx a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.scap .snum{margin-left:auto}.scap .snum a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .scap>*{transition:opacity .35s}.gst.sw .scap>*{opacity:0}
 /* the problem: the lab report that says normal */
 .prob{position:relative;background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
@@ -195,7 +193,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   .pin{min-height:0;grid-template-columns:1fr;padding-block:64px 80px}
   .sys .wrap{min-height:0;padding-block:56px 64px}
   .shead,.scap{flex-direction:column;align-items:flex-start;gap:18px}
-  .scap .fx{padding-left:0;border-left:0}
+  .snum{width:100%}.scap .snum{margin-left:0}
   .stab{padding:12px 12px 13px;font-size:12.5px}.stab i{display:block;margin:0 0 5px}
   .stabs{grid-template-columns:1fr 1fr 1fr}.sbtn{display:none}
   .sviz{min-height:300px}.sys h2{white-space:normal}
@@ -323,7 +321,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
         <div class="sbtn"><button id="sprev" aria-label="Previous gap">&larr;</button><button id="snext" aria-label="Next gap">&rarr;</button></div>
       </div>
       <div class="sviz"><svg id="ssvg" role="img" aria-label="Animated illustration of three gaps in the health system: the clinic, lab and report loop; one person's reports scattered across separate labs; and the missing personal baseline layer."></svg><span class="ghint">PAUSED · USE THE ARROWS</span></div>
-      <div class="scap"><p id="sline"></p><div class="fx"><b id="sbig"></b><span id="ssrc"></span></div></div>
+      <div class="scap"><p id="sline"></p><div class="snum" id="sfx"></div></div>
     </div>
   </div>
 </section>
@@ -401,12 +399,13 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   /* ---- the system: three gaps on one stage ---- */
   {
     const sec=document.getElementById('system'), stage=document.getElementById('stage'), svg=document.getElementById('ssvg'), viz=svg.parentNode;
-    const tabs=[...stage.querySelectorAll('.stab')], line=document.getElementById('sline'), big=document.getElementById('sbig'), src=document.getElementById('ssrc');
+    const tabs=[...stage.querySelectorAll('.stab')], line=document.getElementById('sline'), fx=document.getElementById('sfx');
     const M='#6E0F12', INK='#1E1E1E', AMB='#A65A2E', NAVY='#34508F', SIL='#B8B8B8', PAP='#FAF9F7';
+    const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
     const CAP=[
-      ['Three visits. One needle. <b>One reading.</b>','1 / 365','DAYS MEASURED'],
-      ['Many labs. <b>No one sees the trend.</b>','&asymp;1','RECORD PER HEALTH ACCOUNT · <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466" target="_blank" rel="noopener">ABDM, JULY 2026</a> · OUR AVERAGE'],
-      ['India&rsquo;s normal is borrowed. <b>Yours doesn&rsquo;t exist.</b>','ICMR','INDIA&rsquo;S RANGES ARE NOT DERIVED FROM INDIANS · <a href="https://epms.icmr.org.in/extramuralstaticweb/callforproposal/eoiV03-2025.pdf" target="_blank" rel="noopener">TERIIP, 2025</a>']];
+      ['Three visits. One needle. <b>One reading.</b>',[['1 / 365','DAYS MEASURED'],['3 visits','FOR A SINGLE READING']]],
+      ['Many labs. <b>No one sees the trend.</b>',[['&asymp;1','RECORD PER HEALTH ACCOUNT · '+L('https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466','ABDM 2026')+', OUR AVERAGE'],['70% &rarr; 2%','CARE THAT IS PRIVATE &rarr; LINKED REPORTS IT SHARED · '+L('https://www.niti.gov.in/hi/node/604','NSS')+', '+L('https://nathealthindia.org/wp-content/uploads/2024/04/CATALYZING-DIGITAL-HEALTH-IN-INDIA.pdf','NATHEALTH 2024')]]],
+      ['India&rsquo;s normal is borrowed. <b>Yours doesn&rsquo;t exist.</b>',[['ICMR','INDIA&rsquo;S RANGES ARE NOT DERIVED FROM INDIANS · '+L('https://epms.icmr.org.in/extramuralstaticweb/callforproposal/eoiV03-2025.pdf','TERIIP 2025')],['26%','POTASSIUM CAN RISE 3.8 &rarr; 4.8 AND STILL READ NORMAL']]]];
     const sm=(a,b,v)=>Math.min(1,Math.max(0,(v-a)/(b-a))), ez=v=>v*v*(3-2*v);
     let seed=5; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
     const RD=[...Array(60)].map(()=>[rnd(),rnd()]);
@@ -418,28 +417,36 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
       for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) g+=`<rect x="${l+gx*(c+1)-6}" y="${t+12+r*24}" width="12" height="12" rx="2" fill="none" stroke="${M}" stroke-width="1.1" opacity=".7"/>`;
       g+=`<rect x="${x-9}" y="${base-24}" width="18" height="24" fill="rgba(110,15,18,.1)" stroke="${M}" stroke-width="1.3"/>`;
       const sy=t-26; g+=`<line x1="${x}" y1="${t}" x2="${x}" y2="${sy+22}" stroke="${M}" stroke-width="1.3"/><rect x="${x-13}" y="${sy-4}" width="26" height="26" rx="5" fill="${PAP}" stroke="${M}" stroke-width="1.4"/>`;
-      g+= kind==='lab' ? `<path d="M${x-3} ${sy+2} v7 l-5 9 h16 l-5 -9 v-7 M${x-5} ${sy+2} h10" fill="none" stroke="${AMB}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`
-                       : `<path d="M${x} ${sy+3} v12 M${x-6} ${sy+9} h12" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round"/>`;
+      const cy=sy+9, A=`fill="none" stroke="${AMB}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"`;
+      g+=({ cross:`<path d="M${x} ${cy-6} v12 M${x-6} ${cy} h12" ${A} stroke-width="2.2"/>`,
+            flask:`<path d="M${x-3} ${cy-7} v7 l-5 9 h16 l-5 -9 v-7 M${x-5} ${cy-7} h10" ${A}/>`,
+            heart:`<path d="M${x} ${cy+7} C${x-11} ${cy} ${x-6} ${cy-9} ${x} ${cy-3} C${x+6} ${cy-9} ${x+11} ${cy} ${x} ${cy+7} Z" ${A}/>`,
+            drop:`<path d="M${x} ${cy-8} C${x+8} ${cy+1} ${x+6} ${cy+8} ${x} ${cy+8} C${x-6} ${cy+8} ${x-8} ${cy+1} ${x} ${cy-8} Z" ${A}/>`,
+            pulse:`<path d="M${x-9} ${cy} h4 l2.5 -7 l4 14 l2.5 -7 h4" ${A}/>`,
+            tube:`<path d="M${x-3.5} ${cy-8} v12 a3.5 3.5 0 0 0 7 0 v-12 M${x-6} ${cy-8} h12 M${x-3.5} ${cy} h7" ${A}/>`,
+            pill:`<g transform="rotate(-35 ${x} ${cy})"><rect x="${x-9}" y="${cy-4.5}" width="18" height="9" rx="4.5" ${A}/><path d="M${x} ${cy-4.5} v9" ${A}/></g>`,
+            doc:`<path d="M${x-6} ${cy-8} h8 l4 4 v12 h-12 z M${x-3} ${cy} h6 M${x-3} ${cy+4} h6" ${A}/>` })[kind]||'';
       return `<g opacity="${o}">${g}</g>`; };
     const SC=[
      /* 01 the loop */
-     (t,W,H,nar)=>{ const k=nar?.5:Math.min(1,W/1570), g=H*.8, xs=nar?[W*.13,W*.42,W*.71]:[W*.09,W*.33,W*.57], names=nar?['1 · CLINIC','2 · LAB','3 · REPORT']:['VISIT 1 · CLINIC','VISIT 2 · LAB','VISIT 3 · REPORT']; let o='';
+     (t,W,H,nar)=>{ const k=nar?.5:Math.min(1,W/1570), g=H*.84, xs=nar?[W*.14,W*.44,W*.76]:[W*.08,W*.31,W*.54], names=nar?['1 · CLINIC','2 · LAB','3 · REPORT']:['VISIT 1 · CLINIC','VISIT 2 · LAB','VISIT 3 · REPORT']; let o='';
        o+=`<line x1="0" x2="${W}" y1="${g}" y2="${g}" stroke="${SIL}" stroke-width="1"/>`;
-       xs.forEach((x,i)=>{ o+=bld(x,g,(i==1?196:160)*k,(i==1?132:164)*k,i==1?'lab':'clinic'); o+=txt(x,g+22,names[i],{z:nar?9:11.5,c:INK,w:600}); });
+       const BW=[150,190,168], BH=nar?[.36,.44,.54]:[.46,.57,.7], BK=['cross','flask','doc'];
+       xs.forEach((x,i)=>{ o+=bld(x,g,BW[i]*k,BH[i]*H,BK[i]); o+=txt(x,g+22,names[i],{z:nar?9:11.5,c:INK,w:600}); });
        if(!nar){ o+=txt((xs[0]+xs[1])/2,g-14,'+ TRAVEL',{c:AMB}); o+=txt((xs[1]+xs[2])/2,g-14,'+ DAYS OF WAITING',{c:AMB}); }
        const a=ez(sm(.03,.2,t)), b=ez(sm(.36,.52,t)), px=xs[0]+(xs[1]-xs[0])*a+(xs[2]-xs[1])*b+46*k, po=1-sm(.66,.74,t);
        o+=person(px,g,1.05*k+.25,INK,po);
-       const n=sm(.2,.27,t)*(1-sm(.32,.36,t)); if(n>0){ const nx=px+26, ny=g-64-(1-n)*26; o+=`<g opacity="${n}" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M${nx+26} ${ny-26} L${nx} ${ny} M${nx+18} ${ny-30} l12 12 M${nx+8} ${ny-8} l-9 9"/><circle cx="${nx-10}" cy="${ny+10}" r="${6+n*8}" stroke-opacity="${.6-n*.4}" stroke-width="1.2"/></g>`+txt(xs[1],g-132*k-46,nar?'NEEDLE':'NEEDLE · PAINFUL · BURDENSOME',{c:AMB,o:n,w:700,z:nar?9.5:12}); }
+       const n=sm(.2,.27,t)*(1-sm(.32,.36,t)); if(n>0){ const nx=px+26, ny=g-64-(1-n)*26; o+=`<g opacity="${n}" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M${nx+26} ${ny-26} L${nx} ${ny} M${nx+18} ${ny-30} l12 12 M${nx+8} ${ny-8} l-9 9"/><circle cx="${nx-10}" cy="${ny+10}" r="${6+n*8}" stroke-opacity="${.6-n*.4}" stroke-width="1.2"/></g>`+txt(xs[1],g-BH[1]*H-46,nar?'NEEDLE':'NEEDLE · PAINFUL · BURDENSOME',{c:AMB,o:n,w:700,z:nar?9.5:12}); }
        const r=sm(.54,.6,t)*po; if(r>0){ o+=sheet(px+30,g-62-(1-r)*-10,1.25,true,r)+txt(px+52,g-58,'✓ NORMAL',{c:NAVY,a:'start',o:r,w:700}); }
-       const cx0=nar?W*.06:W*.70, cw=nar?W*.88:W*.28, cols=nar?52:28, rows=nar?7:13, cell=Math.min(cw/cols,(nar?H*.16:H*.62)/rows), cy0=nar?12:g-rows*cell-6, shown=Math.round(sm(.6,.96,t)*cols*rows);
-       let c=''; for(let i=0;i<Math.min(shown,cols*rows);i++){ const cc=i%cols, rr=(i/cols)|0; c+=`<rect x="${(cx0+cc*cell+1).toFixed(1)}" y="${(cy0+rr*cell+1).toFixed(1)}" width="${(cell-2.4).toFixed(1)}" height="${(cell-2.4).toFixed(1)}" rx="1.5" fill="none" stroke="${i==shown-1?AMB:'#a9a6a0'}" stroke-width="${i==shown-1?1.6:.9}"/>`; }
-       o+=c; if(shown>0) o+=txt(cx0+cols*cell/2,nar?cy0+rows*cell+16:g+22,`THEN · ${Math.min(364,shown)} DAYS OF NOTHING`,{z:nar?9:11.5,c:M,w:700});
+       const cx0=nar?W*.06:W*.67, cw=nar?W*.88:W*.31, cols=nar?52:28, rows=nar?7:13, cell=Math.min(cw/cols,(nar?H*.16:H*.7)/rows), cy0=nar?12:g-rows*cell-6, shown=Math.round(sm(.6,.96,t)*cols*rows);
+       let c=''; for(let i=0;i<cols*rows;i++){ const lit=i<shown; const cc=i%cols, rr=(i/cols)|0; c+=`<rect x="${(cx0+cc*cell+1).toFixed(1)}" y="${(cy0+rr*cell+1).toFixed(1)}" width="${(cell-2.4).toFixed(1)}" height="${(cell-2.4).toFixed(1)}" rx="1.5" fill="none" fill="${lit?'rgba(110,15,18,.06)':'none'}" stroke="${i==shown-1?AMB:lit?'#8d8a85':'#dcd9d4'}" stroke-width="${i==shown-1?1.6:.9}"/>`; }
+       o+=c; o+=txt(cx0+cols*cell/2,nar?cy0+rows*cell+16:g+22,shown>0?`THEN · ${Math.min(364,shown)} DAYS OF NOTHING`:'THE REST OF THE YEAR',{z:nar?9:11.5,c:shown>0?M:'#9a9792',w:700});
        return o; },
      /* 02 scattered records */
-     (t,W,H,nar)=>{ const n=nar?4:7, k=nar?.6:Math.min(1,W/1570), g=H*.78, MON=['JAN','MAR','MAY','JUL','SEP','NOV','JAN'], HS=[104,128,92,140,100,122,96]; let o='', pts=[];
+     (t,W,H,nar)=>{ const n=nar?4:7, k=nar?.6:Math.min(1,W/1570), g=H*.84, MON=['JAN','MAR','MAY','JUL','SEP','NOV','JAN'], HS=[.36,.47,.29,.52,.4,.45,.33], KS=['cross','flask','heart','drop','pulse','tube','pill']; let o='', pts=[];
        o+=txt(nar?10:22,26,'ONE PERSON · '+(nar?'FOUR':'SEVEN')+' REPORTS · '+(nar?'FOUR':'SEVEN')+' PLACES',{a:'start',z:nar?9.5:11.5,c:INK,w:600});
-       for(let i=0;i<n;i++){ const x=W*(.08+.84*i/(n-1)), w=(i%2?140:116)*k, h=HS[i]*1.15*k;
-         o+=`<line x1="${x-w/2-14}" x2="${x+w/2+14}" y1="${g}" y2="${g}" stroke="${SIL}" stroke-width="1.2"/>`+bld(x,g,w,h,i%2?'lab':'clinic');
+       for(let i=0;i<n;i++){ const x=W*(.08+.84*i/(n-1)), w=(i%2?140:116)*k, h=HS[i]*H*(nar?.8:1);
+         o+=`<line x1="${x-w/2-14}" x2="${x+w/2+14}" y1="${g}" y2="${g}" stroke="${SIL}" stroke-width="1.2"/>`+bld(x,g,w,h,KS[i]);
          const d=ez(sm(.04+i*.06,.16+i*.06,t)), sy=(g-h-62)*d-34*(1-d); pts.push([x,sy]);
          o+=sheet(x,sy,nar?1:1.25,true,d)+txt(x,g+20,MON[i],{o:d,c:NAVY,w:700,z:nar?9:11}); }
        for(let i=0;i<n-1;i++){ const q=sm(.56+i*.05,.63+i*.05,t); if(q<=0) continue; const [x1,y1]=pts[i],[x2,y2]=pts[i+1], f=.36*q, ex=x1+18+(x2-x1-36)*f, ey=y1+(y2-y1)*f;
@@ -460,7 +467,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
        [0,1].forEach(i=>{ o+=`<line x1="${(x0+x1)/2}" x2="${(x0+x1)/2}" y1="${ys[i]+sh+4}" y2="${ys[i+1]-4}" stroke="${SIL}" stroke-dasharray="3 5" opacity="${sm(.3+i*.34,.4+i*.34,t)}"/>`; });
        return o; }];
     let cur=0, t=0, last=0, raf=0, vis=false, hold=false; const DUR=[10500,9500,9000];
-    const cap=()=>{ line.innerHTML=CAP[cur][0]; big.innerHTML=CAP[cur][1]; src.innerHTML=CAP[cur][2]; tabs.forEach((b,i)=>{ b.classList.toggle('on',i==cur); b.setAttribute('aria-selected',i==cur); if(i!=cur) b.lastElementChild.style.width=i<cur?'100%':'0'; }); };
+    const cap=()=>{ line.innerHTML=CAP[cur][0]; fx.innerHTML=CAP[cur][1].map(([n,c])=>`<div><b>${n}</b><span>${c}</span></div>`).join(''); tabs.forEach((b,i)=>{ b.classList.toggle('on',i==cur); b.setAttribute('aria-selected',i==cur); if(i!=cur) b.lastElementChild.style.width=i<cur?'100%':'0'; }); };
     const draw=()=>{ const W=viz.clientWidth,H=viz.clientHeight; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=SC[cur](t,W,H,W<620); tabs[cur].lastElementChild.style.width=(t*100).toFixed(1)+'%'; };
     const go=i=>{ cur=(i+3)%3; t=still?1:0; stage.classList.add('sw'); setTimeout(()=>{ cap(); stage.classList.remove('sw'); draw(); },still?0:180); };
     const tick=now=>{ raf=requestAnimationFrame(tick); const dt=Math.min(60,now-(last||now)); last=now; if(hold) return; t+=dt/DUR[cur]; if(t>=1.12){ go(cur+1); return; } const tt=t; t=Math.min(1,t); draw(); t=tt; };
