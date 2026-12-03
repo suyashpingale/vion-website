@@ -47,6 +47,7 @@ nav{display:flex;align-items:center;gap:clamp(24px,3vw,48px);min-height:96px}
 .links a.cur{color:var(--maroon);font-weight:500}.links a.cur::after{right:0;height:2px}
 .talk{background:var(--maroon);color:var(--paper);padding:15px 28px;border-radius:999px;font-size:17px;font-weight:600;transition:background .2s}
 .talk:hover{background:var(--red)}
+.links .mtalk{display:none}
 .menu{display:none;background:none;border:1px solid var(--silver);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;color:var(--graphite)}
 
 /* hero: one screen */
@@ -280,6 +281,10 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   .stage{transform:none}
   :root{--nav:73px}
   .links,.talk{display:none}.menu{display:inline-block}
+  nav{position:relative}
+  nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:#FAFAF8;border-bottom:1px solid var(--silver);padding:8px var(--gut) 16px;box-shadow:0 24px 40px -28px rgba(13,13,13,.4)}
+  nav.open .links .mtalk{display:block;color:var(--maroon);font-weight:700;border-bottom:0}
+  nav.open .links a{padding:14px 0;border-bottom:1px solid rgba(184,184,184,.5);font-size:18px}
   nav{min-height:72px}.brand svg{width:22px}.brand span{font-size:29px}
   .hero{height:auto;min-height:0}
   .hgrid{grid-template-columns:1fr;height:auto}
@@ -320,19 +325,19 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 }
 </style>
 </head>
-<body>
+<body id="top">
 <header class="bar">
   <div class="wrap">
     <nav aria-label="Main">
-      <a class="brand" href="#" aria-label="VION home">
+      <a class="brand" href="#top" aria-label="VION home">
         <svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103" fill="#0D0D0D"/></svg>
         <span aria-hidden="true">ION</span>
       </a>
       <div class="links">
-        <a class="cur" href="#" aria-current="page">Home</a><a href="#science">Science</a><a href="#technology">Technology</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#vision">Vision</a><a href="#press">Press</a>
+        <a class="cur" href="#top" aria-current="page">Home</a><a href="#problem">The problem</a><a href="#system">The system</a><a href="#answer">The answer</a><a href="#behind">Behind VION</a><a class="mtalk" href="#contact">Talk to us</a>
       </div>
       <a class="talk" href="#contact">Talk to us</a>
-      <button class="menu" type="button" aria-label="Open menu">Menu</button>
+      <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
     </nav>
   </div>
 </header>
@@ -443,7 +448,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
         <li class="beat"><i>02</i><b>Compares</b><span>Each reading against your own normal, not everyone&rsquo;s.</span></li>
         <li class="beat"><i>03</i><b>Flags</b><span>Change goes to your doctor, who decides what comes next.</span></li>
       </ol>
-      <a class="more" href="#">How the band works &rarr;</a>
+      <a class="more" href="https://www.youtube.com/watch?v=RvF5IHInav4" target="_blank" rel="noopener">Watch the demo &#8599;</a>
     </div>
   </div>
   <div class="wrap closed">
@@ -491,7 +496,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
       </div>
       <div>
         <h4>EXPLORE</h4>
-        <ul><li><a href="#">Science</a></li><li><a href="#">Technology</a></li><li><a href="#">Roadmap</a></li><li><a href="#">Team</a></li><li><a href="#">Vision</a></li><li><a href="#">Press</a></li></ul>
+        <ul><li><a href="#problem">The problem</a></li><li><a href="#system">The system</a></li><li><a href="#answer">The answer</a></li><li><a href="#behind">Behind VION</a></li><li><a href="#contact">Talk to us</a></li><li><a href="#top">Back to top</a></li></ul>
       </div>
       <div>
         <h4>IN THE PRESS</h4>
@@ -511,6 +516,10 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 <script>
 {
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- mobile menu ---- */
+  { const nv=document.querySelector('nav'), mb=nv.querySelector('.menu'); const set=o=>{ nv.classList.toggle('open',o); mb.setAttribute('aria-expanded',o); mb.textContent=o?'Close':'Menu'; };
+    mb.addEventListener('click',()=>set(!nv.classList.contains('open'))); nv.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false))); }
 
   /* ---- 1. the question arrives word by word ---- */
   document.querySelectorAll('#q .w').forEach((w,i)=>{ w.style.animationDelay=(0.15+i*0.07)+'s'; });

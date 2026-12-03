@@ -4,6 +4,17 @@ Marketing site for VION, a sovereign health intelligence interface. Built with
 Vite, React 19, TypeScript, and Tailwind CSS v4. Deployed on Vercel
 (vion-global.com).
 
+## Landing page (December 2026)
+
+The live page is the static `index.html` at the repo root. It is generated, so do not edit it by hand.
+
+- Master source: `preview/v6.src.html`
+- Generate: `python3 tools/make_index.py` (writes `index.html` with the title, search metadata and asset paths)
+- Images, favicons, `robots.txt`, `sitemap.xml` and the share image live in `public/`
+- `npm run build` then produces `dist/` for Vercel
+
+The earlier React app (`App.tsx`, `components/`) is still in the repo but is no longer loaded by `index.html`.
+
 ## Prerequisites
 
 - Node.js 20+

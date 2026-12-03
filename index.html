@@ -1,120 +1,835 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VION | Biology. Uninterrupted.</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VION | What Happens in the 364 Days Between Your Blood Tests?</title>
+<meta name="description" content="VION is building India’s missing health layer: a needle-free wearable that reads your sweat every day, compares it with your own normal, and tells your doctor when something changes.">
+<link rel="canonical" href="https://www.vion-global.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F3F3F1">
+<meta name="author" content="VION Health Technologies Private Limited">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VION">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://www.vion-global.com/">
+<meta property="og:title" content="VION | What Happens in the 364 Days Between Your Blood Tests?">
+<meta property="og:description" content="VION is building India’s missing health layer: a needle-free wearable that reads your sweat every day, compares it with your own normal, and tells your doctor when something changes.">
+<meta property="og:image" content="https://www.vion-global.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VION: What happens in the 364 days between your blood tests?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VION | What Happens in the 364 Days Between Your Blood Tests?">
+<meta name="twitter:description" content="VION is building India’s missing health layer: a needle-free wearable that reads your sweat every day, compares it with your own normal, and tells your doctor when something changes.">
+<meta name="twitter:image" content="https://www.vion-global.com/og.png">
+<link rel="preload" as="image" href="/assets/band.webp" fetchpriority="high">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "VION", "legalName": "VION Health Technologies Private Limited", "url": "https://www.vion-global.com/", "logo": "https://www.vion-global.com/icon-512.png", "image": "https://www.vion-global.com/og.png", "description": "VION is building India’s missing health layer: a needle-free wearable that reads your sweat every day, compares it with your own normal, and tells your doctor when something changes.", "slogan": "Building India’s missing health layer.", "foundingDate": "2026-04-08", "founders": [{"@type": "Person", "name": "Ark Patil", "jobTitle": "Founder & CEO"}, {"@type": "Person", "name": "Suyash Pingale", "jobTitle": "Co-founder & COO"}], "email": "contact@vion-global.com", "telephone": "+91-96654-37830", "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": "U26511PN2026PTC254313"}, "address": {"@type": "PostalAddress", "streetAddress": "Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7, Deccan Gymkhana", "addressLocality": "Pune", "addressRegion": "Maharashtra", "postalCode": "411004", "addressCountry": "IN"}, "contactPoint": [{"@type": "ContactPoint", "contactType": "enquiries", "email": "contact@vion-global.com", "telephone": "+91-96654-37830", "areaServed": "IN"}], "knowsAbout": ["sweat sensing", "wearable health monitoring", "personal biological baseline", "non-communicable disease", "preventive health"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "VION", "alternateName": "VION Health Technologies", "url": "https://www.vion-global.com/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,300;1,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   calm, clinical, company-first: a human question, answered by Harvard and ICMR
+IDEA    a lab report: the question, the cited evidence, then the instrument with its parts annotated by leader lines
+PICTURE the band rotating into place, then turning gently, with thin leader lines naming what it does
+COLOUR  VION colour code: Soft Lab White ground, Deep Clinical Maroon, Graphite ink, Ion Blue-Grey, Silent Drift Amber
+TYPE    DM Sans bold and light for headlines, Fraunces italic for quotations, IBM Plex Mono for sources
+LAYOUT  one screen: question top left, compact evidence, band right with annotations; proof grid and chart below
+*/
+:root{
+  color-scheme:light;
+  --maroon:#6E0F12;--graphite:#1E1E1E;--ink:#202020;--paper:#F3F3F1;--silver:#B8B8B8;
+  --ion:#5C6B73;--green:#3E6B61;--amber:#A65A2E;--red:#8B1E24;--warm:#D9D6D1;--black:#0D0D0D;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --gut:clamp(20px,3.2vw,60px);
+  --nav:97px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:100px}
+body{background:var(--paper);color:var(--graphite);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--maroon);outline-offset:4px}
+.wrap{width:100%;margin:0 auto;padding-inline:var(--gut);position:relative;z-index:1}
 
-  <!-- Typography Imports -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&family=IBM+Plex+Mono:wght@300;500&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+/* navigation bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(251,251,250,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(184,184,184,.55)}
+nav{display:flex;align-items:center;gap:clamp(24px,3vw,48px);min-height:96px}
+.brand{display:flex;align-items:flex-end;gap:3px;margin-right:auto}
+.brand svg{width:31px;height:auto;margin-bottom:0}
+.brand span{font:700 41px/.72 var(--sans);letter-spacing:.03em;color:var(--black)}
+.links{display:flex;gap:clamp(22px,2.4vw,44px);font-size:17.5px;color:#2b2b2b}
+.links a{position:relative;padding-block:8px}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--maroon);transition:right .3s}
+.links a:hover::after{right:0}
+.links a.cur{color:var(--maroon);font-weight:500}.links a.cur::after{right:0;height:2px}
+.talk{background:var(--maroon);color:var(--paper);padding:15px 28px;border-radius:999px;font-size:17px;font-weight:600;transition:background .2s}
+.talk:hover{background:var(--red)}
+.links .mtalk{display:none}
+.menu{display:none;background:none;border:1px solid var(--silver);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;color:var(--graphite)}
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          screens: {
-            'xs': '375px',
-            '3xl': '1920px',
-            'tv': '2560px',
-          },
-          colors: {
-            cosmos: '#082230',
-            abyss: '#090C12',
-            electro: '#46B3EB',
-            oxblood: '#510701',
-            synapse: '#FFC300',
-            noise: '#F5F7F7',
-            medical: '#FFFFFF',
-          },
-          fontFamily: {
-            sans: ['"Switzer"', '"Inter"', 'sans-serif'],
-            display: ['"EB Garamond"', 'serif'],
-            mono: ['"IBM Plex Mono"', 'monospace'],
-          },
-          fontSize: {
-            'h1': ['clamp(2.5rem, 5vw, 5rem)', { lineHeight: '1.1' }],
-            'h2': ['clamp(2rem, 4vw, 3.75rem)', { lineHeight: '1.1' }],
-            'body1': ['clamp(1rem, 1.5vw, 1.25rem)', { lineHeight: '1.3', fontWeight: '500' }],
-            'body2': ['12px', { lineHeight: '1.3', fontWeight: '500' }],
-            'data': ['clamp(0.875rem, 1.2vw, 1.5rem)', { lineHeight: '1.3' }],
-          },
-          spacing: {
-            '18': '4.5rem',
-            '26': '6.5rem',
-            '42': '10.5rem',
-            '68': '17rem',
-            'gr-1': '16px',
-            'gr-2': '26px',
-            'gr-3': '42px',
-            'gr-4': '68px',
-            'gr-5': '110px',
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #082230;
-      /* cosmos */
-      color: #F5F7F7;
-      /* noise */
-      overflow-x: hidden;
-    }
+/* hero: one screen */
+.hero{position:relative;overflow:hidden;height:calc(100svh - var(--nav));min-height:640px;
+  background:radial-gradient(40% 70% at 76% 46%,#ffffff 0%,rgba(255,255,255,0) 72%),var(--paper)}
+.hgrid{height:100%;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(24px,3vw,64px);padding-block:clamp(22px,4vh,52px) clamp(18px,3vh,36px)}
+.left{align-self:center;display:flex;flex-direction:column;min-height:0}
+.below{margin-top:clamp(70px,19vh,230px)}
+h1 .ln{display:block;white-space:nowrap}
+h1{font:300 clamp(46px,4.95vw,104px)/1.05 var(--sans);letter-spacing:-.022em;margin:0;color:var(--ink);text-wrap:pretty}
+h1 b{font-weight:800}
+h1 em{font-style:normal;color:var(--maroon)}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
 
-    /* Hide scrollbar for Chrome, Safari and Opera */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
+.evid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px}
+.slip{background:#fff;border:1px solid rgba(184,184,184,.6);border-radius:14px;padding:12px 18px 13px;box-shadow:0 12px 28px -22px rgba(13,13,13,.28)}
+.slip .top{display:flex;align-items:center;gap:12px}
+.slip .top img{width:32px;height:32px;object-fit:contain;flex:none}
+.slip .verb{font:600 14px/1.2 var(--sans);color:var(--graphite)}
+.slip .verb small{display:block;font:400 12.5px/1.3 var(--sans);color:var(--ion);margin-top:2px}
+.slip .src{margin-left:auto;font:12px/1.3 var(--mono);color:var(--ion);border-bottom:1px solid rgba(92,107,115,.35);white-space:nowrap}
+.slip .src:hover{color:var(--maroon);border-color:var(--maroon)}
+.slip q{display:block;margin-top:8px;font:700 clamp(18px,1.35vw,23px)/1.28 var(--sans);letter-spacing:-.015em;color:var(--ink);quotes:"\201C" "\201D"}
+.slip .n{display:block;margin-top:6px;font:800 clamp(23px,1.75vw,30px)/1.05 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.slip .n small{display:block;font:400 13.5px/1.4 var(--sans);letter-spacing:0;color:#4a4a4a;margin-top:4px}
+.bridge{margin:clamp(14px,2.2vh,24px) 0 0;max-width:46em;font-size:clamp(16px,1.12vw,18.5px);line-height:1.55;font-weight:300;color:#3a3a3a}
+.bridge b{font-weight:700;color:var(--graphite)}
+.rise{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
 
-    /* Hide scrollbar for IE, Edge and Firefox */
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      /* IE and Edge */
-      scrollbar-width: none;
-      /* Firefox */
-    }
+/* the band, with leader-line annotations */
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;transform:translate(clamp(0px,2.4vw,48px),calc(-1*clamp(14px,3.5vh,40px)))}
+.tw{position:relative;width:min(100%,clamp(616px,41.8vw,836px));flex:none;height:90%;min-height:0;display:grid;place-items:center}
+.bb{cursor:pointer;position:relative;height:92%;aspect-ratio:901/1087;max-width:64%}
+.obj{position:absolute;inset:0;transform-origin:50% 50%;opacity:0;will-change:transform}
+.obj img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 40px 44px rgba(13,13,13,.22))}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));mix-blend-mode:screen;opacity:.25;animation:read 3.4s infinite;pointer-events:none}
+.glow.g1{left:59%;top:42.3%;width:7%;height:2.6%}
+.glow.g2{left:59.4%;top:49.2%;width:10.4%;height:2.8%;animation-delay:.35s}
+.glow.g3{left:61.6%;top:56%;width:6.8%;height:2.6%;animation-delay:.7s}
+@keyframes read{0%,100%{opacity:.15}20%,42%{opacity:1}62%{opacity:.3}}
+.floor{position:absolute;left:20%;right:20%;bottom:2%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(13,13,13,.24),transparent);filter:blur(7px);opacity:0;transition:opacity 1s}
+#ann{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+#ann path{fill:none;stroke:var(--graphite);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
+#ann circle{fill:var(--maroon);opacity:0;transition:opacity .4s}
+#ann.on path{stroke-dashoffset:0}#ann.on circle{opacity:1}
+.lab{position:absolute;z-index:3;font:500 clamp(13px,.85vw,15px)/1.25 var(--sans);color:var(--graphite);opacity:0;transition:opacity .5s .5s;padding-bottom:7px;max-width:min(12.5em,24%)}
+.lab small{display:block;font:400 12px/1.35 var(--mono);color:#3d4a50;margin-top:3px}
+.lab.r{text-align:right}
+.lab.l1{left:0;top:20%}.lab.l2{right:0;top:16%}.lab.l3{right:0;top:66%}.lab.l4{left:0;top:68%}
+.lab b{font-weight:700}
 
-    /* Globally protect images from being dragged, selected, or downloaded */
-    img {
-      -webkit-user-drag: none;
-      -khtml-user-drag: none;
-      -moz-user-drag: none;
-      -o-user-drag: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -khtml-user-select: none;
-      -moz-user-select: none;
-      -o-user-select: none;
-      pointer-events: none;
-      /* Disables right-click menu entirely */
-    }
-  </style>
-  <script type="importmap">
+.tw.on .lab{opacity:1}
+#ann path{transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
+.lab{transition:opacity .35s .25s}
+.tw:not(.on) .lab{transition:opacity .2s}
+.what{position:relative;z-index:2;margin:calc(-1*clamp(4px,1vh,12px)) 0 0;max-width:26em;text-wrap:balance;text-align:center;font:italic 500 clamp(15px,1.08vw,19px)/1.4 var(--sans);letter-spacing:-.01em;color:#161616}
+.what b{font-weight:800}
+
+/* proof */
+.proof{background:var(--black);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-left:1px solid rgba(243,243,241,.12)}
+.cell{padding:34px clamp(18px,1.8vw,32px) 36px;border-right:1px solid rgba(243,243,241,.12)}
+.cell b{display:block;font:700 clamp(18px,1.35vw,22px)/1.2 var(--sans);margin-bottom:8px}
+.cell span{font-size:14.5px;color:#a9a9a6;line-height:1.5}
+.cell.now b{display:flex;align-items:center;gap:10px}
+.cell.now span{font-family:var(--mono);font-size:12.5px}
+.dot{width:10px;height:10px;border-radius:50%;background:#5fae9c;box-shadow:0 0 0 0 rgba(95,174,156,.6);animation:ping 2.4s infinite;flex:none}
+@keyframes ping{70%{box-shadow:0 0 0 11px rgba(95,174,156,0)}100%{box-shadow:0 0 0 0 rgba(95,174,156,0)}}
+
+/* the system: three gaps, one stage */
+.sys{background:#D9D6D1;color:var(--ink);border-top:1px solid rgba(184,184,184,.6)}
+.sys .wrap{min-height:calc(100svh - var(--nav));display:flex;flex-direction:column;gap:clamp(14px,2.2vh,26px);padding-block:clamp(20px,3.6vh,48px)}
+.sys .engr{color:#bdb9b3;text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(13,13,13,.14)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.sys h2{white-space:nowrap;font:300 clamp(34px,4vw,82px)/1.05 var(--sans);letter-spacing:-.022em;margin:0}
+.sys h2 b{font-weight:800}
+.snum{display:grid;grid-template-columns:1fr 1fr;flex:none;width:clamp(420px,31vw,470px);background:#fff;border:1px solid rgba(30,30,30,.28);border-radius:16px}
+.snum div{padding:11px 18px 12px}.snum div+div{border-left:1px solid rgba(184,184,184,.7)}
+.snum div b{display:block;font:800 clamp(24px,2.1vw,40px)/1 var(--sans);letter-spacing:-.03em;color:var(--maroon);white-space:nowrap}
+.snum div span{display:block;margin-top:7px;font:500 11px/1.4 var(--mono);letter-spacing:.05em;color:#4a4a4a;max-width:190px}
+.sfact{margin:clamp(8px,1.4vh,14px) 0 0 clamp(2px,.24vw,5px);font:italic 400 clamp(14px,1.05vw,17px)/1.5 var(--sans);color:#6a6762}.sfact b{font-weight:700;color:#4a4a4a}.sfact i{font-style:normal;margin:0 8px;color:#a5a19b}.sfact span{margin-left:10px;font:normal 500 11px/1 var(--mono);letter-spacing:.05em;color:#8f8b85;white-space:nowrap}
+.gst{flex:1;display:flex;flex-direction:column;background:#F3F3F1;border:1px solid rgba(184,184,184,.8);border-radius:22px;box-shadow:0 30px 60px -44px rgba(13,13,13,.45);overflow:hidden;min-height:0}
+.stabs{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:stretch;border-bottom:1px solid rgba(184,184,184,.6)}
+.stab{position:relative;appearance:none;border:0;background:none;text-align:left;cursor:pointer;padding:15px 24px 16px;font:600 clamp(14px,1.05vw,17px)/1.2 var(--sans);color:#8a8782;border-right:1px solid rgba(184,184,184,.5);transition:color .3s}
+.stab i{font:500 12px/1 var(--mono);font-style:normal;margin-right:10px;color:inherit}
+.stab.on{color:var(--ink)}.stab.on i{color:var(--maroon)}
+.stab u{position:absolute;left:0;bottom:-1px;height:2.5px;width:0;background:var(--maroon)}
+.sbtn{display:flex;align-items:center;gap:8px;padding:0 16px}
+.sbtn button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(30,30,30,.35);background:none;cursor:pointer;font:500 17px/1 var(--sans);color:var(--ink);transition:background .2s,color .2s}
+.sbtn button:hover{background:var(--ink);color:#F3F3F1}
+.sviz{position:relative;flex:1;min-height:clamp(230px,31vh,430px)}
+.sviz svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sviz svg text{font-family:var(--mono)}.sviz svg text.s{font-family:var(--sans)}
+.sviz .ghint{position:absolute;right:18px;top:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:#8a8782;opacity:0;transition:opacity .3s}
+.gst.hold .ghint{opacity:1}
+.scap{display:flex;align-items:center;gap:clamp(24px,2.6vw,48px);padding:clamp(14px,2.2vh,24px) clamp(22px,2.4vw,40px) clamp(18px,2.6vh,28px);border-top:1px solid rgba(184,184,184,.6)}
+.scap p{margin:0;font:italic 300 clamp(24px,2.7vw,54px)/1.08 var(--sans);letter-spacing:-.022em}
+.scap p b{font-weight:800}
+.scap .snum{margin-left:auto}.scap .snum a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.scap>*{transition:opacity .35s}.gst.sw .scap>*{opacity:0}
+/* the answer: the same year, seen */
+.sol{background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
+.sol .pin2{min-height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:clamp(48px,6.4vw,130px);align-items:start;align-content:center;padding-block:clamp(28px,4.6vh,60px)}
+.sol h2{font:300 clamp(36px,3.55vw,74px)/1.06 var(--sans);letter-spacing:-.022em;margin:0;color:var(--ink)}
+.sol h2 b{font-weight:800}.sol .engr{margin-top:-4px}.sol h2 .ln{display:block;white-space:nowrap}
+.sol .beats{margin-top:clamp(28px,5vh,56px);max-width:540px}.sol .beat{padding:clamp(12px,1.8vh,18px) 0}.sol .beat b{font-size:clamp(19px,1.45vw,25px)}.sol .beat span{font-size:clamp(15.5px,1.1vw,18.5px)}.sol .beat{opacity:1}.sol .beat i{color:#6E0F12}
+.sol .more{display:inline-block;margin-top:clamp(18px,3vh,30px);font:600 clamp(15px,1.1vw,18px)/1 var(--sans);color:var(--maroon);border-bottom:1.5px solid currentColor;padding-bottom:4px}
+.acard{background:#F7F6F3;border:1px solid rgba(184,184,184,.65);border-radius:20px;box-shadow:0 30px 60px -40px rgba(13,13,13,.35);overflow:hidden}
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px 8px 24px}
+.ahead .rcap{padding:0}
+.tog{display:inline-flex;padding:4px;border-radius:999px;background:#E9E7E2;border:1px solid rgba(184,184,184,.7)}
+.tog button{appearance:none;border:0;background:none;cursor:pointer;padding:9px 20px;border-radius:999px;font:600 clamp(13.5px,1vw,16px)/1 var(--sans);color:#6a6762;transition:background .3s,color .3s}
+.tog button.on{background:#1E1E1E;color:#F3F3F1}
+.tog button#tgY.on{background:#6E0F12}
+.afig{position:relative;height:clamp(320px,52vh,560px);margin:6px 10px 12px}
+.afig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.afig svg text{font-family:var(--sans)}.afig svg text.m{font-family:var(--mono)}
+.sol .ycap{width:auto;margin:12px 0 0}
+.closed{padding-bottom:clamp(56px,9vh,110px)}
+.closed h3{margin:0 0 clamp(20px,3.4vh,36px);padding-top:22px;border-top:1px solid rgba(184,184,184,.7);font:300 clamp(26px,2.5vw,46px)/1.1 var(--sans);letter-spacing:-.02em}
+.closed h3 b{font-weight:800}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,30px)}
+.ccard{background:#fff;border:1px solid rgba(184,184,184,.7);border-radius:18px;padding:clamp(18px,1.6vw,28px)}
+.ccard em{display:block;font:500 11.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:#8a8782}
+.ccard em u{text-decoration:none;color:#6E0F12;font-weight:700}
+.cviz{display:flex;align-items:center;gap:14px;margin:14px 0 12px}.cviz img{height:clamp(84px,7vw,116px);width:auto;flex:none;transform:rotate(-8deg);animation:bandbob 5s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(13,13,13,.22))}.cviz svg{margin:0;flex:1;min-width:0}.cviz svg.bandline{flex:none;width:clamp(72px,6.2vw,104px)}
+@keyframes bandbob{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-5px)}}
+@keyframes dayfill{0%,8%{fill-opacity:0;stroke-opacity:.3}16%,100%{fill-opacity:1;stroke-opacity:1}}.cviz svg rect{animation:dayfill 7s linear infinite both}
+.ccard svg{display:block;width:100%;height:auto;margin:14px 0 12px}
+.ccard s{display:block;font:400 clamp(14.5px,1.05vw,17px)/1.4 var(--sans);color:#9a9792;text-decoration-color:rgba(110,15,18,.55)}
+.ccard b{display:block;margin-top:6px;font:italic 800 clamp(20px,1.7vw,30px)/1.15 var(--sans);letter-spacing:-.015em;color:var(--ink)}
+.ccard p{margin:8px 0 0;font:italic 400 clamp(14.5px,1.05vw,17px)/1.45 var(--sans);color:#4a4a4a}
+/* the wall: who stands behind VION */
+.wall{position:relative;background:#0D0D0D;color:#F3F3F1;overflow:hidden}
+.wall::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 46% at 50% 42%,rgba(110,15,18,.5),rgba(110,15,18,0) 72%);animation:breathe 7s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+.wall .wrap{padding-block:clamp(64px,10vh,120px) clamp(150px,22vh,240px)}
+.wall .engr{color:#2c2c2c;text-shadow:0 1px 0 rgba(255,255,255,.07),0 -1px 0 #000}
+.wall h2{font:300 clamp(30px,3.5vw,72px)/1.08 var(--sans);letter-spacing:-.024em;margin:0}.wall h2 .ln{display:block;white-space:nowrap}
+.wall h2 b{font-weight:800}
+.wall .hintl{margin:clamp(10px,1.6vh,16px) 0 0 clamp(2px,.24vw,5px);font:italic 400 clamp(14px,1.05vw,17px)/1.5 var(--sans);color:#9a9792}
+.wrow{margin-top:clamp(34px,5.4vh,60px)}
+.wrow>em{display:block;font:500 12px/1 var(--mono);font-style:normal;letter-spacing:.14em;color:#B8B8B8;margin-bottom:16px}
+.wgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.2vw,22px)}
+.wgrid.c6{grid-template-columns:repeat(6,minmax(0,1fr))}.wgrid.c6 .wt .b{padding:16px 16px}.wgrid.c6 .wt .f img{max-width:86%}
+.wt{display:block;color:inherit;text-decoration:none;position:relative;height:clamp(206px,27vh,256px);perspective:1000px;cursor:pointer;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.wall.go .wt{opacity:1;transform:none}
+.wt .in{position:absolute;inset:0;transition:transform .65s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.wt:hover .in,.wt:focus-visible .in,.wt.on .in{transform:rotateX(180deg)}
+.wt .f,.wt .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1px solid rgba(243,243,241,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.wt .f{background:rgba(243,243,241,.03);gap:16px}
+.wt .f img{max-height:clamp(78px,10.6vh,108px);max-width:80%;width:auto;height:auto;opacity:.94}
+.wt .f span{font:500 11.5px/1.3 var(--mono);letter-spacing:.09em;color:#b9b6b1;text-align:center}
+.wt .b{transform:rotateX(180deg);background:#F3F3F1;color:#1E1E1E;align-items:flex-start;justify-content:flex-start;gap:5px;padding:18px 20px}
+.wt .b i{font:600 11px/1.2 var(--mono);font-style:normal;letter-spacing:.1em;color:#6E0F12}
+.wt .b b{font:800 clamp(16px,1.25vw,21px)/1.15 var(--sans);letter-spacing:-.01em;margin:3px 0 4px}
+.wt .b span{font:italic 400 clamp(13px,.95vw,15.5px)/1.35 var(--sans);color:#3e3e3e;padding-left:12px;position:relative}.wt .b span::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:1.5px;background:#6E0F12}
+.wt .b u{margin-top:auto;text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.06em;color:#6E0F12;border-bottom:1.5px solid currentColor;padding-bottom:3px}
+.wt .f .txm{font:800 clamp(26px,2.3vw,40px)/1 var(--sans);letter-spacing:-.02em;color:#F3F3F1;border:1.5px dashed rgba(243,243,241,.4);border-radius:999px;padding:22px 16px}
+.wt .f{transition:border-color .3s,background .3s}.wt:hover .f{border-color:rgba(243,243,241,.4)}
+.wppl{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px clamp(16px,2vw,40px);margin-top:clamp(30px,4.6vh,52px);padding-top:20px;border-top:1px solid rgba(243,243,241,.16)}
+.wppl{flex-wrap:nowrap}.wppl span{white-space:nowrap;font:italic 400 clamp(11.5px,.93vw,16.5px)/1.4 var(--sans);color:#a9a6a1}.wppl{justify-content:space-between}.wppl span b{font-weight:700;color:#F3F3F1;margin-right:8px}
+.wppl a{margin-left:auto;font:600 clamp(14px,1.05vw,17px)/1 var(--sans);color:#F3F3F1;border-bottom:1.5px solid rgba(243,243,241,.6);padding-bottom:4px}
+.sky{position:absolute;left:0;right:0;bottom:0;height:clamp(130px,20vh,220px);pointer-events:none}
+.sky svg{width:100%;height:100%;display:block}
+/* talk to us */
+.talkus{background:var(--paper)}
+.talkus .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,120px);align-items:center;padding-block:clamp(72px,12vh,150px)}
+.talkus h2{font:300 clamp(44px,4.6vw,94px)/1.04 var(--sans);letter-spacing:-.024em;margin:0}
+.talkus h2 b{font-weight:800}.talkus h2 .ln{display:block}
+.talkus .mail{display:inline-block;margin-top:clamp(24px,4vh,44px);font:600 clamp(20px,1.9vw,34px)/1 var(--sans);color:var(--maroon);border-bottom:2px solid currentColor;padding-bottom:6px}
+.ways{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,1.6vh,18px)}
+.ways a{display:grid;grid-template-columns:auto 1fr auto;column-gap:22px;align-items:center;padding:clamp(20px,2.8vh,30px) clamp(20px,1.8vw,32px);background:#fff;border:1px solid rgba(30,30,30,.26);border-radius:18px;color:inherit;transition:border-color .3s,box-shadow .3s,transform .3s}
+.ways i{font:500 13px/1 var(--mono);font-style:normal;color:var(--maroon)}
+.ways b{display:block;font:700 clamp(22px,1.8vw,32px)/1.2 var(--sans)}
+.ways span{display:block;margin-top:5px;font:italic 400 clamp(15.5px,1.15vw,19px)/1.45 var(--sans);color:#3e3e3e}
+.ways em{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(110,15,18,.5);font:400 20px/1 var(--sans);font-style:normal;color:var(--maroon);transition:background .3s,color .3s,transform .3s}
+.ways a:hover{border-color:var(--maroon);box-shadow:0 24px 40px -30px rgba(110,15,18,.5);transform:translateY(-2px)}.ways a:hover em{background:var(--maroon);color:#F3F3F1;transform:translateX(4px)}
+.tels{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font:500 clamp(15px,1.15vw,19px)/1.3 var(--mono);letter-spacing:.02em}
+.tels a{color:var(--ink)}.tels a:hover{color:var(--maroon)}
+/* footer */
+.foot{background:#0D0D0D;color:#b9b6b1;font-size:clamp(14px,1.02vw,16.5px);line-height:1.6}
+.foot .wrap{padding-block:clamp(48px,7vh,84px) 28px}
+.fgrid{display:grid;grid-template-columns:1.3fr .95fr .8fr auto;gap:clamp(28px,3.4vw,70px)}
+.foot .fline{margin:20px 0 0;max-width:none;white-space:nowrap;font:300 clamp(22px,1.95vw,38px)/1.14 var(--sans);letter-spacing:-.02em;color:#F3F3F1}.foot .fline b{font-weight:800;display:block}
+.foot ul.one{grid-template-columns:1fr}
+.foot .brand{color:#F3F3F1;display:inline-flex}.foot .brand span{color:#F3F3F1}.foot .brand svg polygon{fill:#F3F3F1}
+.foot p{margin:16px 0 0;max-width:420px}
+.foot h4{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;color:#8d8a85}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.foot a{color:#F3F3F1}.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot address{font-style:normal}.foot address b{color:#F3F3F1;font-weight:600}
+.fgrid>div:last-child{justify-self:end}
+.fend{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(36px,5vh,60px);padding-top:20px;border-top:1px solid rgba(243,243,241,.14);font:12.5px/1.5 var(--mono);color:#8d8a85}
+/* the problem: the lab report that says normal */
+.prob{position:relative;background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
+.pin{position:relative;min-height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,3.4vw,72px);align-items:stretch;padding-block:clamp(32px,5vh,64px)}
+.lcol{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(40px,7.5vh,84px);padding-block:clamp(8px,2vh,24px)}
+.engr{display:block;margin:0 0 clamp(8px,1.4vh,14px);font:800 clamp(22px,1.9vw,34px)/1 var(--sans);letter-spacing:-.01em;color:#cfccc6;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(13,13,13,.12)}
+.prob h2 .ln{display:block;white-space:nowrap}
+.prob h2{font:300 clamp(44px,4.4vw,90px)/1.05 var(--sans);letter-spacing:-.022em;margin:0;color:var(--ink);text-wrap:balance}
+.prob h2 b{font-weight:800}
+.beats{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:620px}
+.beat{padding:clamp(14px,2.1vh,22px) 0;border-top:1px solid rgba(184,184,184,.75);display:grid;grid-template-columns:auto 1fr;column-gap:18px;opacity:.38;transition:opacity .5s}
+.beat.on{opacity:1}
+.beat i{font:500 13px/1.9 var(--mono);color:var(--maroon);font-style:normal}
+.beat b{display:block;font:700 clamp(21px,1.65vw,29px)/1.25 var(--sans);color:var(--ink)}
+.beat span{grid-column:2;display:block;margin-top:3px;font-style:italic;font-size:clamp(16.5px,1.22vw,20.5px);line-height:1.5;color:#3e3e3e}
+.rcol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.2vh,22px);padding-top:clamp(28px,6vh,72px)}
+.vs{width:min(100%,780px);font:italic 300 clamp(28px,2.4vw,44px)/1.1 var(--sans);letter-spacing:-.025em;margin:0;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}
+.vs.on{opacity:1;transform:none}.vs b{font-weight:800}.vs em{font-style:normal;font-weight:800;color:var(--maroon)}
+.rep{position:relative;width:min(100%,780px);background:#F7F6F3;border:1px solid rgba(184,184,184,.65);border-radius:20px;box-shadow:0 30px 60px -40px rgba(13,13,13,.35);overflow:hidden}
+.rcap{padding:16px 24px 4px;font:600 12px/1.3 var(--mono);letter-spacing:.07em;color:var(--graphite)}
+.rcap span{color:var(--ion);font-weight:500}
+.rtab{padding:2px 24px 12px;border-bottom:1px dashed rgba(184,184,184,.9)}
+.rrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:7px 0;border-bottom:1px solid rgba(184,184,184,.35)}
+.rrow:last-child{border-bottom:0}
+.rrow div{font:600 clamp(15px,1.1vw,18px)/1.2 var(--sans);color:var(--graphite)}
+.rrow div.v{font-weight:500;color:#3a3a3a}
+.ok{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;background:rgba(169,209,238,.35);border:1px solid #A9D1EE;color:#4F86AF;font:700 12px/1 var(--mono);letter-spacing:.08em}
+.yfig{position:relative;height:clamp(320px,50vh,540px);margin:6px 10px 12px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 26px;padding:18px 24px 6px}.leg span{display:inline-flex;align-items:center;gap:9px;color:var(--graphite);font-weight:600}
+.leg i{display:inline-block}.leg .d{width:11px;height:11px;border-radius:50%;background:#34508F}.leg .l{width:26px;height:0;border-top:2px solid #1E1E1E}
+.yfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.yfig svg text{font-family:var(--sans)}.yfig svg text.m{font-family:var(--mono)}
+.ycap{width:min(100%,780px);font:12.5px/1.4 var(--mono);color:var(--ion)}
+
+@media(max-width:1400px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cell{border-bottom:1px solid rgba(243,243,241,.12)}}
+@media(max-width:1180px){
+  .stage{transform:none}
+  :root{--nav:73px}
+  .links,.talk{display:none}.menu{display:inline-block}
+  nav{position:relative}
+  nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:#FAFAF8;border-bottom:1px solid var(--silver);padding:8px var(--gut) 16px;box-shadow:0 24px 40px -28px rgba(13,13,13,.4)}
+  nav.open .links .mtalk{display:block;color:var(--maroon);font-weight:700;border-bottom:0}
+  nav.open .links a{padding:14px 0;border-bottom:1px solid rgba(184,184,184,.5);font-size:18px}
+  nav{min-height:72px}.brand svg{width:22px}.brand span{font-size:29px}
+  .hero{height:auto;min-height:0}
+  .hgrid{grid-template-columns:1fr;height:auto}
+  .tw{height:min(70vh,560px);flex:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pin{min-height:0;grid-template-columns:1fr;padding-block:64px 80px}
+  .sys .wrap{min-height:0;padding-block:56px 64px}
+  .shead,.scap{flex-direction:column;align-items:flex-start;gap:18px}
+  .snum{width:100%}.scap .snum{margin-left:0}
+  .stab{padding:12px 12px 13px;font-size:12.5px}.stab i{display:block;margin:0 0 5px}
+  .stabs{grid-template-columns:1fr 1fr 1fr}.sbtn{display:none}
+  .sviz{min-height:300px}.sys h2{white-space:normal}
+  .sol .pin2{min-height:0;grid-template-columns:1fr;padding-block:64px 40px}.sol .pin2>div:first-child{order:2}
+  .sol h2 .ln{display:inline;white-space:normal}.afig{height:340px}.ahead{flex-direction:column;align-items:flex-start}
+  .cgrid{grid-template-columns:1fr}
+  .talkus .wrap,.fgrid{grid-template-columns:1fr}.fgrid>div:last-child{justify-self:start}.foot .fline{white-space:normal}
+  .wall h2 .ln{display:inline;white-space:normal}.wppl{flex-wrap:wrap}.wppl span{font-size:14px}.wppl{flex-direction:column;align-items:flex-start}
+  .wgrid{grid-template-columns:1fr 1fr;width:100%}.wt{height:214px}
+  .facts li{grid-template-columns:1fr;row-gap:8px}
+  .rcol{align-items:stretch}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .prob h2 .ln{white-space:normal;display:inline}
+  h1 .ln{display:inline;white-space:normal}
+  .evid{grid-template-columns:1fr}
+  .slip .src{display:none}
+  .tw{height:min(64vh,440px)}
+  .bb{max-width:70%}
+  #ann,.lab{display:none}
+  .grid{grid-template-columns:1fr}
+  .yfig{height:320px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wall::before,.cviz img,.cviz svg rect{animation:none}
+  h1 .w,.rise{animation:none;opacity:1;transform:none}
+  .dot,.glow{animation:none}.glow{opacity:.7}
+}
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top" aria-label="VION home">
+        <svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103" fill="#0D0D0D"/></svg>
+        <span aria-hidden="true">ION</span>
+      </a>
+      <div class="links">
+        <a class="cur" href="#top" aria-current="page">Home</a><a href="#problem">The problem</a><a href="#system">The system</a><a href="#answer">The answer</a><a href="#behind">Behind VION</a><a class="mtalk" href="#contact">Talk to us</a>
+      </div>
+      <a class="talk" href="#contact">Talk to us</a>
+      <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="Introduction">
+  <div class="wrap hgrid">
+    <div class="left">
+      <h1 id="q" aria-label="What happens in the 364 days between your blood tests?"><span class="ln"><b><span class="w">What</span> <span class="w">happens</span> <span class="w">in</span> <span class="w">the</span></b></span> <span class="ln"><b><em><span class="w">364</span> <span class="w">days</span></em></b> <span class="w">between</span> <span class="w">your</span></span> <span class="ln"><span class="w">blood</span> <span class="w">tests?</span></span></h1>
+
+      <div class="below">
+      <div class="evid">
+        <article class="slip rise" style="animation-delay:1.05s">
+          <div class="top">
+            <img src="/assets/harvard.webp" alt="Harvard University">
+            <span class="verb">Harvard says<small>Harvard Health Publishing</small></span>
+            <a class="src" href="https://www.health.harvard.edu/a_to_z/pre-diabetes-a-to-z">Source ↗</a>
+          </div>
+          <q>You can have prediabetes for several years without knowing it.</q>
+        </article>
+        <article class="slip rise" style="animation-delay:1.25s">
+          <div class="top">
+            <img src="/assets/icmr.webp" alt="Indian Council of Medical Research">
+            <span class="verb">ICMR counts<small>ICMR-INDIAB · The Lancet, 2023</small></span>
+            <a class="src" href="https://doi.org/10.1016/S2213-8587(23)00119-5">Source ↗</a>
+          </div>
+          <span class="n">237 million Indians<small>101 million with diabetes, 136 million more with prediabetes.</small></span>
+        </article>
+      </div>
+      <p class="bridge rise" style="animation-delay:1.45s">It builds silently, and a <b>yearly blood test</b> sees one day of it. VION is built for the other 364.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="tw" id="tw">
+        <svg id="ann" aria-hidden="true"></svg>
+        <div class="bb" id="bb">
+          <div class="floor" id="floor" aria-hidden="true"></div>
+          <div class="obj" id="obj">
+            <img src="/assets/band.webp" alt="The VION band: a black knit band with three light bars" draggable="false">
+            <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span><span class="glow g3" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="lab l1" id="l1"><b>Needle-free</b><small>reads sweat at rest, on the skin side</small></div>
+        <div class="lab l2 r" id="l2"><b>Four signals, one reading</b><small>chemical · secretory · physiological · behavioural</small></div>
+        <div class="lab l3 r" id="l3"><b>Alerts your doctor</b><small>flags drift, never diagnoses</small></div>
+        <div class="lab l4" id="l4"><b>Learns your normal</b><small>a personal baseline</small></div>
+      </div>
+      <p class="what rise" style="animation-delay:2.6s"><b>VION</b> is a wearable that reads your sweat every day and tells your doctor when something changes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="prob" id="problem" aria-label="The problem">
+  <div class="wrap pin">
+    <div class="lcol">
+      <div><span class="engr" aria-hidden="true">The problem</span><h2><span class="ln"><b>One test a year.</b></span> <span class="ln">364 days nobody sees.</span></h2></div>
+      <ol class="beats">
+        <li class="beat on"><i>01</i><b>Tested once a year</b><span>One day is measured. The report says normal.</span></li>
+        <li class="beat"><i>02</i><b>Read against everyone</b><span>One wide range for all hides personal change.</span></li>
+        <li class="beat"><i>03</i><b>Blind in between</b><span>Nothing watches the months between tests.</span></li>
+      </ol>
+    </div>
+    <div class="rcol">
+      <p class="vs on" id="vs"><b>Lab reports are blind</b> between tests.</p>
+      <div class="rep" id="rep">
+        <div class="rcap leg"><span><i class="d"></i>YOUR REPORT · 1 DAY</span><span><i class="l"></i>YOUR BODY · EVERY DAY</span></div>
+        <div class="yfig" id="yfig" role="img" aria-label="Illustration: a lab report is a single point on test day, marked normal. Over the following 364 days, which the report cannot see, the body's daily trace slowly climbs: a silent drift."><svg id="ysvg"></svg></div>
+      </div>
+      <p class="ycap">Illustrative · one person over a year</p>
+    </div>
+  </div>
+</section>
+
+<section class="sys" id="system" aria-label="The gaps in the system">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="engr" aria-hidden="true">The system</span><h2>The signal exists. <b>The system misses it.</b></h2>
+      <p class="sfact"><b>56.7%</b> of deaths in India are from non-communicable disease <i>·</i> <b>3 to 6 years</b> of silent change before type 2 diabetes is diagnosed <span>SRS 2021–23 · The Lancet, 2009</span></p></div>
+    </div>
+    <div class="gst" id="stage">
+      <div class="stabs" role="tablist">
+        <button class="stab on" role="tab"><i>01</i>The loop<u></u></button>
+        <button class="stab" role="tab"><i>02</i>Scattered records<u></u></button>
+        <button class="stab" role="tab"><i>03</i>The missing layer<u></u></button>
+        <div class="sbtn"><button id="sprev" aria-label="Previous gap">&larr;</button><button id="snext" aria-label="Next gap">&rarr;</button></div>
+      </div>
+      <div class="sviz"><svg id="ssvg" role="img" aria-label="Animated illustration of three gaps in the health system: the clinic, lab and report loop; one person's reports scattered across separate labs; and the missing personal baseline layer."></svg><span class="ghint">PAUSED · USE THE ARROWS</span></div>
+      <div class="scap"><p id="sline"></p><div class="snum" id="sfx"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sol" id="answer" aria-label="The answer">
+  <div class="wrap pin2">
+    <div>
+      <div class="acard">
+        <div class="ahead"><div class="rcap leg"><span><i class="d"></i>BLOOD TEST</span><span><i class="l"></i>VION · EVERY DAY</span></div>
+          <div class="tog" role="group" aria-label="Compare against"><button id="tgE" class="on">Everyone</button><button id="tgY">You</button></div></div>
+        <div class="afig" id="afig" role="img" aria-label="Illustration: the same year as before, now read every day. Against the lab's range for everyone, the slow climb stays inside normal and no one is told. Against the person's own normal, the change is flagged to their doctor months before the next yearly test."><svg id="asvg"></svg></div>
+      </div>
+      <p class="ycap">Illustrative · the same person, the same year</p>
+    </div>
+    <div>
+      <span class="engr" aria-hidden="true">The answer</span>
+      <h2><span class="ln">The other 364 days,</span> <span class="ln"><b>read against you.</b></span></h2>
+      <ol class="beats">
+        <li class="beat"><i>01</i><b>Reads</b><span>Sweat, at rest, without a needle. Every day.</span></li>
+        <li class="beat"><i>02</i><b>Compares</b><span>Each reading against your own normal, not everyone&rsquo;s.</span></li>
+        <li class="beat"><i>03</i><b>Flags</b><span>Change goes to your doctor, who decides what comes next.</span></li>
+      </ol>
+      <a class="more" href="https://www.youtube.com/watch?v=RvF5IHInav4" target="_blank" rel="noopener">Watch the demo &#8599;</a>
+    </div>
+  </div>
+  <div class="wrap closed">
+    <h3>Three gaps, <b>closed.</b></h3>
+    <div class="cgrid">
+      <div class="ccard"><em>01 · THE LOOP, <u>CLOSED</u></em><div class="cviz"><img class="bandmini" alt="" aria-hidden="true"><svg viewBox="0 0 226 96" fill="none" aria-hidden="true"><rect x="4.0" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.00s"/><rect x="19.6" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.07s"/><rect x="35.2" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.14s"/><rect x="50.8" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.21s"/><rect x="66.4" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.28s"/><rect x="82.0" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.35s"/><rect x="97.6" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.42s"/><rect x="113.2" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.49s"/><rect x="128.8" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.56s"/><rect x="144.4" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.63s"/><rect x="160.0" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.70s"/><rect x="175.6" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.77s"/><rect x="191.2" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.84s"/><rect x="206.8" y="14.0" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.91s"/><rect x="4.0" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:0.98s"/><rect x="19.6" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.05s"/><rect x="35.2" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.12s"/><rect x="50.8" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.19s"/><rect x="66.4" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.26s"/><rect x="82.0" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.33s"/><rect x="97.6" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.40s"/><rect x="113.2" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.47s"/><rect x="128.8" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.54s"/><rect x="144.4" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.61s"/><rect x="160.0" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.68s"/><rect x="175.6" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.75s"/><rect x="191.2" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.82s"/><rect x="206.8" y="29.6" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.89s"/><rect x="4.0" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:1.96s"/><rect x="19.6" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.03s"/><rect x="35.2" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.10s"/><rect x="50.8" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.17s"/><rect x="66.4" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.24s"/><rect x="82.0" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.31s"/><rect x="97.6" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.38s"/><rect x="113.2" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.45s"/><rect x="128.8" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.52s"/><rect x="144.4" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.59s"/><rect x="160.0" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.66s"/><rect x="175.6" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.73s"/><rect x="191.2" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.80s"/><rect x="206.8" y="45.2" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.87s"/><rect x="4.0" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:2.94s"/><rect x="19.6" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.01s"/><rect x="35.2" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.08s"/><rect x="50.8" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.15s"/><rect x="66.4" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.22s"/><rect x="82.0" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.29s"/><rect x="97.6" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.36s"/><rect x="113.2" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.43s"/><rect x="128.8" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.50s"/><rect x="144.4" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.57s"/><rect x="160.0" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.64s"/><rect x="175.6" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.71s"/><rect x="191.2" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.78s"/><rect x="206.8" y="60.8" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.85s"/><rect x="4.0" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.92s"/><rect x="19.6" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:3.99s"/><rect x="35.2" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.06s"/><rect x="50.8" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.13s"/><rect x="66.4" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.20s"/><rect x="82.0" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.27s"/><rect x="97.6" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.34s"/><rect x="113.2" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.41s"/><rect x="128.8" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.48s"/><rect x="144.4" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.55s"/><rect x="160.0" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.62s"/><rect x="175.6" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.69s"/><rect x="191.2" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.76s"/><rect x="206.8" y="76.4" width="12" height="12" rx="-89.5" fill="rgba(92,107,115,.16)" stroke="#5C6B73" stroke-width="1" style="animation-delay:4.83s"/></svg></div><s>Three visits. One needle. One reading.</s><b>No visit. No needle. Every day.</b><p>A band worn at home takes the place of the clinic, the lab and the wait.</p></div>
+      <div class="ccard"><em>02 · SCATTERED RECORDS, <u>IN ONE PLACE</u></em><svg viewBox="0 0 320 96" fill="none" aria-hidden="true"><path d="M14 18 h9 l5 5 v15 h-14 z" fill="#fff" stroke="#34508F" stroke-width="1.2" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="0.00s" repeatCount="indefinite"/></path><path d="M21 40 Q21 70 40 74" stroke="#B8B8B8" stroke-width="1" stroke-dasharray="2 4"/><path d="M38 27 h9 l5 5 v15 h-14 z" fill="#fff" stroke="#34508F" stroke-width="1.2" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="0.35s" repeatCount="indefinite"/></path><path d="M45 49 Q45 70 64 74" stroke="#B8B8B8" stroke-width="1" stroke-dasharray="2 4"/><path d="M62 36 h9 l5 5 v15 h-14 z" fill="#fff" stroke="#34508F" stroke-width="1.2" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="0.70s" repeatCount="indefinite"/></path><path d="M69 58 Q69 70 88 74" stroke="#B8B8B8" stroke-width="1" stroke-dasharray="2 4"/><path d="M86 18 h9 l5 5 v15 h-14 z" fill="#fff" stroke="#34508F" stroke-width="1.2" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="1.05s" repeatCount="indefinite"/></path><path d="M93 40 Q93 70 112 74" stroke="#B8B8B8" stroke-width="1" stroke-dasharray="2 4"/><path d="M110 27 h9 l5 5 v15 h-14 z" fill="#fff" stroke="#34508F" stroke-width="1.2" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="1.40s" repeatCount="indefinite"/></path><path d="M117 49 Q117 70 136 74" stroke="#B8B8B8" stroke-width="1" stroke-dasharray="2 4"/><path d="M134 36 h9 l5 5 v15 h-14 z" fill="#fff" stroke="#34508F" stroke-width="1.2" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="1.75s" repeatCount="indefinite"/></path><path d="M141 58 Q141 70 160 74" stroke="#B8B8B8" stroke-width="1" stroke-dasharray="2 4"/><path d="M158 18 h9 l5 5 v15 h-14 z" fill="#fff" stroke="#34508F" stroke-width="1.2" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="2.10s" repeatCount="indefinite"/></path><path d="M165 40 Q165 70 184 74" stroke="#B8B8B8" stroke-width="1" stroke-dasharray="2 4"/><path d="M14 78 C60 70 90 84 130 74 S200 62 258 50" stroke="#5C6B73" stroke-width="2.2" stroke-linecap="round"/><circle cx="286" cy="38" r="9" fill="#1E1E1E"/><path d="M270 74 v-10 a16 16 0 0 1 32 0 v10 z" fill="#1E1E1E"/><path d="M280 62 h12 M286 56 v12" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle r="4.5" fill="#6E0F12"><animateMotion dur="4s" repeatCount="indefinite" path="M14 78 C60 70 90 84 130 74 S200 62 258 50"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="4s" repeatCount="indefinite"/></circle></svg><s>Many labs. No one sees the trend.</s><b>One record. One doctor sees it.</b><p>Every reading joins one continuous record, sent to your own clinician.</p></div>
+      <div class="ccard"><em>03 · THE MISSING LAYER, <u>BUILT</u></em><svg viewBox="0 0 320 96" fill="none" aria-hidden="true"><path d="M40 4 H250 L230 24 H20 Z" fill="rgba(52,80,143,.05)" stroke="#34508F" stroke-width="1.4" /><circle cx="93" cy="16" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.4s" repeatCount="indefinite"/></circle><circle cx="117" cy="16" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.8s" repeatCount="indefinite"/></circle><circle cx="163" cy="10" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="52" cy="19" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="1.6s" repeatCount="indefinite"/></circle><circle cx="97" cy="12" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="2.0s" repeatCount="indefinite"/></circle><circle cx="229" cy="15" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="2.4s" repeatCount="indefinite"/></circle><circle cx="201" cy="15" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="165" cy="11" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.4s" repeatCount="indefinite"/></circle><circle cx="164" cy="19" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.8s" repeatCount="indefinite"/></circle><circle cx="144" cy="18" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="171" cy="10" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="1.6s" repeatCount="indefinite"/></circle><circle cx="186" cy="16" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="2.0s" repeatCount="indefinite"/></circle><circle cx="104" cy="9" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="2.4s" repeatCount="indefinite"/></circle><circle cx="206" cy="15" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="179" cy="20" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.4s" repeatCount="indefinite"/></circle><circle cx="179" cy="20" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.8s" repeatCount="indefinite"/></circle><circle cx="121" cy="19" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="130" cy="20" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="1.6s" repeatCount="indefinite"/></circle><circle cx="208" cy="10" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="2.0s" repeatCount="indefinite"/></circle><circle cx="74" cy="12" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="2.4s" repeatCount="indefinite"/></circle><circle cx="224" cy="14" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="163" cy="13" r="1.7" fill="#34508F"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" begin="0.4s" repeatCount="indefinite"/></circle><path d="M40 36 H250 L230 56 H20 Z" fill="rgba(184,184,184,.25)" stroke="#1E1E1E" stroke-width="1.4" /><path d="M40 36 H110 L90 56 H20 Z" fill="rgba(166,90,46,.3)"/><path d="M40 68 H250 L230 88 H20 Z" fill="rgba(92,107,115,.22)" stroke="#5C6B73" stroke-width="1.4" /><text x="262" y="83" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="700" letter-spacing=".06em" fill="#5C6B73">YOURS</text><text x="262" y="51" font-family="IBM Plex Mono,monospace" font-size="9.5" letter-spacing=".06em" fill="#5b5b5b">INDIA</text><defs><clipPath id="yfill"><rect x="20" y="66" height="24" width="0"><animate attributeName="width" values="0;232;232;0" keyTimes="0;.7;.92;1" dur="6s" repeatCount="indefinite"/></rect></clipPath></defs><path d="M40 68 H250 L230 88 H20 Z" fill="rgba(110,15,18,.28)" clip-path="url(#yfill)"/></svg><s>India&rsquo;s normal is borrowed. Yours doesn&rsquo;t exist.</s><b>Your normal, built daily.</b><p>Together, personal baselines become the layer India lacks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="behind" aria-label="Who stands behind VION">
+  <div class="wrap">
+    <span class="engr" aria-hidden="true">Behind VION</span>
+    <h2><span class="ln">Advised and reviewed by doctors and professors from</span> <span class="ln"><b>some of the world&rsquo;s leading institutions.</b></span></h2>
+    <div class="wrow"><em>NATIONAL INSTITUTES</em><div class="wgrid"><a class="wt" href="https://esc365.escardio.org/person/262806" target="_blank" rel="noopener" aria-label="AIIMS New Delhi: clinical advisor. Dr Sudhir Shetkar. Opens profile in a new tab." style="transition-delay:0.00s"><div class="in"><div class="f"><img src="/assets/logos/aiims.webp" alt="AIIMS New Delhi" loading="lazy"><span>AIIMS NEW DELHI</span></div><div class="b"><i>CLINICAL ADVISOR</i><b>Dr Sudhir Shetkar</b><span>DM Cardiology, 2010–12</span><span>Post-DM fellow, 2013</span><span>AIIMS–IIT Delhi Biodesign panel interviewed VION, 2026</span><u>View profile &#8599;</u></div></div></a><a class="wt" href="https://nnfc.cense.iisc.ac.in/" target="_blank" rel="noopener" aria-label="IISc Bangalore: vion.  . Opens profile in a new tab." style="transition-delay:0.09s"><div class="in"><div class="f"><img src="/assets/logos/iisc.webp" alt="IISc Bangalore" loading="lazy"><span>IISC BANGALORE</span></div><div class="b"><i>VION</i><span>Fabrication feasibility reviewed with CeNSE/NNFC</span><span>All India Rank 2 from ISSS, based at IISc</span><u>Visit NNFC &#8599;</u></div></div></a><a class="wt" href="https://www.ihfc.co.in" target="_blank" rel="noopener" aria-label="IIT Delhi: vion.  . Opens profile in a new tab." style="transition-delay:0.18s"><div class="in"><div class="f"><img src="/assets/logos/iitd.webp" alt="IIT Delhi" loading="lazy"><span>IIT DELHI</span></div><div class="b"><i>VION</i><span>Selected for incubation at IHFC, its technology innovation hub</span><span>Interviewed by the AIIMS–IIT Delhi School of International Biodesign</span><u>Visit IHFC &#8599;</u></div></div></a><a class="wt" href="http://faculty.iiitdmj.ac.in/faculty/ptandon" target="_blank" rel="noopener" aria-label="IIT Kanpur: institutional advisor. Prof. Puneet Tandon. Opens profile in a new tab." style="transition-delay:0.27s"><div class="in"><div class="f"><img src="/assets/logos/iitk.webp" alt="IIT Kanpur" loading="lazy"><span>IIT KANPUR</span></div><div class="b"><i>INSTITUTIONAL ADVISOR</i><b>Prof. Puneet Tandon</b><span>PhD, 2003 · M.Tech., 1995</span><span>Research Engineer, 1998–2002</span><u>View profile &#8599;</u></div></div></a><a class="wt" href="https://me.iiitdmj.ac.in/faculty.html" target="_blank" rel="noopener" aria-label="IIT (BHU) Varanasi: co-investigator. Dr Avinash Ravi Raja. Opens profile in a new tab." style="transition-delay:0.36s"><div class="in"><div class="f"><img src="/assets/logos/iitbhu.webp" alt="IIT (BHU) Varanasi" loading="lazy"><span>IIT (BHU) VARANASI</span></div><div class="b"><i>CO-INVESTIGATOR</i><b>Dr Avinash Ravi Raja</b><span>PhD, Mechanical Engineering</span><u>View profile &#8599;</u></div></div></a></div></div>
+    <div class="wrow"><em>HOSPITALS AND UNIVERSITIES</em><div class="wgrid"><a class="wt" href="https://www.apollo247.com/doctors/dr-sudhir-s-shetkar-8e62c9c1-6741-4777-9d7a-815934a16070" target="_blank" rel="noopener" aria-label="Apollo Hospitals: clinical advisor. Dr Sudhir Shetkar. Opens profile in a new tab." style="transition-delay:0.45s"><div class="in"><div class="f"><img src="/assets/logos/apollo.webp" alt="Apollo Hospitals" loading="lazy"><span>APOLLO HOSPITALS</span></div><div class="b"><i>CLINICAL ADVISOR</i><b>Dr Sudhir Shetkar</b><span>Founder consultant cardiologist, Nashik, from 2014</span><span>Helped establish its cardiology department</span><u>View profile &#8599;</u></div></div></a><a class="wt" href="https://www.medicoverhospitals.in/doctors/dr-sudhir-suryakant-shetkar" target="_blank" rel="noopener" aria-label="Medicover Hospitals: clinical advisor. Dr Sudhir Shetkar. Opens profile in a new tab." style="transition-delay:0.54s"><div class="in"><div class="f"><img src="/assets/logos/medicover.webp" alt="Medicover Hospitals" loading="lazy"><span>MEDICOVER HOSPITALS</span></div><div class="b"><i>CLINICAL ADVISOR</i><b>Dr Sudhir Shetkar</b><span>Senior Consultant Interventional Cardiologist</span><span>FESC · FSCAI</span><u>View profile &#8599;</u></div></div></a><a class="wt" href="https://www.manipalhospitals.com/mukundapur/doctors/dr-milind-deogaonkar-neurosurgeon/" target="_blank" rel="noopener" aria-label="Manipal Hospitals: reviewed with. Dr Milind Deogaonkar. Opens profile in a new tab." style="transition-delay:0.63s"><div class="in"><div class="f"><img src="/assets/logos/manipal.webp" alt="Manipal Hospitals" loading="lazy"><span>MANIPAL HOSPITALS</span></div><div class="b"><i>REVIEWED WITH</i><b>Dr Milind Deogaonkar</b><span>Director and Senior Consultant, Neurosurgery</span><u>View profile &#8599;</u></div></div></a><a class="wt" href="https://www.manipalhospitals.com/mukundapur/doctors/dr-milind-deogaonkar-neurosurgeon/" target="_blank" rel="noopener" aria-label="Cleveland Clinic: reviewed with. Dr Milind Deogaonkar. Opens profile in a new tab." style="transition-delay:0.72s"><div class="in"><div class="f"><img src="/assets/logos/cleveland.webp" alt="Cleveland Clinic" loading="lazy"><span>CLEVELAND CLINIC</span></div><div class="b"><i>REVIEWED WITH</i><b>Dr Milind Deogaonkar</b><span>Fellow, functional neurosurgery</span><span>Post-doctoral fellow, neurosciences</span><span>Six Innovator Awards, 2007–12</span><u>View profile &#8599;</u></div></div></a><a class="wt" href="https://pharmacy.hsc.wvu.edu/News/Story?headline=new-providers-july-2019" target="_blank" rel="noopener" aria-label="West Virginia University: reviewed with. Dr Milind Deogaonkar. Opens profile in a new tab." style="transition-delay:0.81s"><div class="in"><div class="f"><img src="/assets/logos/wvu.webp" alt="West Virginia University" loading="lazy"><span>WEST VIRGINIA UNIVERSITY</span></div><div class="b"><i>REVIEWED WITH</i><b>Dr Milind Deogaonkar</b><span>Professor of Neurosurgery, Rockefeller Neuroscience Institute, from 2019</span><span>Now Professor Emeritus</span><u>View source &#8599;</u></div></div></a></div></div>
+    <div class="wppl"><span><b>Dr Sudhir Shetkar</b>Interventional cardiologist</span><span><b>Dr Milind Deogaonkar</b>Neurosurgeon</span><span><b>Prof. Puneet Tandon</b>Professor of engineering and design</span><span><b>Dr Avinash Ravi Raja</b>Materials engineering</span></div>
+  </div>
+  <div class="sky" aria-hidden="true"><svg id="sky" preserveAspectRatio="none"></svg></div>
+</section>
+<section class="talkus" id="contact" aria-label="Talk to us">
+  <div class="wrap">
+    <div>
+      <span class="engr" aria-hidden="true">Talk to us</span>
+      <h2><span class="ln">Help us see</span> <span class="ln"><b>the other 364 days.</b></span></h2>
+      <a class="mail" href="mailto:contact@vion-global.com">contact@vion-global.com</a>
+      <div class="tels"><a href="tel:+919665437830">+91 96654 37830</a><a href="tel:+918669338496">+91 86693 38496</a></div>
+    </div>
+    <ul class="ways">
+      <li><a href="mailto:contact@vion-global.com?subject=Hospital%20enquiry"><i>01</i><div><b>Hospitals</b><span>Offer your members a reading every day, not one a year.</span></div><em aria-hidden="true">&rarr;</em></a></li>
+      <li><a href="mailto:contact@vion-global.com?subject=Research%20collaboration"><i>02</i><div><b>Researchers</b><span>Help write the first personal baselines for sweat.</span></div><em aria-hidden="true">&rarr;</em></a></li>
+      <li><a href="mailto:contact@vion-global.com?subject=Investor%20enquiry"><i>03</i><div><b>Investors</b><span>Back the layer India is missing.</span></div><em aria-hidden="true">&rarr;</em></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top" aria-label="VION home"><svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103"/></svg><span>ION</span></a>
+        <p class="fline">Building India&rsquo;s <b>missing health layer.</b></p>
+      </div>
+      <div>
+        <h4>EXPLORE</h4>
+        <ul><li><a href="#problem">The problem</a></li><li><a href="#system">The system</a></li><li><a href="#answer">The answer</a></li><li><a href="#behind">Behind VION</a></li><li><a href="#contact">Talk to us</a></li><li><a href="#top">Back to top</a></li></ul>
+      </div>
+      <div>
+        <h4>IN THE PRESS</h4>
+        <ul class="one"><li><a href="https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/" target="_blank" rel="noopener">ETV Bharat &#8599;</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener">Rajasthan Patrika &#8599;</a></li><li><a href="https://www.youtube.com/watch?v=RvF5IHInav4" target="_blank" rel="noopener">Watch the demo &#8599;</a></li></ul>
+      </div>
+      <div>
+        <h4>COMPANY</h4>
+        <address><b>VION Health Technologies Private Limited</b><br>Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7,<br>Deccan Gymkhana, Pune 411004, Maharashtra, India<br>CIN U26511PN2026PTC254313<br><a href="mailto:contact@vion-global.com">contact@vion-global.com</a><br><a href="tel:+919665437830">+91 96654 37830</a> · <a href="tel:+918669338496">+91 86693 38496</a></address>
+      </div>
+    </div>
+    <div class="fend"><span>&copy; 2026 VION Health Technologies Private Limited · DPIIT-recognised startup · Made in India</span><span>VION does not diagnose. Clinical decisions rest with the treating doctor.</span></div>
+  </div>
+</footer>
+
+
+
+<script>
 {
-  "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "framer-motion": "https://esm.sh/framer-motion@^12.31.0",
-    "react": "https://esm.sh/react@^19.2.4",
-    "react/": "https://esm.sh/react@^19.2.4/"
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- mobile menu ---- */
+  { const nv=document.querySelector('nav'), mb=nv.querySelector('.menu'); const set=o=>{ nv.classList.toggle('open',o); mb.setAttribute('aria-expanded',o); mb.textContent=o?'Close':'Menu'; };
+    mb.addEventListener('click',()=>set(!nv.classList.contains('open'))); nv.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false))); }
+
+  /* ---- 1. the question arrives word by word ---- */
+  document.querySelectorAll('#q .w').forEach((w,i)=>{ w.style.animationDelay=(0.15+i*0.07)+'s'; });
+
+  /* ---- 2. the band render: rotates gently into place, then sways; leader lines follow it ---- */
+  const tw=document.getElementById('tw'), bb=document.getElementById('bb'), obj=document.getElementById('obj'),
+        floor=document.getElementById('floor'), ann=document.getElementById('ann');
+  const LABS=['l1','l2','l3','l4'].map(id=>document.getElementById(id));
+  const NS='http://www.w3.org/2000/svg', paths=[], dots=[];
+  for(let i=0;i<4;i++){
+    const p=document.createElementNS(NS,'path'); p.setAttribute('pathLength','1'); ann.appendChild(p); paths.push(p);
+    const c=document.createElementNS(NS,'circle'); c.setAttribute('r','3.4'); ann.appendChild(c); dots.push(c);
+  }
+  /* draw leader line i from a point (x,y) in the band box to its label */
+  const line=(i,x,y)=>{
+    const tb=tw.getBoundingClientRect(), L=LABS[i], lb=L.getBoundingClientRect();
+    const lx0=lb.left-tb.left, lx1=lb.right-tb.left, ly=lb.bottom-tb.top, right=L.classList.contains('r');
+    const near=right?lx0-4:lx1+4, far=right?lx1:lx0;
+    x+=bb.offsetLeft; y+=bb.offsetTop;
+    paths[i].setAttribute('d',`M${x.toFixed(1)} ${y.toFixed(1)} L${near.toFixed(1)} ${ly.toFixed(1)} L${far.toFixed(1)} ${ly.toFixed(1)}`);
+    dots[i].setAttribute('cx',x.toFixed(1)); dots[i].setAttribute('cy',y.toFixed(1));
+  };
+  const showLines=()=>{ ann.classList.add('on'); tw.classList.add('on'); };
+  const annOff=()=>getComputedStyle(ann).display==='none';
+  window.__vion={still,tw,bb,floor,line,showLines,annOff};
+
+  window.__vion.flat=()=>{
+    const NW=901, NH=1087, BASE=-14, ANCH=[[300,420],[560,474],[586,622],[292,760]]; // skin side, sensor window, lights, lower skin side
+    const ease=t=>1-Math.pow(1-t,3); let t0=null, on=false;
+    const place=(theta,dy,s)=>{
+      obj.style.transform=`translateY(${dy.toFixed(2)}px) rotate(${theta.toFixed(3)}deg) scale(${s.toFixed(4)})`;
+      if(annOff()) return;
+      const W=bb.offsetWidth,H=bb.offsetHeight,r=theta*Math.PI/180,co=Math.cos(r),si=Math.sin(r);
+      ANCH.forEach(([ax,ay],i)=>{ const px=ax/NW*W-W/2, py=ay/NH*H-H/2; line(i,W/2+(px*co-py*si)*s, H/2+(px*si+py*co)*s+dy); });
+    };
+    const frame=now=>{
+      if(t0===null) t0=now; const t=(now-t0)/1000; let th=BASE,dy=0,s=1,op=1;
+      if(t<1.5){op=0;th=BASE-18;s=.95;dy=10;}
+      else if(t<3){const k=ease((t-1.5)/1.5);th=BASE-18*(1-k);s=.95+.05*k;op=Math.min(1,(t-1.5)/.9);dy=10*(1-k);}
+      else{const u=t-3;th=BASE+5*Math.sin(u*2*Math.PI/9);dy=-7*Math.sin(u*2*Math.PI/6);}
+      obj.style.opacity=op; floor.style.opacity=op; place(th,dy,s);
+      requestAnimationFrame(frame);
+    };
+    if(still){ obj.style.opacity=1; floor.style.opacity=1; new ResizeObserver(()=>place(BASE,0,1)).observe(tw); }
+    else requestAnimationFrame(frame);
+  };
+  window.__vion.flat();
+  /* features appear only while the pointer is on the band (tap on touch screens) */
+  const hide=()=>{ ann.classList.remove('on'); tw.classList.remove('on'); };
+  bb.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') showLines(); });
+  bb.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hide(); });
+  bb.addEventListener('click',()=>{ tw.classList.contains('on')?hide():showLines(); });
+
+  /* ---- the system: three gaps on one stage ---- */
+  {
+    const sec=document.getElementById('system'), stage=document.getElementById('stage'), svg=document.getElementById('ssvg'), viz=svg.parentNode;
+    const tabs=[...stage.querySelectorAll('.stab')], line=document.getElementById('sline'), fx=document.getElementById('sfx');
+    const M='#6E0F12', INK='#1E1E1E', AMB='#A65A2E', NAVY='#34508F', SIL='#B8B8B8', PAP='#FAF9F7';
+    const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+    const CAP=[
+      ['Three visits. One needle. <b>One reading.</b>',[['1 / 365','DAYS MEASURED'],['3 visits','FOR A SINGLE READING']]],
+      ['Many labs. <b>No one sees the trend.</b>',[['&asymp;1','RECORD PER HEALTH ACCOUNT · '+L('https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466','ABDM 2026')+', OUR AVERAGE'],['70% &rarr; 2%','CARE THAT IS PRIVATE &rarr; LINKED REPORTS IT SHARED · '+L('https://www.niti.gov.in/hi/node/604','NSS')+', '+L('https://nathealthindia.org/wp-content/uploads/2024/04/CATALYZING-DIGITAL-HEALTH-IN-INDIA.pdf','NATHEALTH 2024')]]],
+      ['India&rsquo;s normal is borrowed. <b>Yours doesn&rsquo;t exist.</b>',[['ICMR','INDIA&rsquo;S RANGES ARE NOT DERIVED FROM INDIANS · '+L('https://epms.icmr.org.in/extramuralstaticweb/callforproposal/eoiV03-2025.pdf','TERIIP 2025')],['26%','POTASSIUM CAN RISE 3.8 &rarr; 4.8 AND STILL READ NORMAL']]]];
+    const sm=(a,b,v)=>Math.min(1,Math.max(0,(v-a)/(b-a))), ez=v=>v*v*(3-2*v);
+    let seed=5; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const RD=[...Array(60)].map(()=>[rnd(),rnd()]);
+    const txt=(x,y,t,o={})=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${o.a||'middle'}" fill="${o.c||'#5b5b5b'}" font-size="${o.z||11}" font-weight="${o.w||500}" letter-spacing="${o.ls||'.07em'}" opacity="${o.o==null?1:o.o}" ${o.s?'class="s"':''}>${t}</text>`;
+    const person=(x,y,k,c=INK,o=1)=>`<g opacity="${o}" fill="${c}"><circle cx="${x}" cy="${y-30*k}" r="${7*k}"/><path d="M${x-10*k} ${y} v${-10*k} a${10*k} ${10*k} 0 0 1 ${20*k} 0 v${10*k} z"/></g>`;
+    const sheet=(x,y,k,ok,o=1)=>`<g opacity="${o}"><path d="M${x-11*k} ${y-14*k} h${15*k} l${7*k} ${7*k} v${21*k} h${-22*k} z" fill="${PAP}" stroke="${NAVY}" stroke-width="1.4" stroke-linejoin="round"/><path d="M${x-6*k} ${y-2*k} h${12*k} M${x-6*k} ${y+4*k} h${7*k}" stroke="${NAVY}" stroke-width="1.2" opacity=".55"/>${ok?`<path d="M${x-1*k} ${y+8*k} l${3*k} ${3*k} l${6*k} ${-7*k}" fill="none" stroke="${NAVY}" stroke-width="1.8" stroke-linecap="round"/>`:''}</g>`;
+    const bld=(x,base,w,h,kind,o=1)=>{ const l=x-w/2, t=base-h; let g=`<rect x="${l}" y="${t}" width="${w}" height="${h}" rx="3" fill="${PAP}" stroke="${M}" stroke-width="1.5"/>`;
+      const cols=Math.max(2,Math.floor(w/30)), rows=Math.max(1,Math.floor((h-38)/24)), gx=w/(cols+1);
+      for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) g+=`<rect x="${l+gx*(c+1)-6}" y="${t+12+r*24}" width="12" height="12" rx="2" fill="none" stroke="${M}" stroke-width="1.1" opacity=".7"/>`;
+      g+=`<rect x="${x-9}" y="${base-24}" width="18" height="24" fill="rgba(110,15,18,.1)" stroke="${M}" stroke-width="1.3"/>`;
+      const sy=t-26; g+=`<line x1="${x}" y1="${t}" x2="${x}" y2="${sy+22}" stroke="${M}" stroke-width="1.3"/><rect x="${x-13}" y="${sy-4}" width="26" height="26" rx="5" fill="${PAP}" stroke="${M}" stroke-width="1.4"/>`;
+      const cy=sy+9, A=`fill="none" stroke="${AMB}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"`;
+      g+=({ cross:`<path d="M${x} ${cy-6} v12 M${x-6} ${cy} h12" ${A} stroke-width="2.2"/>`,
+            flask:`<path d="M${x-3} ${cy-7} v7 l-5 9 h16 l-5 -9 v-7 M${x-5} ${cy-7} h10" ${A}/>`,
+            heart:`<path d="M${x} ${cy+7} C${x-11} ${cy} ${x-6} ${cy-9} ${x} ${cy-3} C${x+6} ${cy-9} ${x+11} ${cy} ${x} ${cy+7} Z" ${A}/>`,
+            drop:`<path d="M${x} ${cy-8} C${x+8} ${cy+1} ${x+6} ${cy+8} ${x} ${cy+8} C${x-6} ${cy+8} ${x-8} ${cy+1} ${x} ${cy-8} Z" ${A}/>`,
+            pulse:`<path d="M${x-9} ${cy} h4 l2.5 -7 l4 14 l2.5 -7 h4" ${A}/>`,
+            tube:`<path d="M${x-3.5} ${cy-8} v12 a3.5 3.5 0 0 0 7 0 v-12 M${x-6} ${cy-8} h12 M${x-3.5} ${cy} h7" ${A}/>`,
+            pill:`<g transform="rotate(-35 ${x} ${cy})"><rect x="${x-9}" y="${cy-4.5}" width="18" height="9" rx="4.5" ${A}/><path d="M${x} ${cy-4.5} v9" ${A}/></g>`,
+            doc:`<path d="M${x-6} ${cy-8} h8 l4 4 v12 h-12 z M${x-3} ${cy} h6 M${x-3} ${cy+4} h6" ${A}/>` })[kind]||'';
+      return `<g opacity="${o}">${g}</g>`; };
+    const SC=[
+     /* 01 the loop */
+     (t,W,H,nar)=>{ const k=nar?.5:Math.min(1,W/1570), g=H*.84, xs=nar?[W*.14,W*.44,W*.76]:[W*.08,W*.31,W*.54], names=nar?['1 · CLINIC','2 · LAB','3 · REPORT']:['VISIT 1 · CLINIC','VISIT 2 · LAB','VISIT 3 · REPORT']; let o='';
+       o+=`<line x1="0" x2="${W}" y1="${g}" y2="${g}" stroke="${SIL}" stroke-width="1"/>`;
+       const BW=[150,190,168], BH=nar?[.36,.44,.54]:[.46,.57,.7], BK=['cross','flask','doc'];
+       xs.forEach((x,i)=>{ o+=bld(x,g,BW[i]*k,BH[i]*H,BK[i]); o+=txt(x,g+22,names[i],{z:nar?9:11.5,c:INK,w:600}); });
+       if(!nar){ o+=txt((xs[0]+xs[1])/2,g-14,'+ TRAVEL',{c:AMB}); o+=txt((xs[1]+xs[2])/2,g-14,'+ DAYS OF WAITING',{c:AMB}); }
+       const a=ez(sm(.03,.2,t)), b=ez(sm(.36,.52,t)), px=xs[0]+(xs[1]-xs[0])*a+(xs[2]-xs[1])*b+46*k, po=1-sm(.66,.74,t);
+       o+=person(px,g,1.05*k+.25,INK,po);
+       const n=sm(.2,.27,t)*(1-sm(.32,.36,t)); if(n>0){ const nx=px+26, ny=g-64-(1-n)*26; o+=`<g opacity="${n}" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M${nx+26} ${ny-26} L${nx} ${ny} M${nx+18} ${ny-30} l12 12 M${nx+8} ${ny-8} l-9 9"/><circle cx="${nx-10}" cy="${ny+10}" r="${6+n*8}" stroke-opacity="${.6-n*.4}" stroke-width="1.2"/></g>`+txt(xs[1],g-BH[1]*H-46,nar?'NEEDLE':'NEEDLE · PAINFUL · BURDENSOME',{c:AMB,o:n,w:700,z:nar?9.5:12}); }
+       const r=sm(.54,.6,t)*po; if(r>0){ o+=sheet(px+30,g-62-(1-r)*-10,1.25,true,r)+txt(px+52,g-58,'✓ NORMAL',{c:NAVY,a:'start',o:r,w:700}); }
+       const cx0=nar?W*.06:W*.67, cw=nar?W*.88:W*.31, cols=nar?52:28, rows=nar?7:13, cell=Math.min(cw/cols,(nar?H*.16:H*.7)/rows), cy0=nar?12:g-rows*cell-6, shown=Math.round(sm(.6,.96,t)*cols*rows);
+       let c=''; for(let i=0;i<cols*rows;i++){ const lit=i<shown; const cc=i%cols, rr=(i/cols)|0; c+=`<rect x="${(cx0+cc*cell+1).toFixed(1)}" y="${(cy0+rr*cell+1).toFixed(1)}" width="${(cell-2.4).toFixed(1)}" height="${(cell-2.4).toFixed(1)}" rx="1.5" fill="none" fill="${lit?'rgba(110,15,18,.06)':'none'}" stroke="${i==shown-1?AMB:lit?'#8d8a85':'#dcd9d4'}" stroke-width="${i==shown-1?1.6:.9}"/>`; }
+       o+=c; o+=txt(cx0+cols*cell/2,nar?cy0+rows*cell+16:g+22,shown>0?`THEN · ${Math.min(364,shown)} DAYS OF NOTHING`:'THE REST OF THE YEAR',{z:nar?9:11.5,c:shown>0?M:'#9a9792',w:700});
+       return o; },
+     /* 02 scattered records */
+     (t,W,H,nar)=>{ const n=nar?4:7, k=nar?.6:Math.min(1,W/1570), g=H*.84, MON=['JAN','MAR','MAY','JUL','SEP','NOV','JAN'], HS=[.36,.47,.29,.52,.4,.45,.33], KS=['cross','flask','heart','drop','pulse','tube','pill']; let o='', pts=[];
+       o+=txt(nar?10:22,26,'ONE PERSON · '+(nar?'FOUR':'SEVEN')+' REPORTS · '+(nar?'FOUR':'SEVEN')+' PLACES',{a:'start',z:nar?9.5:11.5,c:INK,w:600});
+       for(let i=0;i<n;i++){ const x=W*(.08+.84*i/(n-1)), w=(i%2?140:116)*k, h=HS[i]*H*(nar?.8:1);
+         o+=`<line x1="${x-w/2-14}" x2="${x+w/2+14}" y1="${g}" y2="${g}" stroke="${SIL}" stroke-width="1.2"/>`+bld(x,g,w,h,KS[i]);
+         const d=ez(sm(.04+i*.06,.16+i*.06,t)), sy=(g-h-62)*d-34*(1-d); pts.push([x,sy]);
+         o+=sheet(x,sy,nar?1:1.25,true,d)+txt(x,g+20,MON[i],{o:d,c:NAVY,w:700,z:nar?9:11}); }
+       for(let i=0;i<n-1;i++){ const q=sm(.56+i*.05,.63+i*.05,t); if(q<=0) continue; const [x1,y1]=pts[i],[x2,y2]=pts[i+1], f=.36*q, ex=x1+18+(x2-x1-36)*f, ey=y1+(y2-y1)*f;
+         o+=`<path d="M${x1+18} ${y1} L${ex} ${ey}" stroke="${M}" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/>`;
+         if(q>=1) o+=`<path d="M${ex+6} ${ey-6} l10 12 M${ex+16} ${ey-6} l-10 12" stroke="${AMB}" stroke-width="2" stroke-linecap="round"/>`; }
+       o+=nar?txt(10,44,'NO SHARED RECORD · NO TREND',{a:'start',z:9.5,c:M,w:700,o:sm(.9,.97,t)}):txt(W-22,26,'NO SHARED RECORD · NO TREND',{a:'end',z:11.5,c:M,w:700,o:sm(.9,.97,t)});
+       return o; },
+     /* 03 the missing layer */
+     (t,W,H,nar)=>{ const x0=nar?W*.05:W*.07, x1=nar?W*.95:W*.60, sk=nar?18:46, sh=H*.17, ys=[H*.1,H*.39,H*.68], lx=nar?x0+sk+8:x1+34; let o='';
+       const slab=(y,st,fill,dash)=>`<path d="M${x0+sk} ${y} H${x1} L${x1-sk} ${y+sh} H${x0} Z" fill="${fill}" stroke="${st}" stroke-width="1.5" ${dash?'stroke-dasharray="6 7"':''} stroke-linejoin="round"/>`;
+       const lab=(y,a,b,c,op)=> nar ? txt(lx,y+sh+15,a+' · '+b,{a:'start',z:8.5,c,w:700,o:op})
+                                    : txt(lx,y+sh*.42,a,{a:'start',z:12.5,c,w:700,o:op})+txt(lx,y+sh*.42+26,b,{a:'start',z:clampT(W),c:INK,w:400,ls:'-.01em',s:1,o:op});
+       const clampT=w=>Math.max(17,Math.min(26,w/62));
+       const a=sm(0,.1,t); o+=`<g opacity="${a}">${slab(ys[0],NAVY,'rgba(52,80,143,.05)')}</g>`+lab(ys[0],'WHAT EXISTS','Reports. One day each.',NAVY,a);
+       const nd=Math.round(sm(.06,.3,t)*RD.length); for(let i=0;i<nd;i++){ const [u,v]=RD[i]; o+=`<circle cx="${(x0+sk*(1-v)+ (x1-x0-sk)*u).toFixed(1)}" cy="${(ys[0]+6+(sh-12)*v).toFixed(1)}" r="2.6" fill="${NAVY}"/>`; }
+       const b=sm(.3,.4,t); const f=sm(.4,.62,t)*.3; o+=`<g opacity="${b}">${slab(ys[1],INK,'rgba(184,184,184,.22)')}<path d="M${x0+sk} ${ys[1]} H${x0+sk+(x1-x0-sk)*f} L${x0+(x1-x0-sk)*f} ${ys[1]+sh} H${x0} Z" fill="rgba(166,90,46,.3)"/></g>`+(f>0&&!nar?txt(x0+sk+(x1-x0-sk)*f+12,ys[1]+sh/2+4,'ICMR IS BUILDING IT',{a:'start',c:AMB,w:700,o:sm(.5,.6,t)}):'')+lab(ys[1],'INDIA’S NORMAL','Borrowed from other populations.',INK,b);
+       const c=sm(.64,.74,t), pu=still?1:.55+.45*Math.sin(t*40); o+=`<g opacity="${c*pu}">${slab(ys[2],M,'rgba(110,15,18,.04)',1)}</g>`+txt((x0+x1)/2,ys[2]+sh/2+5,'EMPTY',{c:M,w:700,z:nar?12:15,ls:'.3em',o:c})+lab(ys[2],'YOUR NORMAL','No one is building it.',M,c);
+       [0,1].forEach(i=>{ o+=`<line x1="${(x0+x1)/2}" x2="${(x0+x1)/2}" y1="${ys[i]+sh+4}" y2="${ys[i+1]-4}" stroke="${SIL}" stroke-dasharray="3 5" opacity="${sm(.3+i*.34,.4+i*.34,t)}"/>`; });
+       return o; }];
+    let cur=0, t=0, last=0, raf=0, vis=false, hold=false; const DUR=[10500,9500,9000];
+    const cap=()=>{ line.innerHTML=CAP[cur][0]; fx.innerHTML=CAP[cur][1].map(([n,c])=>`<div><b>${n}</b><span>${c}</span></div>`).join(''); tabs.forEach((b,i)=>{ b.classList.toggle('on',i==cur); b.setAttribute('aria-selected',i==cur); if(i!=cur) b.lastElementChild.style.width=i<cur?'100%':'0'; }); };
+    const draw=()=>{ const W=viz.clientWidth,H=viz.clientHeight; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=SC[cur](t,W,H,W<620); tabs[cur].lastElementChild.style.width=(t*100).toFixed(1)+'%'; };
+    const go=i=>{ cur=(i+3)%3; t=still?1:0; stage.classList.add('sw'); setTimeout(()=>{ cap(); stage.classList.remove('sw'); draw(); },still?0:180); };
+    const tick=now=>{ raf=requestAnimationFrame(tick); const dt=Math.min(60,now-(last||now)); last=now; if(hold) return; t+=dt/DUR[cur]; if(t>=1.12){ go(cur+1); return; } const tt=t; t=Math.min(1,t); draw(); t=tt; };
+    tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+    document.getElementById('sprev').addEventListener('click',()=>go(cur-1));
+    document.getElementById('snext').addEventListener('click',()=>go(cur+1));
+    stage.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&!still){ hold=true; stage.classList.add('hold'); } });
+    stage.addEventListener('pointerleave',()=>{ hold=false; stage.classList.remove('hold'); });
+    cap(); if(still) t=1;
+    new IntersectionObserver(e=>{ vis=e[0].isIntersecting; cancelAnimationFrame(raf); last=0; if(vis&&!still) raf=requestAnimationFrame(tick); },{threshold:.3}).observe(sec);
+    new ResizeObserver(draw).observe(viz); draw();
+    window.__sys={go,set:(i,v)=>{cur=i;t=v;cap();draw();hold=true;}};
+  }
+  document.querySelectorAll('.bandmini').forEach(i=>{ i.src=document.querySelector('#obj img').src; });
+  /* ---- the answer: the same year, read every day ---- */
+  {
+    const sec=document.getElementById('answer'), fig=document.getElementById('afig'), svg=document.getElementById('asvg'), bE=document.getElementById('tgE'), bY=document.getElementById('tgY');
+    let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const f=t=>.30+.40*Math.pow(Math.max(0,(t-.30)/.70),1.7);
+    const N=150, DOTS=[...Array(N)].map((_,i)=>{const t=i/(N-1);return [t,f(t)+.02*Math.sin(t*2*Math.PI*8.5)+.011*Math.sin(t*2*Math.PI*21+1)+(i?(rnd()-.5)*.008:0)];});
+    const DR=(()=>{for(let t=0;t<=1;t+=.002) if(f(t)>.33) return t; return 1;})(), FL=(()=>{for(let t=0;t<=1;t+=.002) if(f(t)>.36) return t; return 1;})();
+    const sm=(a,b,v)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
+    const INK='#1E1E1E', REP='#34508F', AMB='#A65A2E', GRN='#5C6B73', FLG='#6E0F12';
+    let p=0, m=0, mt=0, auto=true;
+    const draw=()=>{
+      const W=fig.clientWidth,H=fig.clientHeight, nar=W<520, L=nar?18:30, R=nar?14:20, T=10, B=30;
+      const x=t=>L+(W-L-R)*t, y=v=>T+(H-T-B)*(1-v);
+      const box=1-sm(.03,.15,p), prog=sm(.1,.6,p), flag=m*sm(.82,.92,p), none=(1-m)*sm(.6,.68,p);
+      const x0=x(0), y0=y(DOTS[0][1]); let s='';
+      /* everyone's range, and yours */
+      s+=`<g opacity="${(1-m)*(1-box)}"><rect x="${L}" y="${y(.80)}" width="${W-L-R}" height="${y(.12)-y(.80)}" rx="10" fill="rgba(184,184,184,.16)" stroke="#B8B8B8" stroke-dasharray="4 5"/><text class="m" x="${W-R-12}" y="${y(.80)+20}" text-anchor="end" fill="#6b7479" font-size="${nar?10:12}" font-weight="600">LAB NORMAL RANGE · EVERYONE</text></g>`;
+      s+=`<g opacity="${m}"><rect x="${L}" y="${y(.36)}" width="${W-L-R}" height="${y(.24)-y(.36)}" rx="8" fill="rgba(92,107,115,.13)" stroke="${GRN}" stroke-width="1.2"/><text class="m" x="${L+(nar?70:150)}" y="${y(.24)+17}" fill="${GRN}" font-size="${nar?10:12}" font-weight="700">YOUR NORMAL</text></g>`;
+      /* the box that used to hide the year */
+      if(box>0) s+=`<g opacity="${box}"><rect x="${x(.075)}" y="${T}" width="${x(.93)-x(.075)}" height="${H-T-B}" rx="12" fill="rgba(217,214,209,.5)" stroke="rgba(184,184,184,.8)"/><text class="m" x="${x(.93)-14}" y="${T+24}" text-anchor="end" fill="#6E0F12" font-size="${nar?10.5:12.5}" font-weight="600">UNSEEN BY YOUR REPORT · 364 DAYS</text></g>`;
+      s+=`<text class="m" x="${x0-8}" y="${H-8}" fill="${REP}" font-size="11" font-weight="600">BLOOD TEST</text><text class="m" x="${x(1)}" y="${H-8}" text-anchor="end" fill="#8a969c" font-size="11">NEXT YEARLY TEST</text>
+          <line x1="${x0}" x2="${x0}" y1="${y0}" y2="${H-B}" stroke="${REP}" stroke-opacity=".5" stroke-dasharray="3 4"/>`;
+      /* a reading every day */
+      if(prog>0){
+        const n=Math.max(1,Math.round(prog*(N-1))), di=Math.round(DR*(N-1));
+        const tr=(a,b)=>'M'+DOTS.slice(a,b+1).map(([t,v])=>x(t).toFixed(1)+' '+y(v).toFixed(1)).join(' L');
+        s+=`<path d="${tr(0,Math.min(n,di))}" fill="none" stroke="${INK}" stroke-width="${nar?1.6:2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+        if(n>di) s+=`<path d="${tr(di,n)}" fill="none" stroke="${AMB}" stroke-width="${nar?2:2.6}" stroke-linejoin="round" stroke-linecap="round"/>`;
+        let d=''; for(let i=0;i<=n;i+=3){ const [t,v]=DOTS[i]; d+=`<circle cx="${x(t).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${nar?1.9:2.5}" fill="#F7F6F3" stroke="${i>di?AMB:INK}" stroke-width="1.2"/>`; }
+        s+=d;
+        if(prog<1){ const [t,v]=DOTS[n]; s+=`<circle cx="${x(t)}" cy="${y(v)}" r="10" fill="none" stroke="${INK}" stroke-opacity=".35"/>`; }
+        else { const [t,v]=DOTS[N-1]; s+=`<circle cx="${x(t)}" cy="${y(v)}" r="${nar?5.5:7}" fill="#F7F6F3" stroke="${REP}" stroke-width="2.5"/>`; }
+        s+=`<text class="m" x="${W-R-12}" y="${T+18}" text-anchor="end" fill="${GRN}" font-size="${nar?10.5:12.5}" font-weight="700" opacity="${(1-box)*m}">365 READINGS A YEAR</text>`;
+      }
+      s+=`<circle cx="${x0}" cy="${y0}" r="${nar?6.5:8}" fill="${REP}" stroke="#F7F6F3" stroke-width="2.5"/>`;
+      /* against everyone: nothing happens */
+      if(none>0) s+=`<text class="m" x="${x(.62)}" y="${y(.19)}" text-anchor="middle" fill="#5b5b5b" font-size="${nar?10:12.5}" font-weight="600" opacity="${none}">STILL INSIDE NORMAL · NO ONE IS TOLD</text>`;
+      /* against you: flagged */
+      if(flag>0){
+        const fx=x(FL), fy=y(f(FL)), ly=y(.62), lx=nar?L+8:fx-(nar?60:120);
+        s+=`<circle cx="${fx}" cy="${fy}" r="${nar?5.5:7}" fill="${FLG}"/><circle cx="${fx}" cy="${fy}" r="13" fill="none" stroke="${FLG}" stroke-opacity=".5">${still?'':'<animate attributeName="r" values="10;22;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".55;0;.55" dur="2.6s" repeatCount="indefinite"/>'}</circle>`;
+        const tx=x(nar?.02:.05);
+        s+=`<g opacity="${flag}"><path d="M${fx} ${fy} L${fx-(nar?30:90)} ${ly} L${tx} ${ly}" fill="none" stroke="${INK}" stroke-width="1"/>
+            <text x="${tx}" y="${ly-(nar?30:36)}" fill="${FLG}" font-size="${nar?17:23}" font-weight="700">Flagged to your doctor</text>
+            <text x="${tx}" y="${ly-10}" fill="${INK}" font-size="${nar?12.5:15.5}" font-style="italic">A blood test is ordered. The doctor decides.</text>
+            <path d="M${fx} ${H-B-20} v8 M${fx} ${H-B-16} H${x(1)} M${x(1)} ${H-B-20} v8" stroke="${FLG}" stroke-width="1.4" fill="none"/>
+            <text class="m" x="${(fx+x(1))/2}" y="${H-B-24}" text-anchor="middle" fill="${FLG}" font-size="${nar?9.5:11.5}" font-weight="700">MONTHS BEFORE THE NEXT TEST</text></g>`;
+      }
+      svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=s;
+      bE.classList.toggle('on',mt<.5); bY.classList.toggle('on',mt>=.5);
+    };
+    let raf=0, t0=0, last=0; const DUR=9500;
+    const run=now=>{ if(!t0) t0=now; const dt=Math.min(60,now-(last||now)); last=now;
+      p=Math.min(1,(now-t0)/DUR); if(auto&&p>.7) mt=1; m+=Math.sign(mt-m)*Math.min(Math.abs(mt-m),dt/600);
+      draw(); if(p<1||m!==mt) raf=requestAnimationFrame(run); else raf=0; };
+    const kick=()=>{ if(!raf){ last=0; if(p>=1) t0=performance.now()-DUR; raf=requestAnimationFrame(run); } };
+    bE.addEventListener('click',()=>{ auto=false; mt=0; if(still){m=0;draw();} else kick(); });
+    bY.addEventListener('click',()=>{ auto=false; mt=1; if(still){m=1;draw();} else kick(); });
+    new IntersectionObserver(e=>{
+      if(e[0].isIntersecting){ if(still){ p=1; m=mt=1; draw(); return; } cancelAnimationFrame(raf); raf=0; t0=0; last=0; p=0; m=mt=0; auto=true; raf=requestAnimationFrame(run); }
+      else { cancelAnimationFrame(raf); raf=0; }
+    },{threshold:.4}).observe(fig);
+    new ResizeObserver(draw).observe(fig); draw();
+    window.__ans={set:(pp,mm)=>{cancelAnimationFrame(raf);raf=0;auto=false;p=pp;m=mt=mm;draw();}};
+  }
+  /* ---- the wall: logos rise in, tiles flip on tap, a skyline sits beneath ---- */
+  {
+    const sec=document.getElementById('behind'), sky=document.getElementById('sky');
+    const canHover=matchMedia('(hover:hover)').matches, all=[...sec.querySelectorAll('.wt')];
+    all.forEach(t=>t.addEventListener('click',e=>{ if(!canHover && !t.classList.contains('on')){ e.preventDefault(); all.forEach(o=>o.classList.remove('on')); t.classList.add('on'); } }));
+    if(still) sec.classList.add('go'); else new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ sec.classList.add('go'); o.disconnect(); } },{threshold:.18}).observe(sec);
+    let seed=23; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const B=[...Array(26)].map(()=>[60+rnd()*90,.3+rnd()*.62,rnd()]);
+    const drawSky=()=>{ const W=sky.parentNode.clientWidth,H=sky.parentNode.clientHeight; let x=-20,o='',i=0;
+      while(x<W+40){ const [w,hf,k]=B[i++%B.length], h=hf*H*.92, t=H-h;
+        o+=`<rect x="${x.toFixed(0)}" y="${t.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="3" fill="#0D0D0D"/>`;
+        const cols=Math.max(2,Math.floor(w/22)), rows=Math.max(1,Math.floor((h-20)/22)), gx=w/(cols+1);
+        for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) o+=`<rect x="${(x+gx*(c+1)-4).toFixed(0)}" y="${(t+12+r*22).toFixed(0)}" width="8" height="8" rx="1.5" stroke-opacity="${(c+r+i)%5==0?1.9:.55}"/>`;
+        if(k>.45) o+=`<path d="M${(x+w/2).toFixed(0)} ${(t-20).toFixed(0)} v12 M${(x+w/2-6).toFixed(0)} ${(t-14).toFixed(0)} h12" stroke-width="1.6"/><line x1="${(x+w/2).toFixed(0)}" y1="${(t-4).toFixed(0)}" x2="${(x+w/2).toFixed(0)}" y2="${t.toFixed(0)}"/>`;
+        x+=w+14+k*30; }
+      sky.setAttribute('viewBox',`0 0 ${W} ${H}`); sky.innerHTML=`<g fill="none" stroke="rgba(243,243,241,.13)" stroke-width="1.2">${o}<line x1="0" x2="${W}" y1="${H-.6}" y2="${H-.6}"/></g>`; };
+    new ResizeObserver(drawSky).observe(sky.parentNode); drawSky();
+  }
+  /* ---- the problem: the lab report that says normal ---- */
+  {
+    const sec=document.getElementById('problem'), fig=document.getElementById('yfig'), svg=document.getElementById('ysvg');
+    const beats=[...sec.querySelectorAll('.beat')], vs=document.getElementById('vs');
+    let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const f=t=>.30+.40*Math.pow(Math.max(0,(t-.30)/.70),1.7);
+    const N=150, DOTS=[...Array(N)].map((_,i)=>{const t=i/(N-1);return [t,f(t)+.02*Math.sin(t*2*Math.PI*8.5)+.011*Math.sin(t*2*Math.PI*21+1)+(i?(rnd()-.5)*.008:0)];});
+    const EXIT=(()=>{for(let t=0;t<=1;t+=.002) if(f(t)>.33) return t; return 1;})();   // where the drift begins
+    const sm=(a,b,v)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
+    let p=0;
+    const draw=()=>{
+      const W=fig.clientWidth,H=fig.clientHeight, nar=W<520, L=nar?18:30, R=14, T=10, B=30;
+      const x=t=>L+(W-L-R)*t, y=v=>T+(H-T-B)*(1-v);
+      const dotIn=sm(0,.06,p), hid=sm(.07,.16,p), prog=sm(.14,.66,p), flag=sm(.7,.78,p);
+      let s='';
+      const BLUE='#1E1E1E', REP='#34508F', MAR='#A65A2E';   // the silent drift: Silent Drift Amber
+      const x0=x(0), y0=y(DOTS[0][1]), hx=x(.075), hr=x(.93);
+      /* the 364 days the report cannot see */
+      s+=`<g opacity="${hid}"><rect x="${hx}" y="${T}" width="${hr-hx}" height="${H-T-B}" rx="12" fill="rgba(217,214,209,.5)" stroke="rgba(184,184,184,.8)"/>
+          <text class="m" x="${hr-14}" y="${T+24}" text-anchor="end" fill="#6E0F12" font-size="${nar?10.5:12.5}" font-weight="600">UNSEEN BY YOUR REPORT · 364 DAYS</text></g>`;
+      s+=`<text class="m" x="${x0-8}" y="${H-8}" fill="${REP}" font-size="11" font-weight="600">TEST DAY</text><text class="m" x="${x(1)}" y="${H-8}" text-anchor="end" fill="#8a969c" font-size="11">NEXT TEST</text>
+          <line x1="${x0}" x2="${x0}" y1="${y0}" y2="${H-B}" stroke="${REP}" stroke-opacity=".5" stroke-dasharray="3 4"/>`;
+      /* your body, every day: a fine criss-cross line */
+      if(prog>0){
+        const n=Math.max(1,Math.round(prog*(N-1))), ei=Math.round(EXIT*(N-1));
+        const tr=(a,b)=>'M'+DOTS.slice(a,b+1).map(([t,v])=>x(t).toFixed(1)+' '+y(v).toFixed(1)).join(' L');
+        const cut=flag>0?Math.min(n,ei):n;
+        s+=`<path d="${tr(0,cut)}" fill="none" stroke="${BLUE}" stroke-width="${nar?1.6:2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+        if(flag>0 && n>ei) s+=`<path d="${tr(ei,n)}" fill="none" stroke="${MAR}" stroke-width="${nar?2:2.6}" stroke-linejoin="round" stroke-linecap="round" opacity="${flag}"/>`;
+        if(prog>=1){ const [t,v]=DOTS[N-1]; s+=`<circle cx="${x(t)}" cy="${y(v)}" r="${nar?5.5:7}" fill="#F7F6F3" stroke="${REP}" stroke-width="2.5"/>`; }
+        if(prog<1){ const [t,v]=DOTS[n]; s+=`<circle cx="${x(t)}" cy="${y(v)}" r="${nar?3.5:4.2}" fill="${BLUE}"/><circle cx="${x(t)}" cy="${y(v)}" r="10" fill="none" stroke="${BLUE}" stroke-opacity=".4"/>`; }
+      }
+      /* the report: one point */
+      { const fs=nar?10.5:12, tw=(nar?6.4:7.3)*20+24, th=nar?26:30, ty=y0+22;
+        s+=`<g opacity="${dotIn}"><circle cx="${x0}" cy="${y0}" r="${nar?13:16}" fill="none" stroke="${REP}" stroke-opacity=".35"/><circle cx="${x0}" cy="${y0}" r="${nar?6.5:8}" fill="${REP}" stroke="#F7F6F3" stroke-width="2.5"/>
+            <rect x="${x0-10}" y="${ty}" width="${tw}" height="${th}" rx="7" fill="#E9EDF6" stroke="#A9B6D6"/>
+            <text class="m" x="${x0+2}" y="${ty+th/2+fs*.36}" fill="${REP}" font-size="${fs}" font-weight="700" letter-spacing=".04em">1 READING · ✓ NORMAL</text></g>`; }
+      /* the change */
+      if(flag>0){
+        const fx=x(EXIT), fy=y(f(EXIT));
+        s+=`<circle cx="${fx}" cy="${fy}" r="${nar?5:6.5}" fill="${MAR}"/>
+            <circle cx="${fx}" cy="${fy}" r="12" fill="none" stroke="${MAR}" stroke-opacity=".45">${still?'':'<animate attributeName="r" values="9;20;9" dur="2.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;0;.5" dur="2.6s" repeatCount="indefinite"/>'}</circle>`;
+        const ly=y(.64);
+        if(nar){ const tx=L+12; s+=`<g opacity="${flag}"><path d="M${fx} ${fy} L${fx-40} ${ly} L${tx} ${ly}" fill="none" stroke="#1E1E1E" stroke-width="1"/><text x="${tx}" y="${ly-8}" fill="${MAR}" font-size="15" font-weight="700">Silent drift</text></g>`; }
+        else { const lx=fx-80; s+=`<g opacity="${flag}"><path d="M${fx} ${fy} L${lx} ${ly} L${lx-190} ${ly}" fill="none" stroke="#1E1E1E" stroke-width="1"/><text x="${lx}" y="${ly-10}" text-anchor="end" fill="${MAR}" font-size="21" font-weight="700">Silent drift</text></g>`; }
+      }
+      svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=s;
+      vs.classList.toggle('on',flag>.5);
+      const bi=p<.3?0:p<.6?1:2; beats.forEach((b,i)=>b.classList.toggle('on',i<=bi));
+    };
+    let raf=0, t0=0; const DUR=8500;
+    const run=now=>{ if(!t0) t0=now; p=Math.min(1,(now-t0)/DUR); draw(); if(p<1) raf=requestAnimationFrame(run); };
+    const io=new IntersectionObserver(e=>{
+      if(e[0].isIntersecting){ if(still){ p=1; draw(); return; } cancelAnimationFrame(raf); t0=0; p=0; raf=requestAnimationFrame(run); }
+      else cancelAnimationFrame(raf);
+    },{threshold:.45});
+    io.observe(sec);
+    new ResizeObserver(draw).observe(fig);
+    draw();
   }
 }
 </script>
-  <link rel="stylesheet" href="/index.css">
-</head>
-
-<body class="overscroll-none">
-  <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
 </body>
-
 </html>

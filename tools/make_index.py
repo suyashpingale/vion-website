@@ -1,0 +1,67 @@
+"""Builds the production index.html from preview/v6.src.html (the master source of the landing page).
+Run from the repo root:  python3 tools/make_index.py"""
+import re, json, pathlib
+root = pathlib.Path(__file__).resolve().parent.parent
+s = (root / 'preview' / 'v6.src.html').read_text()
+
+URL = 'https://www.vion-global.com/'
+TITLE = 'VION | What Happens in the 364 Days Between Your Blood Tests?'
+DESC = ('VION is building India’s missing health layer: a needle-free wearable that reads your sweat every day, '
+        'compares it with your own normal, and tells your doctor when something changes.')
+
+s = s.replace('BAND_SRC', '/assets/band.webp').replace('HARVARD_SRC', '/assets/harvard.webp').replace('ICMR_SRC', '/assets/icmr.webp')
+s = re.sub(r'LOGO_([a-z]+)', lambda m: f'/assets/logos/{m.group(1)}.webp', s)
+s = s.replace('THREE_BASE', 'https://cdn.jsdelivr.net/npm/three@0.187.0')
+
+org = {
+  "@context": "https://schema.org", "@type": "Organization",
+  "name": "VION", "legalName": "VION Health Technologies Private Limited", "url": URL,
+  "logo": URL + "icon-512.png", "image": URL + "og.png", "description": DESC,
+  "slogan": "Building India’s missing health layer.",
+  "foundingDate": "2026-04-08",
+  "founders": [{"@type": "Person", "name": "Ark Patil", "jobTitle": "Founder & CEO"},
+               {"@type": "Person", "name": "Suyash Pingale", "jobTitle": "Co-founder & COO"}],
+  "email": "contact@vion-global.com", "telephone": "+91-96654-37830",
+  "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": "U26511PN2026PTC254313"},
+  "address": {"@type": "PostalAddress", "streetAddress": "Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7, Deccan Gymkhana",
+              "addressLocality": "Pune", "addressRegion": "Maharashtra", "postalCode": "411004", "addressCountry": "IN"},
+  "contactPoint": [{"@type": "ContactPoint", "contactType": "enquiries", "email": "contact@vion-global.com",
+                    "telephone": "+91-96654-37830", "areaServed": "IN"}],
+  "knowsAbout": ["sweat sensing", "wearable health monitoring", "personal biological baseline", "non-communicable disease", "preventive health"]
+}
+site = {"@context": "https://schema.org", "@type": "WebSite", "name": "VION", "alternateName": "VION Health Technologies", "url": URL}
+
+head = f'''<title>{TITLE}</title>
+<meta name="description" content="{DESC}">
+<link rel="canonical" href="{URL}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F3F3F1">
+<meta name="author" content="VION Health Technologies Private Limited">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VION">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="{URL}">
+<meta property="og:title" content="{TITLE}">
+<meta property="og:description" content="{DESC}">
+<meta property="og:image" content="{URL}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VION: What happens in the 364 days between your blood tests?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{TITLE}">
+<meta name="twitter:description" content="{DESC}">
+<meta name="twitter:image" content="{URL}og.png">
+<link rel="preload" as="image" href="/assets/band.webp" fetchpriority="high">
+<script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(site, ensure_ascii=False)}</script>'''
+s, n = re.subn(r'<title>.*?</title>', lambda m: head, s, count=1)
+assert n == 1
+# only the fonts the page uses
+s = re.sub(r'family=Fraunces[^&]*&', '', s)
+(root / 'index.html').write_text(s)
+print('index.html', len(s))
