@@ -117,6 +117,48 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .dot{width:10px;height:10px;border-radius:50%;background:#5fae9c;box-shadow:0 0 0 0 rgba(95,174,156,.6);animation:ping 2.4s infinite;flex:none}
 @keyframes ping{70%{box-shadow:0 0 0 11px rgba(95,174,156,0)}100%{box-shadow:0 0 0 0 rgba(95,174,156,0)}}
 
+/* the system: the gaps behind the problem */
+.sys{background:#1E1E1E;color:#F3F3F1;padding-block:clamp(72px,11vh,130px)}
+.sys .engr{color:#3d3d3d;text-shadow:0 1px 0 rgba(255,255,255,.07),0 -1px 0 rgba(0,0,0,.6)}
+.sys h2{font:300 clamp(40px,4.4vw,90px)/1.05 var(--sans);letter-spacing:-.022em;margin:0;text-wrap:balance}
+.sys h2 b{font-weight:800}
+.sys .lede{max-width:820px;margin:clamp(18px,3vh,30px) 0 0;font:italic 300 clamp(18px,1.45vw,25px)/1.45 var(--sans);color:#d2cfca}
+.sys .lede b{font-weight:700;font-style:normal;color:#F3F3F1}
+.sys .src{display:block;margin-top:8px;font:12px/1.5 var(--mono);color:#8d979c;font-style:normal}
+.sys .src a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sys h3{display:flex;align-items:baseline;gap:16px;margin:clamp(64px,10vh,120px) 0 clamp(30px,5vh,54px);padding-top:22px;border-top:1px solid rgba(184,184,184,.28);font:700 clamp(24px,2.1vw,38px)/1.15 var(--sans);letter-spacing:-.015em}
+.sys h3 i{font:500 13px/1 var(--mono);font-style:normal;color:#C98A5E;letter-spacing:.08em}
+.sys h3 span{font-weight:300;font-style:italic}
+.loop{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,56px)}
+.loop::before{content:"";position:absolute;left:48px;right:calc(25% - 48px);top:48px;border-top:1.5px dashed rgba(184,184,184,.5)}
+.loop .pt{position:absolute;top:42px;left:42px;width:13px;height:13px;border-radius:50%;background:#C98A5E;box-shadow:0 0 0 6px rgba(201,138,94,.2);opacity:0}
+.sys.go .loop .pt{animation:trip 7s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes trip{0%{left:42px;opacity:0}6%{opacity:1}22%,32%{left:calc(25% + 52px)}54%,64%{left:calc(50% + 62px)}86%{left:calc(75% + 72px);opacity:1}100%{left:calc(75% + 72px);opacity:0}}
+.stop{position:relative}
+.stop svg{display:block;width:96px;height:96px;background:#1E1E1E;position:relative;color:#B8B8B8}
+.stop svg .a{stroke:#C98A5E}
+.stop em{display:block;margin-top:18px;font:500 12px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:#8d979c}
+.stop b{display:block;margin-top:8px;font:700 clamp(20px,1.6vw,27px)/1.2 var(--sans)}
+.stop span{display:block;margin-top:6px;font:italic 400 clamp(15.5px,1.15vw,19px)/1.45 var(--sans);color:#c9c6c1}
+.stop.gap b{color:#C98A5E}
+.said{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,80px);align-items:end;margin-top:clamp(44px,7vh,80px)}
+.said blockquote{margin:0;font:italic 300 clamp(26px,2.5vw,46px)/1.15 var(--sans);letter-spacing:-.02em}
+.said blockquote b{font-weight:800}
+.said p{margin:0;font:clamp(16px,1.2vw,20px)/1.5 var(--sans);color:#c9c6c1}
+.said p b{color:#F3F3F1}
+.nat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,4vw,84px);align-items:center}
+.nfig{position:relative}.nfig svg{display:block;width:100%;height:auto;overflow:visible}
+.nfig svg text{font-family:var(--mono)}
+.nfig .cl{opacity:0;transition:opacity .9s}.sys.go .nfig .cl{opacity:1}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:clamp(120px,11vw,190px) 1fr;column-gap:clamp(18px,2vw,34px);padding:clamp(18px,2.6vh,28px) 0;border-top:1px solid rgba(184,184,184,.28)}
+.facts li:last-child{border-bottom:1px solid rgba(184,184,184,.28)}
+.facts .n{font:800 clamp(34px,3.3vw,62px)/1 var(--sans);letter-spacing:-.03em;color:#F3F3F1;white-space:nowrap}
+.facts .n small{font:300 .5em/1 var(--sans);color:#C98A5E;letter-spacing:0}
+.facts b{display:block;font:700 clamp(18px,1.4vw,24px)/1.25 var(--sans)}
+.facts p{margin:5px 0 0;font:italic 400 clamp(15px,1.1vw,18.5px)/1.5 var(--sans);color:#c9c6c1}
+.close{margin:clamp(64px,10vh,120px) 0 0;text-align:center;font:300 clamp(30px,3.3vw,66px)/1.1 var(--sans);letter-spacing:-.022em}
+.close b{font-weight:800}.close i{color:#C98A5E;font-weight:300}
 /* the problem: the lab report that says normal */
 .prob{position:relative;background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
 .pin{position:relative;min-height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,3.4vw,72px);align-items:stretch;padding-block:clamp(32px,5vh,64px)}
@@ -161,6 +203,11 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   .tw{height:min(70vh,560px);flex:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pin{min-height:0;grid-template-columns:1fr;padding-block:64px 80px}
+  .loop{grid-template-columns:1fr;gap:34px}.loop::before,.loop .pt{display:none}
+  .stop{display:grid;grid-template-columns:72px 1fr;column-gap:18px}.stop svg{width:72px;height:72px;grid-row:1/4}.stop em{margin-top:2px}
+  .said,.nat{grid-template-columns:1fr}
+  .sys h3{display:block}.sys h3 i{display:block;margin-bottom:10px}
+  .facts li{grid-template-columns:1fr;row-gap:8px}
   .rcol{align-items:stretch}
 }
 @media(max-width:640px){
@@ -267,6 +314,41 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   </div>
 </section>
 
+<section class="sys" id="system" aria-label="The gaps in the system">
+  <div class="wrap">
+    <span class="engr" aria-hidden="true">The system</span>
+    <h2>The signal exists. <b>The system misses it.</b></h2>
+    <p class="lede">Non-communicable diseases cause <b>56.7% of deaths</b> in India. Blood glucose shifts for <b>3 to 6 years</b> before type 2 diabetes is diagnosed. The warning is there. Care is not built to see it.
+      <span class="src">Sample Registration System, 2021–23 · Whitehall II, The Lancet, 2009</span></p>
+
+    <h3><i>GAP 01</i>For the patient: <span>three visits and a needle.</span></h3>
+    <div class="loop">
+      <i class="pt" aria-hidden="true"></i>
+      <div class="stop"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 84V34h60v50M10 84h76M40 84V64h16v20"/><path class="a" d="M48 16v14M41 23h14"/><rect x="38" y="12" width="20" height="22" rx="3"/><path d="M28 46h8M28 56h8M60 46h8M60 56h8"/></svg><em>VISIT 1 · CLINIC</em><b>The doctor orders a test</b><span>A consultation, then a slip for the lab.</span></div>
+      <div class="stop"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 84h68M22 84V40h52v44"/><path d="M22 40l8-12h36l8 12"/><path class="a" d="M36 74l22-22M54 48l8 8M58 52l8-8M40 70l-6 6"/><path class="a" d="M44 60l6 6"/></svg><em>VISIT 2 · LAB</em><b>A needle, a phlebotomist, a queue</b><span>Blood is drawn. The sample goes away.</span></div>
+      <div class="stop"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 12h34l12 12v60H26z"/><path d="M60 12v12h12"/><path d="M36 40h26M36 52h26M36 64h14"/><path class="a" d="M54 66l5 5 9-11"/></svg><em>VISIT 3 · REPORT</em><b>Back again for the result</b><span>Days later, one page that says normal.</span></div>
+      <div class="stop gap"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="48" r="34" stroke-dasharray="4 6"/><text x="48" y="55" text-anchor="middle" fill="#C98A5E" stroke="none" font-family="DM Sans,sans-serif" font-weight="800" font-size="22">364</text></svg><em>THEN</em><b>Nothing, for a year</b><span>No one looks again until the next cycle.</span></div>
+    </div>
+    <div class="said">
+      <blockquote>&ldquo;Painful, burdensome, <b>disliked by patients and staff.</b>&rdquo;</blockquote>
+      <p>How five physicians, and the nurses and patients we interviewed, described needle testing. <b>Three visits and a needle for a single reading. So it happens once a year.</b></p>
+    </div>
+
+    <h3><i>GAP 02</i>For the country: <span>a nation of snapshots.</span></h3>
+    <div class="nat">
+      <div class="nfig" role="img" aria-label="Illustration: many separate clusters of dots, each dot one report from one day, held in separate labs and hospitals with nothing joining them. Beneath them, an empty outlined layer."><svg id="nsvg" viewBox="0 0 640 560"></svg></div>
+      <ul class="facts">
+        <li><div class="n">&asymp;1</div><div><b>record per health account</b><p>India has created over 93 crore health accounts and linked over 104 crore records. On average, that is about one record each: a snapshot, not a trend.</p><span class="src"><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466" target="_blank" rel="noopener">Ayushman Bharat Digital Mission, PIB, July 2026</a> · average is our calculation</span></div></li>
+        <li><div class="n">70<small>%</small> &rarr; 2<small>%</small></div><div><b>most care is private; its records barely flow</b><p>About 70% of outpatient care is private. Private providers had shared about 2% of the reports linked nationally.</p><span class="src"><a href="https://www.niti.gov.in/hi/node/604" target="_blank" rel="noopener">NSS 75th round, via NITI Aayog</a> · <a href="https://nathealthindia.org/wp-content/uploads/2024/04/CATALYZING-DIGITAL-HEALTH-IN-INDIA.pdf" target="_blank" rel="noopener">NATHEALTH, as of February 2024</a></span></div></li>
+        <li><div class="n">22–27<small>%</small></div><div><b>the cost: protective drugs are stopped</b><p>Kidney and heart drugs that raise potassium are discontinued after 22–27% of high-potassium events. Watching it means repeated blood tests.</p><span class="src">Epstein et al., American Journal of Managed Care, 2015</span></div></li>
+        <li><div class="n">ICMR</div><div><b>the &ldquo;normal&rdquo; on Indian reports is borrowed</b><p>ICMR states that the reference ranges in use in India are not derived from the Indian population, and has set up a national taskforce to build them. No one is building yours.</p><span class="src"><a href="https://epms.icmr.org.in/extramuralstaticweb/callforproposal/eoiV03-2025.pdf" target="_blank" rel="noopener">ICMR Taskforce on Reference Intervals in Indian Population (TERIIP), 2025</a></span></div></li>
+      </ul>
+    </div>
+
+    <p class="close"><b>India has the reach.</b> It does not have <i>the layer underneath.</i></p>
+  </div>
+</section>
+
 <section class="proof" aria-label="Recognition">
   <div class="wrap">
     <div class="grid">
@@ -337,6 +419,25 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   bb.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hide(); });
   bb.addEventListener('click',()=>{ tw.classList.contains('on')?hide():showLines(); });
 
+  /* ---- the system: a nation of snapshots ---- */
+  {
+    const sec=document.getElementById('system'), svg=document.getElementById('nsvg');
+    let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const C=[]; let tries=0;
+    while(C.length<17 && tries++<4000){ const r=24+rnd()*22, cx=40+r+rnd()*(560-2*r), cy=44+r+rnd()*(330-2*r);
+      if(C.every(c=>Math.hypot(c.cx-cx,c.cy-cy)>c.r+r+16)) C.push({cx,cy,r}); }
+    let o=`<text x="0" y="16" fill="#8d979c" font-size="12" letter-spacing=".08em">ONE DOT · ONE REPORT · ONE DAY</text>`;
+    C.forEach((c,i)=>{ let g=`<circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${c.r.toFixed(1)}" fill="rgba(243,243,241,.03)" stroke="rgba(184,184,184,.38)" stroke-dasharray="2 5"/>`;
+      const n=Math.round(c.r*c.r/55);
+      for(let k=0;k<n;k++){ const a=rnd()*6.283, d=Math.sqrt(rnd())*(c.r-6); g+=`<circle cx="${(c.cx+Math.cos(a)*d).toFixed(1)}" cy="${(c.cy+Math.sin(a)*d).toFixed(1)}" r="2.3" fill="${rnd()<.12?'#C98A5E':'#F3F3F1'}" fill-opacity="${(.55+rnd()*.45).toFixed(2)}"/>`; }
+      o+=`<g class="cl" style="transition-delay:${(i*.09).toFixed(2)}s">${g}</g>`; });
+    o+=`<text x="640" y="16" text-anchor="end" fill="#8d979c" font-size="12" letter-spacing=".08em">SEPARATE LABS · SEPARATE HOSPITALS</text>
+        <g class="cl" style="transition-delay:1.8s"><path d="M70 440 L570 440 L640 540 L0 540 Z" fill="rgba(201,138,94,.05)" stroke="#C98A5E" stroke-width="1.4" stroke-dasharray="6 7"/>
+        <text x="320" y="497" text-anchor="middle" fill="#C98A5E" font-size="13.5" font-weight="600" letter-spacing=".1em">THE LAYER UNDERNEATH · EMPTY</text></g>`;
+    svg.innerHTML=o;
+    if(still) sec.classList.add('go');
+    else new IntersectionObserver((e,ob)=>{ if(e[0].isIntersecting){ sec.classList.add('go'); ob.disconnect(); } },{threshold:.12}).observe(sec);
+  }
   /* ---- the problem: the lab report that says normal ---- */
   {
     const sec=document.getElementById('problem'), fig=document.getElementById('yfig'), svg=document.getElementById('ysvg');
