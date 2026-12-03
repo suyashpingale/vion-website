@@ -117,48 +117,38 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 .dot{width:10px;height:10px;border-radius:50%;background:#5fae9c;box-shadow:0 0 0 0 rgba(95,174,156,.6);animation:ping 2.4s infinite;flex:none}
 @keyframes ping{70%{box-shadow:0 0 0 11px rgba(95,174,156,0)}100%{box-shadow:0 0 0 0 rgba(95,174,156,0)}}
 
-/* the system: the gaps behind the problem */
-.sys{background:#1E1E1E;color:#F3F3F1;padding-block:clamp(72px,11vh,130px)}
-.sys .engr{color:#3d3d3d;text-shadow:0 1px 0 rgba(255,255,255,.07),0 -1px 0 rgba(0,0,0,.6)}
-.sys h2{font:300 clamp(40px,4.4vw,90px)/1.05 var(--sans);letter-spacing:-.022em;margin:0;text-wrap:balance}
+/* the system: three gaps, one stage */
+.sys{background:#D9D6D1;color:var(--ink);border-top:1px solid rgba(184,184,184,.6)}
+.sys .wrap{min-height:calc(100svh - var(--nav));display:flex;flex-direction:column;gap:clamp(16px,2.6vh,30px);padding-block:clamp(26px,4.4vh,54px)}
+.sys .engr{color:#bdb9b3;text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(13,13,13,.14)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.sys h2{white-space:nowrap;font:300 clamp(30px,3.25vw,68px)/1.05 var(--sans);letter-spacing:-.022em;margin:0}
 .sys h2 b{font-weight:800}
-.sys .lede{max-width:820px;margin:clamp(18px,3vh,30px) 0 0;font:italic 300 clamp(18px,1.45vw,25px)/1.45 var(--sans);color:#d2cfca}
-.sys .lede b{font-weight:700;font-style:normal;color:#F3F3F1}
-.sys .src{display:block;margin-top:8px;font:12px/1.5 var(--mono);color:#8d979c;font-style:normal}
-.sys .src a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.sys h3{display:flex;align-items:baseline;gap:16px;margin:clamp(64px,10vh,120px) 0 clamp(30px,5vh,54px);padding-top:22px;border-top:1px solid rgba(184,184,184,.28);font:700 clamp(24px,2.1vw,38px)/1.15 var(--sans);letter-spacing:-.015em}
-.sys h3 i{font:500 13px/1 var(--mono);font-style:normal;color:#C98A5E;letter-spacing:.08em}
-.sys h3 span{font-weight:300;font-style:italic}
-.loop{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,56px)}
-.loop::before{content:"";position:absolute;left:48px;right:calc(25% - 48px);top:48px;border-top:1.5px dashed rgba(184,184,184,.5)}
-.loop .pt{position:absolute;top:42px;left:42px;width:13px;height:13px;border-radius:50%;background:#C98A5E;box-shadow:0 0 0 6px rgba(201,138,94,.2);opacity:0}
-.sys.go .loop .pt{animation:trip 7s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes trip{0%{left:42px;opacity:0}6%{opacity:1}22%,32%{left:calc(25% + 52px)}54%,64%{left:calc(50% + 62px)}86%{left:calc(75% + 72px);opacity:1}100%{left:calc(75% + 72px);opacity:0}}
-.stop{position:relative}
-.stop svg{display:block;width:96px;height:96px;background:#1E1E1E;position:relative;color:#B8B8B8}
-.stop svg .a{stroke:#C98A5E}
-.stop em{display:block;margin-top:18px;font:500 12px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:#8d979c}
-.stop b{display:block;margin-top:8px;font:700 clamp(20px,1.6vw,27px)/1.2 var(--sans)}
-.stop span{display:block;margin-top:6px;font:italic 400 clamp(15.5px,1.15vw,19px)/1.45 var(--sans);color:#c9c6c1}
-.stop.gap b{color:#C98A5E}
-.said{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,80px);align-items:end;margin-top:clamp(44px,7vh,80px)}
-.said blockquote{margin:0;font:italic 300 clamp(26px,2.5vw,46px)/1.15 var(--sans);letter-spacing:-.02em}
-.said blockquote b{font-weight:800}
-.said p{margin:0;font:clamp(16px,1.2vw,20px)/1.5 var(--sans);color:#c9c6c1}
-.said p b{color:#F3F3F1}
-.nat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,4vw,84px);align-items:center}
-.nfig{position:relative}.nfig svg{display:block;width:100%;height:auto;overflow:visible}
-.nfig svg text{font-family:var(--mono)}
-.nfig .cl{opacity:0;transition:opacity .9s}.sys.go .nfig .cl{opacity:1}
-.facts{list-style:none;margin:0;padding:0}
-.facts li{display:grid;grid-template-columns:clamp(120px,11vw,190px) 1fr;column-gap:clamp(18px,2vw,34px);padding:clamp(18px,2.6vh,28px) 0;border-top:1px solid rgba(184,184,184,.28)}
-.facts li:last-child{border-bottom:1px solid rgba(184,184,184,.28)}
-.facts .n{font:800 clamp(34px,3.3vw,62px)/1 var(--sans);letter-spacing:-.03em;color:#F3F3F1;white-space:nowrap}
-.facts .n small{font:300 .5em/1 var(--sans);color:#C98A5E;letter-spacing:0}
-.facts b{display:block;font:700 clamp(18px,1.4vw,24px)/1.25 var(--sans)}
-.facts p{margin:5px 0 0;font:italic 400 clamp(15px,1.1vw,18.5px)/1.5 var(--sans);color:#c9c6c1}
-.close{margin:clamp(64px,10vh,120px) 0 0;text-align:center;font:300 clamp(30px,3.3vw,66px)/1.1 var(--sans);letter-spacing:-.022em}
-.close b{font-weight:800}.close i{color:#C98A5E;font-weight:300}
+.snum{display:flex;gap:clamp(28px,3.4vw,64px);flex:none}
+.snum div b{display:block;font:800 clamp(30px,3vw,58px)/1 var(--sans);letter-spacing:-.03em;color:var(--maroon)}
+.snum div span{display:block;margin-top:6px;font:500 11.5px/1.35 var(--mono);letter-spacing:.05em;color:#4a4a4a;max-width:200px}
+.gst{flex:1;display:flex;flex-direction:column;background:#F3F3F1;border:1px solid rgba(184,184,184,.8);border-radius:22px;box-shadow:0 30px 60px -44px rgba(13,13,13,.45);overflow:hidden;min-height:0}
+.stabs{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:stretch;border-bottom:1px solid rgba(184,184,184,.6)}
+.stab{position:relative;appearance:none;border:0;background:none;text-align:left;cursor:pointer;padding:15px 24px 16px;font:600 clamp(14px,1.05vw,17px)/1.2 var(--sans);color:#8a8782;border-right:1px solid rgba(184,184,184,.5);transition:color .3s}
+.stab i{font:500 12px/1 var(--mono);font-style:normal;margin-right:10px;color:inherit}
+.stab.on{color:var(--ink)}.stab.on i{color:var(--maroon)}
+.stab u{position:absolute;left:0;bottom:-1px;height:2.5px;width:0;background:var(--maroon)}
+.sbtn{display:flex;align-items:center;gap:8px;padding:0 16px}
+.sbtn button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(30,30,30,.35);background:none;cursor:pointer;font:500 17px/1 var(--sans);color:var(--ink);transition:background .2s,color .2s}
+.sbtn button:hover{background:var(--ink);color:#F3F3F1}
+.sviz{position:relative;flex:1;min-height:clamp(250px,36vh,430px)}
+.sviz svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sviz svg text{font-family:var(--mono)}.sviz svg text.s{font-family:var(--sans)}
+.sviz .ghint{position:absolute;right:18px;top:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:#8a8782;opacity:0;transition:opacity .3s}
+.gst.hold .ghint{opacity:1}
+.scap{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:clamp(14px,2.2vh,24px) clamp(22px,2.4vw,40px) clamp(18px,2.6vh,28px);border-top:1px solid rgba(184,184,184,.6)}
+.scap p{margin:0;font:300 clamp(26px,2.9vw,56px)/1.08 var(--sans);letter-spacing:-.022em}
+.scap p b{font-weight:800}
+.scap .fx{display:flex;align-items:flex-end;gap:18px;flex:none;text-align:right}
+.scap .fx b{font:800 clamp(34px,3.4vw,66px)/.95 var(--sans);letter-spacing:-.03em;color:var(--maroon);white-space:nowrap}
+.scap .fx span{display:block;max-width:250px;font:500 11.5px/1.45 var(--mono);letter-spacing:.03em;color:#4a4a4a;text-align:left}
+.scap .fx a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.scap>*{transition:opacity .35s}.gst.sw .scap>*{opacity:0}
 /* the problem: the lab report that says normal */
 .prob{position:relative;background:var(--paper);border-top:1px solid rgba(184,184,184,.5)}
 .pin{position:relative;min-height:calc(100svh - var(--nav));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,3.4vw,72px);align-items:stretch;padding-block:clamp(32px,5vh,64px)}
@@ -203,10 +193,12 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   .tw{height:min(70vh,560px);flex:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pin{min-height:0;grid-template-columns:1fr;padding-block:64px 80px}
-  .loop{grid-template-columns:1fr;gap:34px}.loop::before,.loop .pt{display:none}
-  .stop{display:grid;grid-template-columns:72px 1fr;column-gap:18px}.stop svg{width:72px;height:72px;grid-row:1/4}.stop em{margin-top:2px}
-  .said,.nat{grid-template-columns:1fr}
-  .sys h3{display:block}.sys h3 i{display:block;margin-bottom:10px}
+  .sys .wrap{min-height:0;padding-block:56px 64px}
+  .shead,.scap{flex-direction:column;align-items:flex-start;gap:18px}
+  .scap .fx{text-align:left}.snum{gap:28px}
+  .stab{padding:12px 12px 13px;font-size:12.5px}.stab i{display:block;margin:0 0 5px}
+  .stabs{grid-template-columns:1fr 1fr 1fr}.sbtn{display:none}
+  .sviz{min-height:300px}.sys h2{white-space:normal}
   .facts li{grid-template-columns:1fr;row-gap:8px}
   .rcol{align-items:stretch}
 }
@@ -316,36 +308,23 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
 
 <section class="sys" id="system" aria-label="The gaps in the system">
   <div class="wrap">
-    <span class="engr" aria-hidden="true">The system</span>
-    <h2>The signal exists. <b>The system misses it.</b></h2>
-    <p class="lede">Non-communicable diseases cause <b>56.7% of deaths</b> in India. Blood glucose shifts for <b>3 to 6 years</b> before type 2 diabetes is diagnosed. The warning is there. Care is not built to see it.
-      <span class="src">Sample Registration System, 2021–23 · Whitehall II, The Lancet, 2009</span></p>
-
-    <h3><i>GAP 01</i>For the patient: <span>three visits and a needle.</span></h3>
-    <div class="loop">
-      <i class="pt" aria-hidden="true"></i>
-      <div class="stop"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 84V34h60v50M10 84h76M40 84V64h16v20"/><path class="a" d="M48 16v14M41 23h14"/><rect x="38" y="12" width="20" height="22" rx="3"/><path d="M28 46h8M28 56h8M60 46h8M60 56h8"/></svg><em>VISIT 1 · CLINIC</em><b>The doctor orders a test</b><span>A consultation, then a slip for the lab.</span></div>
-      <div class="stop"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 84h68M22 84V40h52v44"/><path d="M22 40l8-12h36l8 12"/><path class="a" d="M36 74l22-22M54 48l8 8M58 52l8-8M40 70l-6 6"/><path class="a" d="M44 60l6 6"/></svg><em>VISIT 2 · LAB</em><b>A needle, a phlebotomist, a queue</b><span>Blood is drawn. The sample goes away.</span></div>
-      <div class="stop"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 12h34l12 12v60H26z"/><path d="M60 12v12h12"/><path d="M36 40h26M36 52h26M36 64h14"/><path class="a" d="M54 66l5 5 9-11"/></svg><em>VISIT 3 · REPORT</em><b>Back again for the result</b><span>Days later, one page that says normal.</span></div>
-      <div class="stop gap"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="48" r="34" stroke-dasharray="4 6"/><text x="48" y="55" text-anchor="middle" fill="#C98A5E" stroke="none" font-family="DM Sans,sans-serif" font-weight="800" font-size="22">364</text></svg><em>THEN</em><b>Nothing, for a year</b><span>No one looks again until the next cycle.</span></div>
+    <div class="shead">
+      <div><span class="engr" aria-hidden="true">The system</span><h2>The signal exists. <b>The system misses it.</b></h2></div>
+      <div class="snum">
+        <div><b>56.7%</b><span>OF DEATHS IN INDIA ARE FROM NON-COMMUNICABLE DISEASE · SRS 2021–23</span></div>
+        <div><b>3–6 yrs</b><span>OF SILENT CHANGE BEFORE TYPE 2 DIABETES IS DIAGNOSED · LANCET 2009</span></div>
+      </div>
     </div>
-    <div class="said">
-      <blockquote>&ldquo;Painful, burdensome, <b>disliked by patients and staff.</b>&rdquo;</blockquote>
-      <p>How five physicians, and the nurses and patients we interviewed, described needle testing. <b>Three visits and a needle for a single reading. So it happens once a year.</b></p>
+    <div class="gst" id="stage">
+      <div class="stabs" role="tablist">
+        <button class="stab on" role="tab"><i>01</i>The loop<u></u></button>
+        <button class="stab" role="tab"><i>02</i>Scattered records<u></u></button>
+        <button class="stab" role="tab"><i>03</i>The missing layer<u></u></button>
+        <div class="sbtn"><button id="sprev" aria-label="Previous gap">&larr;</button><button id="snext" aria-label="Next gap">&rarr;</button></div>
+      </div>
+      <div class="sviz"><svg id="ssvg" role="img" aria-label="Animated illustration of three gaps in the health system: the clinic, lab and report loop; one person's reports scattered across separate labs; and the missing personal baseline layer."></svg><span class="ghint">PAUSED · USE THE ARROWS</span></div>
+      <div class="scap"><p id="sline"></p><div class="fx"><b id="sbig"></b><span id="ssrc"></span></div></div>
     </div>
-
-    <h3><i>GAP 02</i>For the country: <span>a nation of snapshots.</span></h3>
-    <div class="nat">
-      <div class="nfig" role="img" aria-label="Illustration: many separate clusters of dots, each dot one report from one day, held in separate labs and hospitals with nothing joining them. Beneath them, an empty outlined layer."><svg id="nsvg" viewBox="0 0 640 560"></svg></div>
-      <ul class="facts">
-        <li><div class="n">&asymp;1</div><div><b>record per health account</b><p>India has created over 93 crore health accounts and linked over 104 crore records. On average, that is about one record each: a snapshot, not a trend.</p><span class="src"><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466" target="_blank" rel="noopener">Ayushman Bharat Digital Mission, PIB, July 2026</a> · average is our calculation</span></div></li>
-        <li><div class="n">70<small>%</small> &rarr; 2<small>%</small></div><div><b>most care is private; its records barely flow</b><p>About 70% of outpatient care is private. Private providers had shared about 2% of the reports linked nationally.</p><span class="src"><a href="https://www.niti.gov.in/hi/node/604" target="_blank" rel="noopener">NSS 75th round, via NITI Aayog</a> · <a href="https://nathealthindia.org/wp-content/uploads/2024/04/CATALYZING-DIGITAL-HEALTH-IN-INDIA.pdf" target="_blank" rel="noopener">NATHEALTH, as of February 2024</a></span></div></li>
-        <li><div class="n">22–27<small>%</small></div><div><b>the cost: protective drugs are stopped</b><p>Kidney and heart drugs that raise potassium are discontinued after 22–27% of high-potassium events. Watching it means repeated blood tests.</p><span class="src">Epstein et al., American Journal of Managed Care, 2015</span></div></li>
-        <li><div class="n">ICMR</div><div><b>the &ldquo;normal&rdquo; on Indian reports is borrowed</b><p>ICMR states that the reference ranges in use in India are not derived from the Indian population, and has set up a national taskforce to build them. No one is building yours.</p><span class="src"><a href="https://epms.icmr.org.in/extramuralstaticweb/callforproposal/eoiV03-2025.pdf" target="_blank" rel="noopener">ICMR Taskforce on Reference Intervals in Indian Population (TERIIP), 2025</a></span></div></li>
-      </ul>
-    </div>
-
-    <p class="close"><b>India has the reach.</b> It does not have <i>the layer underneath.</i></p>
   </div>
 </section>
 
@@ -419,24 +398,81 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise 
   bb.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hide(); });
   bb.addEventListener('click',()=>{ tw.classList.contains('on')?hide():showLines(); });
 
-  /* ---- the system: a nation of snapshots ---- */
+  /* ---- the system: three gaps on one stage ---- */
   {
-    const sec=document.getElementById('system'), svg=document.getElementById('nsvg');
-    let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-    const C=[]; let tries=0;
-    while(C.length<17 && tries++<4000){ const r=24+rnd()*22, cx=40+r+rnd()*(560-2*r), cy=44+r+rnd()*(330-2*r);
-      if(C.every(c=>Math.hypot(c.cx-cx,c.cy-cy)>c.r+r+16)) C.push({cx,cy,r}); }
-    let o=`<text x="0" y="16" fill="#8d979c" font-size="12" letter-spacing=".08em">ONE DOT · ONE REPORT · ONE DAY</text>`;
-    C.forEach((c,i)=>{ let g=`<circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${c.r.toFixed(1)}" fill="rgba(243,243,241,.03)" stroke="rgba(184,184,184,.38)" stroke-dasharray="2 5"/>`;
-      const n=Math.round(c.r*c.r/55);
-      for(let k=0;k<n;k++){ const a=rnd()*6.283, d=Math.sqrt(rnd())*(c.r-6); g+=`<circle cx="${(c.cx+Math.cos(a)*d).toFixed(1)}" cy="${(c.cy+Math.sin(a)*d).toFixed(1)}" r="2.3" fill="${rnd()<.12?'#C98A5E':'#F3F3F1'}" fill-opacity="${(.55+rnd()*.45).toFixed(2)}"/>`; }
-      o+=`<g class="cl" style="transition-delay:${(i*.09).toFixed(2)}s">${g}</g>`; });
-    o+=`<text x="640" y="16" text-anchor="end" fill="#8d979c" font-size="12" letter-spacing=".08em">SEPARATE LABS · SEPARATE HOSPITALS</text>
-        <g class="cl" style="transition-delay:1.8s"><path d="M70 440 L570 440 L640 540 L0 540 Z" fill="rgba(201,138,94,.05)" stroke="#C98A5E" stroke-width="1.4" stroke-dasharray="6 7"/>
-        <text x="320" y="497" text-anchor="middle" fill="#C98A5E" font-size="13.5" font-weight="600" letter-spacing=".1em">THE LAYER UNDERNEATH · EMPTY</text></g>`;
-    svg.innerHTML=o;
-    if(still) sec.classList.add('go');
-    else new IntersectionObserver((e,ob)=>{ if(e[0].isIntersecting){ sec.classList.add('go'); ob.disconnect(); } },{threshold:.12}).observe(sec);
+    const sec=document.getElementById('system'), stage=document.getElementById('stage'), svg=document.getElementById('ssvg'), viz=svg.parentNode;
+    const tabs=[...stage.querySelectorAll('.stab')], line=document.getElementById('sline'), big=document.getElementById('sbig'), src=document.getElementById('ssrc');
+    const M='#6E0F12', INK='#1E1E1E', AMB='#A65A2E', NAVY='#34508F', SIL='#B8B8B8', PAP='#FAF9F7';
+    const CAP=[
+      ['Three visits. One needle. <b>One reading.</b>','1 / 365','DAYS MEASURED. FIVE PHYSICIANS, AND NURSES AND PATIENTS WE INTERVIEWED, CALLED NEEDLE TESTING PAINFUL AND BURDENSOME.'],
+      ['Many labs. <b>No one sees the trend.</b>','&asymp;1','RECORD PER HEALTH ACCOUNT, ON AVERAGE. 93 CRORE+ ACCOUNTS, 104 CRORE+ RECORDS. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466" target="_blank" rel="noopener">ABDM, JULY 2026</a> · OUR CALCULATION'],
+      ['India&rsquo;s normal is borrowed. <b>Yours doesn&rsquo;t exist.</b>','ICMR','STATES THAT THE REFERENCE RANGES USED IN INDIA ARE NOT DERIVED FROM THE INDIAN POPULATION. <a href="https://epms.icmr.org.in/extramuralstaticweb/callforproposal/eoiV03-2025.pdf" target="_blank" rel="noopener">ICMR TERIIP, 2025</a>']];
+    const sm=(a,b,v)=>Math.min(1,Math.max(0,(v-a)/(b-a))), ez=v=>v*v*(3-2*v);
+    let seed=5; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const RD=[...Array(60)].map(()=>[rnd(),rnd()]);
+    const txt=(x,y,t,o={})=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${o.a||'middle'}" fill="${o.c||'#5b5b5b'}" font-size="${o.z||11}" font-weight="${o.w||500}" letter-spacing="${o.ls||'.07em'}" opacity="${o.o==null?1:o.o}" ${o.s?'class="s"':''}>${t}</text>`;
+    const person=(x,y,k,c=INK,o=1)=>`<g opacity="${o}" fill="${c}"><circle cx="${x}" cy="${y-30*k}" r="${7*k}"/><path d="M${x-10*k} ${y} v${-10*k} a${10*k} ${10*k} 0 0 1 ${20*k} 0 v${10*k} z"/></g>`;
+    const sheet=(x,y,k,ok,o=1)=>`<g opacity="${o}"><path d="M${x-11*k} ${y-14*k} h${15*k} l${7*k} ${7*k} v${21*k} h${-22*k} z" fill="${PAP}" stroke="${NAVY}" stroke-width="1.4" stroke-linejoin="round"/><path d="M${x-6*k} ${y-2*k} h${12*k} M${x-6*k} ${y+4*k} h${7*k}" stroke="${NAVY}" stroke-width="1.2" opacity=".55"/>${ok?`<path d="M${x-1*k} ${y+8*k} l${3*k} ${3*k} l${6*k} ${-7*k}" fill="none" stroke="${NAVY}" stroke-width="1.8" stroke-linecap="round"/>`:''}</g>`;
+    const bld=(x,base,w,h,kind,o=1)=>{ const l=x-w/2, t=base-h; let g=`<rect x="${l}" y="${t}" width="${w}" height="${h}" rx="3" fill="${PAP}" stroke="${M}" stroke-width="1.5"/>`;
+      const cols=Math.max(2,Math.floor(w/30)), rows=Math.max(1,Math.floor((h-38)/24)), gx=w/(cols+1);
+      for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) g+=`<rect x="${l+gx*(c+1)-6}" y="${t+12+r*24}" width="12" height="12" rx="2" fill="none" stroke="${M}" stroke-width="1.1" opacity=".7"/>`;
+      g+=`<rect x="${x-9}" y="${base-24}" width="18" height="24" fill="rgba(110,15,18,.1)" stroke="${M}" stroke-width="1.3"/>`;
+      const sy=t-26; g+=`<line x1="${x}" y1="${t}" x2="${x}" y2="${sy+22}" stroke="${M}" stroke-width="1.3"/><rect x="${x-13}" y="${sy-4}" width="26" height="26" rx="5" fill="${PAP}" stroke="${M}" stroke-width="1.4"/>`;
+      g+= kind==='lab' ? `<path d="M${x-3} ${sy+2} v7 l-5 9 h16 l-5 -9 v-7 M${x-5} ${sy+2} h10" fill="none" stroke="${AMB}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`
+                       : `<path d="M${x} ${sy+3} v12 M${x-6} ${sy+9} h12" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round"/>`;
+      return `<g opacity="${o}">${g}</g>`; };
+    const SC=[
+     /* 01 the loop */
+     (t,W,H,nar)=>{ const k=nar?.5:Math.min(1,W/1570), g=H*.8, xs=nar?[W*.13,W*.42,W*.71]:[W*.09,W*.33,W*.57], names=nar?['1 · CLINIC','2 · LAB','3 · REPORT']:['VISIT 1 · CLINIC','VISIT 2 · LAB','VISIT 3 · REPORT']; let o='';
+       o+=`<line x1="0" x2="${W}" y1="${g}" y2="${g}" stroke="${SIL}" stroke-width="1"/>`;
+       xs.forEach((x,i)=>{ o+=bld(x,g,(i==1?196:160)*k,(i==1?132:164)*k,i==1?'lab':'clinic'); o+=txt(x,g+22,names[i],{z:nar?9:11.5,c:INK,w:600}); });
+       if(!nar){ o+=txt((xs[0]+xs[1])/2,g-14,'+ TRAVEL',{c:AMB}); o+=txt((xs[1]+xs[2])/2,g-14,'+ DAYS OF WAITING',{c:AMB}); }
+       const a=ez(sm(.03,.2,t)), b=ez(sm(.36,.52,t)), px=xs[0]+(xs[1]-xs[0])*a+(xs[2]-xs[1])*b+46*k, po=1-sm(.66,.74,t);
+       o+=person(px,g,1.05*k+.25,INK,po);
+       const n=sm(.2,.27,t)*(1-sm(.32,.36,t)); if(n>0){ const nx=px+26, ny=g-64-(1-n)*26; o+=`<g opacity="${n}" stroke="${AMB}" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M${nx+26} ${ny-26} L${nx} ${ny} M${nx+18} ${ny-30} l12 12 M${nx+8} ${ny-8} l-9 9"/><circle cx="${nx-10}" cy="${ny+10}" r="${6+n*8}" stroke-opacity="${.6-n*.4}" stroke-width="1.2"/></g>`+txt(nx+34,ny-36,'NEEDLE',{c:AMB,a:'start',o:n,w:700}); }
+       const r=sm(.54,.6,t)*po; if(r>0){ o+=sheet(px+30,g-62-(1-r)*-10,1.25,true,r)+txt(px+52,g-58,'✓ NORMAL',{c:NAVY,a:'start',o:r,w:700}); }
+       const cx0=nar?W*.06:W*.70, cw=nar?W*.88:W*.28, cols=nar?52:28, rows=nar?7:13, cell=Math.min(cw/cols,(nar?H*.16:H*.62)/rows), cy0=nar?12:g-rows*cell-6, shown=Math.round(sm(.6,.96,t)*cols*rows);
+       let c=''; for(let i=0;i<Math.min(shown,cols*rows);i++){ const cc=i%cols, rr=(i/cols)|0; c+=`<rect x="${(cx0+cc*cell+1).toFixed(1)}" y="${(cy0+rr*cell+1).toFixed(1)}" width="${(cell-2.4).toFixed(1)}" height="${(cell-2.4).toFixed(1)}" rx="1.5" fill="none" stroke="${i==shown-1?AMB:'#a9a6a0'}" stroke-width="${i==shown-1?1.6:.9}"/>`; }
+       o+=c; if(shown>0) o+=txt(cx0+cols*cell/2,nar?cy0+rows*cell+16:g+22,`THEN · ${Math.min(364,shown)} DAYS OF NOTHING`,{z:nar?9:11.5,c:M,w:700});
+       return o; },
+     /* 02 scattered records */
+     (t,W,H,nar)=>{ const n=nar?4:7, k=nar?.6:Math.min(1,W/1570), g=H*.78, MON=['JAN','MAR','MAY','JUL','SEP','NOV','JAN'], HS=[104,128,92,140,100,122,96]; let o='', pts=[];
+       o+=txt(nar?10:22,26,'ONE PERSON · '+(nar?'FOUR':'SEVEN')+' REPORTS · '+(nar?'FOUR':'SEVEN')+' PLACES',{a:'start',z:nar?9.5:11.5,c:INK,w:600});
+       for(let i=0;i<n;i++){ const x=W*(.08+.84*i/(n-1)), w=(i%2?140:116)*k, h=HS[i]*1.15*k;
+         o+=`<line x1="${x-w/2-14}" x2="${x+w/2+14}" y1="${g}" y2="${g}" stroke="${SIL}" stroke-width="1.2"/>`+bld(x,g,w,h,i%2?'lab':'clinic');
+         const d=ez(sm(.04+i*.06,.16+i*.06,t)), sy=(g-h-62)*d-34*(1-d); pts.push([x,sy]);
+         o+=sheet(x,sy,nar?1:1.25,true,d)+txt(x,g+20,MON[i],{o:d,c:NAVY,w:700,z:nar?9:11}); }
+       for(let i=0;i<n-1;i++){ const q=sm(.56+i*.05,.63+i*.05,t); if(q<=0) continue; const [x1,y1]=pts[i],[x2,y2]=pts[i+1], f=.36*q, ex=x1+18+(x2-x1-36)*f, ey=y1+(y2-y1)*f;
+         o+=`<path d="M${x1+18} ${y1} L${ex} ${ey}" stroke="${M}" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/>`;
+         if(q>=1) o+=`<path d="M${ex+6} ${ey-6} l10 12 M${ex+16} ${ey-6} l-10 12" stroke="${AMB}" stroke-width="2" stroke-linecap="round"/>`; }
+       o+=nar?txt(10,44,'NO SHARED RECORD · NO TREND',{a:'start',z:9.5,c:M,w:700,o:sm(.9,.97,t)}):txt(W-22,26,'NO SHARED RECORD · NO TREND',{a:'end',z:11.5,c:M,w:700,o:sm(.9,.97,t)});
+       return o; },
+     /* 03 the missing layer */
+     (t,W,H,nar)=>{ const x0=nar?W*.05:W*.07, x1=nar?W*.95:W*.60, sk=nar?18:46, sh=H*.17, ys=[H*.1,H*.39,H*.68], lx=nar?x0+sk+8:x1+34; let o='';
+       const slab=(y,st,fill,dash)=>`<path d="M${x0+sk} ${y} H${x1} L${x1-sk} ${y+sh} H${x0} Z" fill="${fill}" stroke="${st}" stroke-width="1.5" ${dash?'stroke-dasharray="6 7"':''} stroke-linejoin="round"/>`;
+       const lab=(y,a,b,c,op)=> nar ? txt(lx,y+sh+15,a+' · '+b,{a:'start',z:8.5,c,w:700,o:op})
+                                    : txt(lx,y+sh*.42,a,{a:'start',z:12.5,c,w:700,o:op})+txt(lx,y+sh*.42+26,b,{a:'start',z:clampT(W),c:INK,w:400,ls:'-.01em',s:1,o:op});
+       const clampT=w=>Math.max(17,Math.min(26,w/62));
+       const a=sm(0,.1,t); o+=`<g opacity="${a}">${slab(ys[0],NAVY,'rgba(52,80,143,.05)')}</g>`+lab(ys[0],'WHAT EXISTS','Reports. One day each.',NAVY,a);
+       const nd=Math.round(sm(.06,.3,t)*RD.length); for(let i=0;i<nd;i++){ const [u,v]=RD[i]; o+=`<circle cx="${(x0+sk*(1-v)+ (x1-x0-sk)*u).toFixed(1)}" cy="${(ys[0]+6+(sh-12)*v).toFixed(1)}" r="2.6" fill="${NAVY}"/>`; }
+       const b=sm(.3,.4,t); const f=sm(.4,.62,t)*.3; o+=`<g opacity="${b}">${slab(ys[1],INK,'rgba(184,184,184,.22)')}<path d="M${x0+sk} ${ys[1]} H${x0+sk+(x1-x0-sk)*f} L${x0+(x1-x0-sk)*f} ${ys[1]+sh} H${x0} Z" fill="rgba(166,90,46,.3)"/></g>`+(f>0&&!nar?txt(x0+sk+(x1-x0-sk)*f+12,ys[1]+sh/2+4,'ICMR IS BUILDING IT',{a:'start',c:AMB,w:700,o:sm(.5,.6,t)}):'')+lab(ys[1],'INDIA’S NORMAL','Borrowed from other populations.',INK,b);
+       const c=sm(.64,.74,t), pu=still?1:.55+.45*Math.sin(t*40); o+=`<g opacity="${c*pu}">${slab(ys[2],M,'rgba(110,15,18,.04)',1)}</g>`+txt((x0+x1)/2,ys[2]+sh/2+5,'EMPTY',{c:M,w:700,z:nar?12:15,ls:'.3em',o:c})+lab(ys[2],'YOUR NORMAL','No one is building it.',M,c);
+       [0,1].forEach(i=>{ o+=`<line x1="${(x0+x1)/2}" x2="${(x0+x1)/2}" y1="${ys[i]+sh+4}" y2="${ys[i+1]-4}" stroke="${SIL}" stroke-dasharray="3 5" opacity="${sm(.3+i*.34,.4+i*.34,t)}"/>`; });
+       return o; }];
+    let cur=0, t=0, last=0, raf=0, vis=false, hold=false; const DUR=[10500,9500,9000];
+    const cap=()=>{ line.innerHTML=CAP[cur][0]; big.innerHTML=CAP[cur][1]; src.innerHTML=CAP[cur][2]; tabs.forEach((b,i)=>{ b.classList.toggle('on',i==cur); b.setAttribute('aria-selected',i==cur); if(i!=cur) b.lastElementChild.style.width=i<cur?'100%':'0'; }); };
+    const draw=()=>{ const W=viz.clientWidth,H=viz.clientHeight; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=SC[cur](t,W,H,W<620); tabs[cur].lastElementChild.style.width=(t*100).toFixed(1)+'%'; };
+    const go=i=>{ cur=(i+3)%3; t=still?1:0; stage.classList.add('sw'); setTimeout(()=>{ cap(); stage.classList.remove('sw'); draw(); },still?0:180); };
+    const tick=now=>{ raf=requestAnimationFrame(tick); const dt=Math.min(60,now-(last||now)); last=now; if(hold) return; t+=dt/DUR[cur]; if(t>=1.12){ go(cur+1); return; } const tt=t; t=Math.min(1,t); draw(); t=tt; };
+    tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+    document.getElementById('sprev').addEventListener('click',()=>go(cur-1));
+    document.getElementById('snext').addEventListener('click',()=>go(cur+1));
+    stage.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&!still){ hold=true; stage.classList.add('hold'); } });
+    stage.addEventListener('pointerleave',()=>{ hold=false; stage.classList.remove('hold'); });
+    cap(); if(still) t=1;
+    new IntersectionObserver(e=>{ vis=e[0].isIntersecting; cancelAnimationFrame(raf); last=0; if(vis&&!still) raf=requestAnimationFrame(tick); },{threshold:.3}).observe(sec);
+    new ResizeObserver(draw).observe(viz); draw();
+    window.__sys={go,set:(i,v)=>{cur=i;t=v;cap();draw();hold=true;}};
   }
   /* ---- the problem: the lab report that says normal ---- */
   {
