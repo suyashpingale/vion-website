@@ -6,7 +6,7 @@ s = (root / 'preview' / 'v6.src.html').read_text()
 
 URL = 'https://www.vion-global.com/'
 TITLE = 'VION | What Happens in the 364 Days Between Your Blood Tests?'
-DESC = ('VION is building India’s missing health layer: a needle-free wearable that reads your sweat every day, '
+DESC = ('VION is building the health layer India is missing. It starts with a needle-free band that reads your sweat every day, '
         'compares it with your own normal, and tells your doctor when something changes.')
 
 s = s.replace('BAND_SRC', '/assets/band.webp').replace('HARVARD_SRC', '/assets/harvard.webp').replace('ICMR_SRC', '/assets/icmr.webp')
