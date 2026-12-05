@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ark Patil | Founder &amp; CEO, VION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,300;1,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ark Patil","jobTitle":"Founder & Chief Executive Officer","worksFor":{"@type":"Organization","name":"VION Health Technologies Private Limited","url":"https://vion-global.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"IIITDM Jabalpur"},"award":["All India Rank 2, ISSS National Innovation Awards","International Second Prize, Together 7.0"],"memberOf":[{"@type":"Organization","name":"TiE Global"},{"@type":"Organization","name":"Institute of Smart Structures and Systems"}],"email":"ark@vion-global.com","sameAs":["https://www.linkedin.com/in/arkpatil/"]}</script><style>
+:root{
+  color-scheme:light;
+  --maroon:#6E0F12;--graphite:#1E1E1E;--ink:#202020;--paper:#F3F3F1;--silver:#B8B8B8;
+  --ion:#5C6B73;--green:#3E6B61;--amber:#A65A2E;--red:#8B1E24;--warm:#D9D6D1;--black:#0D0D0D;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --gut:clamp(20px,3.2vw,60px);
+  --nav:97px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:100px}
+body{background:var(--paper);color:var(--graphite);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--maroon);outline-offset:4px}
+.wrap{width:100%;margin:0 auto;padding-inline:var(--gut);position:relative;z-index:1}
+
+/* navigation bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(251,251,250,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(184,184,184,.55)}
+nav{display:flex;align-items:center;gap:clamp(24px,3vw,48px);min-height:96px}
+.brand{display:flex;align-items:flex-end;gap:3px;margin-right:auto}
+.brand svg{width:31px;height:auto;margin-bottom:0}
+.brand span{font:700 41px/.72 var(--sans);letter-spacing:.03em;color:var(--black)}
+.links{display:flex;gap:clamp(22px,2.4vw,44px);font-size:17.5px;color:#2b2b2b}
+.links a{position:relative;padding-block:8px}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--maroon);transition:right .3s}
+.links a:hover::after{right:0}
+.links a.cur{color:var(--maroon);font-weight:500}.links a.cur::after{right:0;height:2px}
+.talk{background:var(--maroon);color:var(--paper);padding:15px 28px;border-radius:999px;font-size:17px;font-weight:600;transition:background .2s}
+.talk:hover{background:var(--red)}
+.links .mtalk{display:none}
+.menu{display:none;background:none;border:1px solid var(--silver);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;color:var(--graphite)}
+
+
+
+/* technology: dark theme */
+body.dk{background:var(--black);color:var(--paper)}
+.dk .bar{background:rgba(13,13,13,.72);border-bottom:1px solid rgba(243,243,241,.1);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px)}
+.dk .brand span{color:var(--paper)}.dk .brand svg polygon{fill:var(--paper)}
+.dk .links a{color:#b9b6b1}.dk .links a:hover,.dk .links a.cur{color:#fff}
+.dk .menu{color:var(--paper);border-color:rgba(243,243,241,.4)}
+@media(max-width:1180px){
+  :root{--nav:73px}
+  .links,.talk{display:none}.menu{display:inline-block}
+  nav{position:relative;min-height:72px}.brand svg{width:22px}.brand span{font-size:29px}
+  nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:#0D0D0D;border-bottom:1px solid rgba(243,243,241,.14);padding:8px var(--gut) 16px}
+  nav.open .links .mtalk{display:block;color:#e7b9b3;font-weight:700;border-bottom:0}
+  nav.open .links a{padding:14px 0;border-bottom:1px solid rgba(243,243,241,.12);font-size:18px}
+  .tc{height:auto;min-height:calc(100svh - var(--nav));grid-template-rows:auto auto auto;gap:18px}
+  .tc h1 b{white-space:normal;font-size:clamp(38px,11vw,84px)}
+  .stage{height:min(58vh,520px)}
+  .chip{width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:14px;font-size:13px}.chip svg{width:21px;height:21px}
+  .tnote{display:none}
+  .pfg{grid-template-columns:1fr}.pfs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pfs b{font-size:clamp(34px,10vw,56px)}
+  .pfh{grid-template-columns:1fr}
+  .pfhd{flex-direction:column}.pfi{flex-wrap:wrap}
+  .pft{grid-template-columns:1fr;gap:22px}.pft::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:rgba(30,30,30,.2)}.pft li{padding:0 0 0 34px}.pft li.now{padding-right:0}
+  .ytabs{top:25%;gap:6px}.ytabs button{padding:7px 11px;font-size:12px}
+  .ystat{display:none}
+  .wshr{display:none}
+  .wshade{background:linear-gradient(rgba(13,13,13,.2) 0,rgba(13,13,13,0) 20%,rgba(13,13,13,.94) 52%,#0D0D0D 70%)}
+  .wleft{top:auto;bottom:54px;width:auto;right:var(--gut);display:block}
+  .wtxt{min-height:250px;flex:none}.wtxt article{display:block}.wtxt h3{margin-bottom:14px}
+  #w2{left:0;top:2%;width:100%;height:46%}.wtxt h3{font-size:clamp(26px,7.4vw,40px)}
+  .wfig{left:0;right:0;top:2%;bottom:auto;width:100%;height:46%}
+  #w1{height:100%}
+  .wro{right:var(--gut);left:var(--gut);width:auto;top:6%;transform:none;grid-template-columns:repeat(4,1fr);gap:10px}.wro b{font-size:24px}.wro span{font-size:8.5px}
+  .wnote{display:none}.wrail{bottom:30px}
+  .rcap{height:auto;top:auto;bottom:34px;min-height:150px}
+  #ycap{min-height:120px}
+  .rcap article{grid-template-columns:1fr;row-gap:8px;align-content:end}
+  .rfig{left:50%;top:40%;width:min(150vw,900px)}#rg{width:min(108vw,900px)}
+  .rscr{background:linear-gradient(rgba(13,13,13,0) 46%,rgba(13,13,13,.94) 58%,#0D0D0D 100%)}
+  .rbase{right:var(--gut);left:var(--gut);width:auto;top:auto;bottom:176px;transform:none}
+  .rbase strong{margin-top:8px}
+  .rbase svg{max-width:420px}
+  .rnote{display:none}
+  .nums ul{grid-template-columns:1fr 1fr;row-gap:44px}.nums li:nth-child(3){border-left:0;padding-left:0}
+}/* footer and handover, as on the Science page */
+/* handover band */
+.handb{background:var(--maroon);color:var(--paper);padding-block:clamp(40px,7vh,84px)}
+.handb .hand{margin:0;padding:0;border:0;font-size:clamp(23px,2.5vw,48px)}
+.handb .hand em{font-style:italic}
+.handb .hand a{color:#fff}
+.handb .hand small{color:rgba(243,243,241,.7)}
+.hand{margin:clamp(44px,7vh,84px) 0 0;padding-top:clamp(22px,3vh,34px);border-top:1px solid rgba(30,30,30,.25);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;font:300 clamp(22px,2.3vw,44px)/1.15 var(--sans);letter-spacing:-.02em}
+.hand a{font-weight:800;color:var(--maroon)}
+.hand a i{font-style:normal;display:inline-block;transition:transform .25s}
+.hand a:hover i{transform:translateX(6px)}
+.hand small{font:500 11.5px/1 var(--mono);letter-spacing:.16em;color:var(--ion);margin-left:auto}
+/* footer */
+.foot{background:#0D0D0D;color:#b9b6b1;font-size:clamp(14px,1.02vw,16.5px);line-height:1.6}
+.foot .wrap{padding-block:clamp(48px,7vh,84px) 28px}
+.fgrid{display:grid;grid-template-columns:1.3fr .95fr .8fr auto;gap:clamp(28px,3.4vw,70px)}
+.foot .fline{margin:20px 0 0;max-width:none;white-space:nowrap;font:300 clamp(22px,1.95vw,38px)/1.14 var(--sans);letter-spacing:-.02em;color:#F3F3F1}
+.foot .fline b{font-weight:800;display:block}
+.foot ul.one{grid-template-columns:1fr}
+.foot .brand{color:#F3F3F1;display:inline-flex}
+.foot .brand span{color:#F3F3F1}
+.foot .brand svg polygon{fill:#F3F3F1}
+.foot p{margin:16px 0 0;max-width:420px}
+.foot h4{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;color:#8d8a85}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.foot a{color:#F3F3F1}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot address{font-style:normal}
+.foot address b{color:#F3F3F1;font-weight:600}
+.fgrid>div:last-child{justify-self:end}
+.fend{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(36px,5vh,60px);padding-top:20px;border-top:1px solid rgba(243,243,241,.14);font:12.5px/1.5 var(--mono);color:#8d8a85}
+.handb .wrap,.foot .wrap{width:100%;margin:0 auto;padding-inline:var(--gut);position:relative;z-index:1}
+@media(max-width:1180px){.fgrid{grid-template-columns:1fr}.fgrid>div:last-child{justify-self:start}.foot .fline{white-space:normal}}
+
+/* team: opening */
+.tm{position:relative;overflow:hidden;padding:clamp(40px,7vh,84px) 0 clamp(44px,7vh,88px)}
+.tm::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 60% at 86% 0%,rgba(110,15,18,.5),rgba(110,15,18,0) 70%),radial-gradient(50% 60% at 0% 110%,rgba(92,107,115,.2),rgba(92,107,115,0) 70%);pointer-events:none}
+.tengr{font:800 clamp(15px,1.15vw,20px)/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#3a3a3a;text-shadow:0 1px 0 rgba(243,243,241,.16),0 -1px 0 #000;margin:0 0 clamp(16px,2.4vh,26px)}
+.tm h1{margin:0;font:300 clamp(30px,4.3vw,84px)/1.04 var(--sans);letter-spacing:-.035em;color:#a9a6a0}
+.tm h1 b{font-weight:800;color:#fff}
+.tm .lede{margin:clamp(16px,2.4vh,26px) 0 0;max-width:46em;font:400 clamp(16px,1.25vw,22px)/1.5 var(--sans);color:#b9b6b1}
+.tw{list-style:none;margin:clamp(30px,5vh,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.2vw,22px)}
+.tw li{position:relative;display:grid;grid-template-rows:clamp(150px,13.5vw,230px) 1fr;background:linear-gradient(180deg,rgba(243,243,241,.07),rgba(243,243,241,.025));border:1px solid rgba(243,243,241,.13);border-radius:18px;overflow:hidden;cursor:pointer;opacity:0;transform:translateY(14px);animation:twin .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.25s + var(--i)*.09s);transition:border-color .35s,box-shadow .35s}
+.tw li:hover,.tw li:focus-within,.tw li.on{border-color:rgba(243,243,241,.34);box-shadow:0 24px 60px -30px rgba(110,15,18,.9)}
+@keyframes twin{to{opacity:1;transform:none}}
+.tw .lg{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.2vw,22px);padding:20px 22px;transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.tw .lg i{display:block;flex:none;height:clamp(78px,7.4vw,126px);background:#F3F3F1;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.tw .lg i.w{height:clamp(52px,5vw,84px)}
+.tw .lg em{font:300 clamp(18px,1.6vw,28px)/1 var(--sans);color:#6f6c68;font-style:normal}
+.tw .pl{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(243,243,241,.28);display:grid;place-items:center;font:300 17px/1 var(--sans);color:#d9d6d1;z-index:3;transition:transform .4s,background .3s}
+.tw li:hover .pl,.tw li:focus-within .pl,.tw li.on .pl{transform:rotate(45deg);background:rgba(243,243,241,.12)}
+.tw .ab{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:clamp(20px,1.7vw,30px);background:linear-gradient(160deg,#1b1112 0%,#101010 62%);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.tw li:hover .ab,.tw li:focus-within .ab,.tw li.on .ab{opacity:1;transform:none;pointer-events:auto}
+.tw .ab small{font:500 clamp(9px,.66vw,11px)/1 var(--mono);letter-spacing:.2em;color:#8d8a85}
+.tw .ab h3{margin:10px 0 0;font:800 clamp(18px,1.5vw,27px)/1.1 var(--sans);letter-spacing:-.02em;color:#fff}
+.tw .ab p{margin:12px 0 0;font:400 clamp(13px,.98vw,16.5px)/1.5 var(--sans);color:#cfccc6}
+.tw .ab a{margin-top:auto;padding-top:14px;align-self:flex-start;font:600 clamp(13px,.95vw,15.5px)/1 var(--sans);color:#fff;border-bottom:1px solid rgba(243,243,241,.4);padding-bottom:4px}
+.tw .ab a:hover{border-color:#fff}
+.tw .cp{border-top:1px solid rgba(243,243,241,.1);padding:clamp(14px,1.2vw,20px) clamp(16px,1.4vw,24px) clamp(16px,1.3vw,22px);display:flex;flex-direction:column;gap:6px}
+.tw .cp b{font:700 clamp(15px,1.2vw,20px)/1.2 var(--sans);color:#fff;letter-spacing:-.01em}
+.tw .cp span{font:400 clamp(13px,.95vw,15.5px)/1.45 var(--sans);color:#b9b6b1}
+.tw .cp small{margin-top:auto;padding-top:10px;font:500 clamp(9px,.68vw,11px)/1.3 var(--mono);letter-spacing:.16em;color:#8fa3ad}
+@media(max-width:1180px){.tw{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tw{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tw li{animation:none;opacity:1;transform:none}}
+
+/* team: light theme */
+.tm{background:var(--paper)}
+.tm::before{background:radial-gradient(46% 60% at 90% 0%,rgba(110,15,18,.10),rgba(110,15,18,0) 70%)}
+.tengr{color:#cfccc6;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.14)}
+.tm h1{color:#6a6762}.tm h1 b{color:#0D0D0D}
+.tm .lede{max-width:none;color:#4a4a4a}
+.tw{grid-template-columns:repeat(5,1fr)}
+.tw li{background:#fff;border-color:rgba(30,30,30,.12);box-shadow:0 1px 0 rgba(30,30,30,.04)}
+.tw li:hover,.tw li:focus-within,.tw li.on{border-color:rgba(30,30,30,.4);box-shadow:0 26px 60px -34px rgba(30,30,30,.55)}
+.tw .lg i{background:#1E1E1E;height:clamp(64px,6vw,104px)}
+.tw .lg i.w{height:clamp(40px,3.7vw,62px);max-width:100%}
+.tw .lg em{color:#b8b8b8}
+.tw .pl{border-color:rgba(30,30,30,.28);color:#1E1E1E}
+.tw li:hover .pl,.tw li:focus-within .pl,.tw li.on .pl{background:rgba(243,243,241,.14);border-color:rgba(243,243,241,.4);color:#fff}
+.tw .cp{border-top-color:rgba(30,30,30,.1)}
+.tw .cp b{color:#0D0D0D}.tw .cp span{color:#4a4a4a}.tw .cp small{color:var(--ion)}
+@media(max-width:1180px){.tw{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tw{grid-template-columns:1fr}}
+.tw .lg img{display:block;flex:none;height:clamp(84px,8vw,136px);width:auto;max-width:100%;object-fit:contain}.tw .lg img.w{height:clamp(44px,4.1vw,70px)}.tw .lg:has(em) img{height:clamp(66px,6.2vw,106px)}
+
+/* founder profile */
+.fp{background:#fff;border-top:1px solid rgba(30,30,30,.1);padding:clamp(48px,8vh,104px) 0}
+.fp.alt{background:var(--paper)}
+.fpg{display:grid;grid-template-columns:minmax(260px,.82fr) 2fr;gap:clamp(28px,4.4vw,88px);align-items:start}
+.fpl{position:sticky;top:calc(var(--nav) + 28px)}
+.fpl figure{margin:0;border-radius:20px;overflow:hidden;background:#e9e7e3;aspect-ratio:4/5}
+.fpl img{display:block;width:100%;height:100%;object-fit:cover}
+.fpl .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fpl .lk a{font:500 12.5px/1 var(--sans);padding:9px 14px;border:1px solid rgba(30,30,30,.2);border-radius:999px;color:#1E1E1E;transition:background .2s,color .2s}
+.fpl .lk a:hover{background:#0D0D0D;color:#fff}
+.fpk{font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.24em;color:var(--maroon);margin:0 0 14px}
+.fp h2{margin:0;font:800 clamp(38px,5vw,96px)/.98 var(--sans);letter-spacing:-.04em;color:#0D0D0D}
+.fp .role{margin:12px 0 0;font:500 clamp(15px,1.25vw,22px)/1.3 var(--sans);color:#4a4a4a}
+.fp .lead{margin:clamp(18px,2.6vh,30px) 0 0;max-width:24em;font:300 clamp(22px,2.3vw,44px)/1.14 var(--sans);letter-spacing:-.025em;color:#1E1E1E}
+.fp .bio{margin:clamp(16px,2.2vh,24px) 0 0;max-width:44em;font:400 clamp(15.5px,1.12vw,19px)/1.6 var(--sans);color:#4a4a4a}
+.fpn{list-style:none;margin:clamp(26px,4vh,46px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(30,30,30,.16);border-bottom:1px solid rgba(30,30,30,.16)}
+.fpn li{padding:clamp(16px,1.6vw,26px) clamp(12px,1.2vw,22px) clamp(16px,1.6vw,24px) 0}
+.fpn li+li{padding-left:clamp(12px,1.4vw,24px);border-left:1px solid rgba(30,30,30,.12)}
+.fpn b{display:block;font:800 clamp(28px,3vw,58px)/1 var(--sans);letter-spacing:-.04em;color:#0D0D0D}
+.fpn b sup{font-size:.42em;font-weight:700;vertical-align:top;margin-left:2px;letter-spacing:0}
+.fpn span{display:block;margin-top:8px;font:400 clamp(12.5px,.92vw,15px)/1.4 var(--sans);color:#4a4a4a}
+.fph{margin:clamp(34px,5.5vh,64px) 0 clamp(14px,2vh,22px);font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.24em;color:#8a8782}
+.fpr{list-style:none;margin:0;padding:0}
+.fpr li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2vw,40px);padding:clamp(14px,1.5vw,22px) 0;border-top:1px solid rgba(30,30,30,.1)}
+.fpr li:last-child{border-bottom:1px solid rgba(30,30,30,.1)}
+.fpr b{display:block;font:700 clamp(16px,1.3vw,22px)/1.2 var(--sans);letter-spacing:-.015em;color:#0D0D0D}
+.fpr small{display:block;margin-top:5px;font:400 clamp(12.5px,.92vw,15px)/1.4 var(--sans);color:#6a6762}
+.fpr p{margin:0;font:400 clamp(14.5px,1.08vw,18px)/1.5 var(--sans);color:#1E1E1E}
+.fpr p em{font-style:normal;color:var(--maroon);font-weight:600}
+.fpp{list-style:none;margin:0;padding:0 0 0 clamp(22px,2vw,34px);position:relative;counter-reset:s}
+.fpp::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1.5px;background:linear-gradient(#b8b8b8,var(--maroon))}
+.fpp li{position:relative;padding:0 0 clamp(14px,1.8vh,22px);font:400 clamp(14.5px,1.08vw,18px)/1.5 var(--sans);color:#4a4a4a}
+.fpp li:last-child{padding-bottom:0}
+.fpp li::before{content:"";position:absolute;left:calc(-1*clamp(22px,2vw,34px));top:.45em;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #8a8782}
+.fpp li:last-child::before{background:var(--maroon);border-color:var(--maroon)}
+.fpp b{color:#0D0D0D;font-weight:700}
+.fps{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(20px,3vw,56px)}
+.fps div{padding:clamp(12px,1.3vw,18px) 0;border-top:1px solid rgba(30,30,30,.1)}
+.fps dt{font:700 clamp(15px,1.15vw,19px)/1.25 var(--sans);color:#0D0D0D;letter-spacing:-.01em}
+.fps dd{margin:4px 0 0;font:400 clamp(13px,.95vw,15.5px)/1.45 var(--sans);color:#6a6762}
+@media(max-width:1000px){.fpg{grid-template-columns:1fr}.fpl{position:static;max-width:420px}.fpn{grid-template-columns:repeat(2,1fr)}.fpn li:nth-child(3){padding-left:0;border-left:0}.fpn li:nth-child(n+3){border-top:1px solid rgba(30,30,30,.12)}.fpr li{grid-template-columns:1fr;gap:8px}.fps{grid-template-columns:1fr}}
+
+/* founder cover + shared profile bits */
+.cv{background:#fff;border-top:1px solid rgba(30,30,30,.1);padding:clamp(44px,7vh,96px) 0}
+.cvg{display:grid;grid-template-columns:minmax(240px,.7fr) 2fr;gap:clamp(28px,4.4vw,88px);align-items:center}
+.cvp{display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#e9e7e3}
+.cvp img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cvp:hover img{transform:scale(1.035)}
+.fpk{font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.24em;color:var(--maroon);margin:0 0 14px}
+.cv h2,.ph h1{margin:0;font:800 clamp(40px,5.6vw,108px)/.96 var(--sans);letter-spacing:-.045em;color:#0D0D0D}
+.role{margin:12px 0 0;font:500 clamp(15px,1.25vw,22px)/1.3 var(--sans);color:#4a4a4a}
+.tags{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font:500 clamp(11.5px,.82vw,13.5px)/1 var(--sans);padding:8px 13px;border-radius:999px;background:var(--paper);border:1px solid rgba(30,30,30,.12);color:#1E1E1E}
+.lead{margin:clamp(18px,2.6vh,30px) 0 0;font:300 clamp(22px,2.3vw,44px)/1.14 var(--sans);letter-spacing:-.025em;color:#1E1E1E}
+.crs{list-style:none;margin:clamp(24px,3.6vh,42px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(30,30,30,.14);border-bottom:1px solid rgba(30,30,30,.14)}
+.crs li{padding:clamp(16px,1.5vw,24px) clamp(10px,1vw,18px)}
+.crs li+li{border-left:1px solid rgba(30,30,30,.1)}
+.crs li:first-child{padding-left:0}
+.crs span{display:flex;align-items:center;height:clamp(40px,3.6vw,60px)}
+.crs img{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.crs b{display:block;margin-top:12px;font:700 clamp(13px,1vw,16.5px)/1.2 var(--sans);color:#0D0D0D;letter-spacing:-.01em}
+.crs small{display:block;margin-top:4px;font:400 clamp(11.5px,.84vw,13.5px)/1.35 var(--sans);color:#6a6762}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(22px,3.4vh,38px);background:#0D0D0D;color:#fff;padding:16px 28px;border-radius:999px;font:600 clamp(14.5px,1.05vw,17px)/1 var(--sans);transition:background .2s}
+.more:hover{background:var(--maroon)}.more i{font-style:normal;transition:transform .25s}.more:hover i{transform:translateX(5px)}
+@media(max-width:1000px){.cvg{grid-template-columns:1fr}.cvp{max-width:380px}.crs{grid-template-columns:repeat(2,1fr)}.crs li{padding-left:0!important;border-left:0!important;border-top:1px solid rgba(30,30,30,.1)}.crs li:nth-child(-n+2){border-top:0}}
+
+/* profile page */
+.ph{background:var(--paper);padding:clamp(28px,5vh,64px) 0 clamp(40px,7vh,88px);position:relative;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 60% at 92% 0%,rgba(110,15,18,.09),rgba(110,15,18,0) 70%);pointer-events:none}
+.back{display:inline-flex;gap:8px;font:500 13px/1 var(--mono);letter-spacing:.14em;color:#6a6762;margin-bottom:clamp(20px,3.4vh,40px)}
+.back:hover{color:var(--maroon)}
+.phg{display:grid;grid-template-columns:minmax(240px,.72fr) 1.5fr minmax(280px,.9fr);gap:clamp(24px,3.4vw,64px);align-items:start}
+.phg figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#e9e7e3}
+.phg figure img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .bio{margin:clamp(16px,2.2vh,24px) 0 0;font:400 clamp(15.5px,1.12vw,19px)/1.6 var(--sans);color:#4a4a4a}
+.glance{background:#fff;border:1px solid rgba(30,30,30,.14);border-radius:18px;padding:clamp(18px,1.6vw,28px)}
+.glance h2{margin:0 0 6px;font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.24em;color:#8a8782}
+.glance dl{margin:0}
+.glance div{padding:12px 0;border-top:1px solid rgba(30,30,30,.1)}
+.glance div:first-of-type{border-top:0}
+.glance dt{font:500 10.5px/1 var(--mono);letter-spacing:.16em;color:#8a8782;text-transform:uppercase}
+.glance dd{margin:6px 0 0;font:500 clamp(13.5px,1vw,16px)/1.4 var(--sans);color:#0D0D0D}
+.sec{background:#fff;border-top:1px solid rgba(30,30,30,.1);padding:clamp(44px,7vh,96px) 0}
+.sec.alt{background:var(--paper)}
+.sh{display:grid;grid-template-columns:minmax(200px,.5fr) 2fr;gap:clamp(20px,3.4vw,64px)}
+.sh>header p{margin:0 0 12px;font:800 clamp(13px,1vw,17px)/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#cfccc6}
+.sh>header h2{margin:0;font:300 clamp(24px,2.5vw,46px)/1.06 var(--sans);letter-spacing:-.03em;color:#6a6762}
+.sh>header h2 b{display:block;font-weight:800;color:#0D0D0D}
+.grp{margin:0 0 14px;font:500 clamp(10.5px,.8vw,12.5px)/1.4 var(--mono);letter-spacing:.2em;color:var(--maroon)}
+.grp+p.gn{margin:-4px 0 16px;font:400 clamp(13.5px,1vw,16px)/1.5 var(--sans);color:#6a6762}
+.cit{list-style:none;margin:0 0 clamp(30px,5vh,56px);padding:0}
+.cit:last-child{margin-bottom:0}
+.cit li{display:grid;grid-template-columns:clamp(84px,8vw,132px) 1fr auto;gap:clamp(16px,2vw,36px);align-items:start;padding:clamp(18px,1.8vw,28px) 0;border-top:1px solid rgba(30,30,30,.12)}
+.cit li:last-child{border-bottom:1px solid rgba(30,30,30,.12)}
+.crest{display:flex;align-items:center;justify-content:center;height:clamp(56px,5vw,84px)}
+.crest img{max-width:100%;max-height:100%;object-fit:contain}.cit .crest{height:clamp(64px,6vw,100px)}
+.crest.mono{border:1px solid rgba(30,30,30,.2);border-radius:14px;font:800 clamp(13px,1.1vw,18px)/1.05 var(--sans);letter-spacing:-.01em;color:#1E1E1E;text-align:center;padding:6px;background:var(--paper)}
+.cit h3{margin:0;font:800 clamp(18px,1.55vw,28px)/1.14 var(--sans);letter-spacing:-.025em;color:#0D0D0D}
+.cit .by{margin:6px 0 0;font:500 clamp(13px,.98vw,16px)/1.4 var(--sans);color:#4a4a4a}
+.cit .cf{margin:10px 0 0;font:400 clamp(14px,1.04vw,17px)/1.55 var(--sans);color:#4a4a4a}
+.cit .cf b{color:#0D0D0D;font-weight:700}
+.cit time{font:500 clamp(11px,.82vw,13px)/1 var(--mono);letter-spacing:.14em;color:#8a8782;padding-top:6px}
+.reg{width:100%;border-collapse:collapse;margin-top:clamp(18px,2.4vh,28px)}
+.reg th{text-align:left;font:500 10.5px/1 var(--mono);letter-spacing:.16em;color:#8a8782;padding:0 14px 10px 0;border-bottom:1px solid rgba(30,30,30,.3)}
+.reg td{padding:clamp(12px,1.2vw,18px) 14px clamp(12px,1.2vw,18px) 0;border-bottom:1px solid rgba(30,30,30,.1);font:400 clamp(13.5px,1vw,16px)/1.45 var(--sans);color:#4a4a4a;vertical-align:top}
+.reg td:first-child{font:500 clamp(12.5px,.92vw,15px)/1.45 var(--mono);color:#0D0D0D;white-space:nowrap}
+.reg td b{color:#0D0D0D;font-weight:700}
+.reg .st{display:inline-block;font:500 10.5px/1 var(--mono);letter-spacing:.12em;padding:6px 9px;border-radius:999px;background:rgba(62,107,97,.12);color:var(--green);white-space:nowrap}
+.reg .st.f{background:rgba(166,90,46,.12);color:var(--amber)}
+.ipi{display:flex;align-items:center;gap:18px}.ipi img{height:clamp(56px,5vw,84px);width:auto}.ipi p{margin:0;font:400 clamp(14px,1.04vw,17px)/1.5 var(--sans);color:#4a4a4a;max-width:40em}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(20px,3vw,56px);margin:0}
+.two div{padding:clamp(14px,1.4vw,20px) 0;border-top:1px solid rgba(30,30,30,.12)}
+.two dt{font:700 clamp(15.5px,1.2vw,20px)/1.25 var(--sans);color:#0D0D0D;letter-spacing:-.01em}
+.two dd{margin:5px 0 0;font:400 clamp(13.5px,1vw,16px)/1.5 var(--sans);color:#6a6762}
+.press{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,26px)}
+.pb{background:#fff;border:1px solid rgba(30,30,30,.14);border-radius:18px;padding:clamp(18px,1.7vw,30px);display:flex;flex-direction:column}
+.pb h3{margin:0 0 10px;font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.2em;color:#8a8782}
+.pb p{margin:0;font:400 clamp(14px,1.04vw,17px)/1.6 var(--sans);color:#1E1E1E}
+.pb button,.pl a{margin-top:16px;align-self:flex-start;font:600 13.5px/1 var(--sans);padding:11px 16px;border-radius:999px;border:1px solid rgba(30,30,30,.25);background:none;color:#0D0D0D;cursor:pointer;transition:background .2s,color .2s}
+.pb button:hover,.pl a:hover{background:#0D0D0D;color:#fff}
+.pl{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(16px,2vh,24px)}.pl a{margin-top:0}
+@media(max-width:1180px){.phg{grid-template-columns:minmax(220px,.7fr) 1.5fr}.glance{grid-column:1/-1}.sh{grid-template-columns:1fr}}
+@media(max-width:760px){.phg{grid-template-columns:1fr}.phg figure{max-width:340px}.cit li{grid-template-columns:72px 1fr}.cit time{grid-column:2}.two,.press{grid-template-columns:1fr}.reg th:nth-child(4),.reg td:nth-child(4){display:none}}
+.ph .lead b{font-weight:800;color:#0D0D0D}.prf{display:inline-block;margin-top:clamp(16px,2.4vh,26px);font:600 clamp(13px,.95vw,15.5px)/1.3 var(--sans);color:#0D0D0D;border-bottom:1px solid rgba(30,30,30,.4);padding-bottom:4px}.prf:hover{color:var(--maroon);border-color:var(--maroon)}
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/" aria-label="VION home">
+        <svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103" fill="#0D0D0D"/></svg>
+        <span aria-hidden="true">ION</span>
+      </a>
+      <div class="links">
+        <a href="/">Home</a><a href="/science">Science</a><a href="technology.html">Technology</a><a class="cur" href="team.html">Team</a><a class="mtalk" href="/#contact">Talk to us</a>
+      </div>
+      <a class="talk" href="/#contact">Talk to us</a>
+      <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="ph" aria-labelledby="ah">
+  <div class="wrap">
+    <a class="back" href="team.html">← THE TEAM</a>
+    <div class="phg">
+      <figure><img src="ARKPHOTO" alt="Ark Patil" width="800" height="1000"></figure>
+      <div>
+        <p class="fpk">FOUNDER</p>
+        <h1 id="ah">Ark Patil</h1>
+        <p class="role">Founder &amp; Chief Executive Officer, VION</p>
+        
+        <p class="lead"><b>Inventor of the VION band.</b> He built its science, its hardware and the data a doctor reads.</p>
+        <p class="bio">Ark began VION as his design and fabrication project at IIITDM Jabalpur and built it into a company over three years at the institute. He designed the system across sweat physiology, electrochemistry, hardware and the data layer, wrote its protocols and led its validation in the lab. He is Principal Investigator on VION’s proposal to the Indian Council of Medical Research.</p>
+      </div>
+      <aside class="glance" aria-label="At a glance"><h2>AT A GLANCE</h2><dl>
+        <div><dt>Role</dt><dd>Founder &amp; CEO, VION Health Technologies</dd></div>
+        <div><dt>Education</dt><dd>B.Tech, Smart Manufacturing, IIITDM Jabalpur</dd></div>
+        <div><dt>Known for</dt><dd>The VION sweat-sensing band</dd></div>
+        <div><dt>Patents</dt><dd>5 Indian applications, 4 published</dd></div>
+        <div><dt>Honours</dt><dd>All India Rank 2, ISSS · International Second Prize, Together 7.0</dd></div>
+        <div><dt>Memberships</dt><dd>Honorary Charter Member, TiE Global · Life Member, ISSS</dd></div>
+      </dl></aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rh"><div class="wrap"><div class="sh">
+  <header><p>The record</p><h2 id="rh">Honours,<b>and who conferred them.</b></h2><a class="prf" href="https://www.linkedin.com/in/arkpatil/details/honors/" target="_blank" rel="noopener">Certificates and letters on LinkedIn &#8599;</a></header>
+  <div>
+    <p class="grp">FOR VION</p>
+    <ul class="cit"><li><span class="crest"><img src="CIISC" alt=""></span><div><h3>All India Rank 2, ISSS National Innovation Awards</h3><p class="by">Institute of Smart Structures and Systems, Indian Institute of Science, Bengaluru</p><p class="cf"><b>Conferred by</b> Padma Vibhushan Dr V. K. Aatre, former Director General of DRDO and Scientific Adviser to the Defence Minister; Prof. Rudra Pratap, founder of India’s first MEMS laboratory at IISc; and Prof. Navakanta Bhat, Infosys Prize laureate. For the sweat-sensing band, presented as “The Biological Lag”. The work became VION.</p></div><time>2025</time></li><li><span class="crest"><img src="CAIIMS" alt=""></span><div><h3>Shortlisted, School of International Biodesign Fellowship</h3><p class="by">AIIMS New Delhi and IIT Delhi, for the Department of Biotechnology, Government of India</p><p class="cf"><b>Interviewed at AIIMS New Delhi by</b> a ten-member panel of senior AIIMS clinicians, Biodesign leadership and IIT Delhi faculty, on the science, the method and the clinical intent. Their conclusion: VION’s next step is clinical testing, not more development.</p></div><time>2026</time></li><li><span class="crest"><img src="CIITD" alt=""></span><div><h3>Incubation offer, I-Hub Foundation for Cobotics</h3><p class="by">Technology Innovation Hub of IIT Delhi, Department of Science and Technology, Government of India</p><p class="cf"><b>Offered to</b> VION by the hub that is home to India’s first Medical Cobotics Centre, for the band that reads the body daily against each person’s own normal.</p></div><time>2026</time></li><li><span class="crest"><img src="CNVIDIA" alt=""></span><div><h3>NVIDIA Inception</h3><p class="by">NVIDIA’s global programme for startups</p><p class="cf"><b>Accepted</b> as a member, for the system that turns four layers of daily signal into each person’s own baseline.</p></div><time>2026</time></li><li><span class="crest"><img src="CIIITDM" alt=""></span><div><h3>Institute-wide letter of recognition from the Director</h3><p class="by">IIITDM Jabalpur, an Institute of National Importance</p><p class="cf"><b>Written by</b> the Director, Prof. Bhartendu K. Singh, to every student, professor and staff member of the institute, recognising the sweat-sensing work as learning turned into tangible solutions.</p></div><time>2026</time></li><li><span class="crest"><img src="CIIITDM" alt=""></span><div><h3>Founder’s Day Honouree</h3><p class="by">IIITDM Jabalpur, an Institute of National Importance</p><p class="cf"><b>Felicitated by</b> the Director, Prof. Bhartendu K. Singh, and Prof. Puneet Tandon, Vice-President and Convener of the Institution’s Innovation Council. Featured by ETV Bharat and Patrika.</p></div><time>2026</time></li></ul>
+    <p class="grp">AS FOUNDER OF ECOFRESH</p><p class="gn">EcoFresh is Ark’s second company. It turns hotel food waste into bioplastic.</p>
+    <ul class="cit"><li><span class="crest"><img src="CSCHULICH" alt=""></span><div><h3>International Second Prize, Together 7.0</h3><p class="by">Schulich School of Business, York University, with Startup India, the Consulate General of India in Toronto, TiE Global and TiE Toronto</p><p class="cf"><b>Second globally</b> among student founders from more than 17,000 colleges, at the Indo-Canada Global Entrepreneurship Bootcamp and Venture Competition. Carried a CAD 5,000 prize and an invitation to the TiE Global Summit.</p></div><time>2026</time></li><li><span class="crest"><img src="CISBH" alt=""></span><div><h3>Top 14 of 1,300+ teams nationally, LoopX Accelerator</h3><p class="by">I-Venture Immersive, Indian School of Business, Hyderabad</p><p class="cf"><b>Selected</b> from more than 1,300 startups across India and admitted to LoopX Cohort 1 at ISB DLabs.</p></div><time>2026</time></li><li><span class="crest"><img src="CHULT" alt=""></span><div><h3>International Distinction Award, Hult Prize Global Entrepreneurship Bootcamp</h3><p class="by">Hult Prize, in partnership with the United Nations, at IIT Bombay</p><p class="cf"><b>Awarded</b> a Certificate of Distinction, placing 16th among more than 2,500 participants from over six countries, on the world’s largest social innovation platform.</p></div><time>2026</time></li><li><span class="crest"><img src="CROPAR" alt=""></span><div><h3>Selected for 36-month incubation</h3><p class="by">Technology Business Incubator Foundation, IIT Ropar, supported by the Department of Science and Technology</p><p class="cf"><b>Selected</b> with access to the incubator’s pilot-site infrastructure.</p></div><time>2026</time></li><li><span class="crest"><img src="CIIITDM" alt=""></span><div><h3>Selected for incubation with institute grant and equity</h3><p class="by">Innovation and Incubation Centre, IIITDM Jabalpur, under the Ministry of Education’s Institution’s Innovation Council</p><p class="cf"><b>Incubated</b> with an institute grant and an institute stake. Mentor: Prof. Puneet Tandon.</p></div><time>2026</time></li><li><span class="crest"><img src="CCLAUDE" alt=""></span><div><h3>Claude for Startups</h3><p class="by">Anthropic</p><p class="cf"><b>Selected</b> for Anthropic’s programme for startups.</p></div><time>2026</time></li></ul>
+  </div>
+</div></div></section>
+
+<section class="sec alt" aria-labelledby="pth"><div class="wrap"><div class="sh">
+  <header><p>Patents</p><h2 id="pth">Inventor on<b>five applications.</b></h2></header>
+  <div>
+    <div class="ipi"><img src="CIPI" alt="Intellectual Property India"><p>Five Indian patent applications, four of them published in the Patent Office Journal.</p></div>
+    <table class="reg"><thead><tr><th>APPLICATION</th><th>TITLE</th><th>STATUS</th><th>APPLICANT</th></tr></thead><tbody>
+      <tr><td>202521072481</td><td><b>Sweat-Based Wearable Health Monitoring System</b><br>First inventor of seven. The VION patent application.</td><td><span class="st">PUBLISHED</span></td><td>IIITDM Jabalpur</td></tr>
+      <tr><td>202521097362</td><td><b>Sprint Timing and Performance Monitoring System and Method Thereof</b></td><td><span class="st">PUBLISHED</span></td><td>IIITDM Jabalpur</td></tr>
+      <tr><td>202621016608</td><td><b>Bioplastic Production System and Method of Its Operation</b></td><td><span class="st">PUBLISHED</span></td><td>EcoFresh GreenSync LLP</td></tr>
+      <tr><td>202621030336</td><td><b>Multimodal Edge-Executable Cognitive–Motor Performance Inference Wearable System and Method Thereof</b></td><td><span class="st">PUBLISHED</span></td><td>EcoFresh GreenSync LLP</td></tr>
+      <tr><td>Filed</td><td><b>Smart Machine Interpretation System</b></td><td><span class="st f">FILED</span></td><td>IIITDM Jabalpur</td></tr>
+    </tbody></table>
+  </div>
+</div></div></section>
+
+<section class="sec" aria-labelledby="sth"><div class="wrap"><div class="sh">
+  <header><p>Standing</p><h2 id="sth">Memberships,<b>education and sport.</b></h2></header>
+  <dl class="two">
+    <div><dt>Honorary Charter Member, TiE Global</dt><dd>By invitation only. The world’s largest network of entrepreneurs and investors.</dd></div>
+    <div><dt>Life Member, ISSS</dt><dd>India’s national society for micro and smart systems, founded by IISc faculty.</dd></div>
+    <div><dt>B.Tech, Smart Manufacturing</dt><dd>IIITDM Jabalpur. Six A+ grades, with results rising every term.</dd></div>
+    <div><dt>Life Member, IIITDM Jabalpur Alumni Association</dt><dd>The alumni body of an Institute of National Importance.</dd></div>
+    <div><dt>National collegiate athlete</dt><dd>Champion, Inter-IIIT National Sports Meet, football. Institute champion in athletics.</dd></div>
+    <div><dt>Two-time powerlifting champion</dt><dd>Individual titles, with a 545 kg total.</dd></div>
+  </dl>
+</div></div></section>
+
+<section class="sec alt" aria-labelledby="prh"><div class="wrap"><div class="sh">
+  <header><p>For the press</p><h2 id="prh">Biography<b>and portrait.</b></h2></header>
+  <div>
+    <div class="press">
+      <div class="pb"><h3>SHORT BIOGRAPHY</h3><p id="bs">Ark Patil is the Founder and Chief Executive Officer of VION Health Technologies, which is building India’s missing health layer: a band that reads four layers of signal from the body every day, learns each person’s own normal and flags a change to their doctor. An engineer from IIITDM Jabalpur and inventor on five Indian patent applications, he ranked second in India at the ISSS National Innovation Awards and is an Honorary Charter Member of TiE Global.</p><button type="button" data-c="bs">Copy</button></div>
+      <div class="pb"><h3>FULL BIOGRAPHY</h3><p id="bl">Ark Patil is the Founder and Chief Executive Officer of VION Health Technologies. He began VION as a design and fabrication project at IIITDM Jabalpur, an Institute of National Importance, and built it into a company over three years at the institute. He designed the system across sweat physiology, electrochemistry, hardware and the data layer, and led its validation in the lab. The work ranked second in India at the ISSS National Innovation Awards, conferred by Padma Vibhushan Dr V. K. Aatre, and was recognised by the Director of IIITDM Jabalpur in a letter to the entire institute. Ark is an inventor on five Indian patent applications, an Honorary Charter Member of TiE Global and a Life Member of the Institute of Smart Structures and Systems. He is also the founder of EcoFresh, which won the International Second Prize at Together 7.0 at the Schulich School of Business. He holds a B.Tech in Smart Manufacturing.</p><button type="button" data-c="bl">Copy</button></div>
+    </div>
+    <div class="pl"><a href="ARKJPG" download="Ark-Patil-VION.jpg">Download portrait ↓</a><a href="https://www.linkedin.com/in/arkpatil/" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/" target="_blank" rel="noopener">ETV Bharat film &#8599;</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener">Rajasthan Patrika &#8599;</a><a href="mailto:ark@vion-global.com">ark@vion-global.com</a></div>
+  </div>
+</div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/" aria-label="VION home"><svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103"/></svg><span>ION</span></a>
+        <p class="fline">Building India&rsquo;s <b>missing health layer.</b></p>
+      </div>
+      <div>
+        <h4>EXPLORE</h4>
+        <ul><li><a href="/">Home</a></li><li><a href="#top">The science</a></li><li><a href="/#problem">The problem</a></li><li><a href="/#answer">The answer</a></li><li><a href="/#behind">Behind VION</a></li><li><a href="/#contact">Talk to us</a></li></ul>
+      </div>
+      <div>
+        <h4>IN THE PRESS</h4>
+        <ul class="one"><li><a href="https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/" target="_blank" rel="noopener">ETV Bharat &#8599;</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener">Rajasthan Patrika &#8599;</a></li><li><a href="https://www.youtube.com/watch?v=RvF5IHInav4" target="_blank" rel="noopener">Watch the demo &#8599;</a></li></ul>
+      </div>
+      <div>
+        <h4>COMPANY</h4>
+        <address><b>VION Health Technologies Private Limited</b><br>Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7,<br>Deccan Gymkhana, Pune 411004, Maharashtra, India<br>CIN U26511PN2026PTC254313<br><a href="mailto:contact@vion-global.com">contact@vion-global.com</a><br><a href="tel:+919665437830">+91 96654 37830</a> · <a href="tel:+918669338496">+91 86693 38496</a></address>
+      </div>
+    </div>
+    <div class="fend"><span>&copy; 2026 VION Health Technologies Private Limited · DPIIT-recognised startup · Made in India</span><span>VION does not diagnose. Clinical decisions rest with the treating doctor.</span></div>
+  </div>
+</footer>
+<script>{const nv=document.querySelector('nav'),mb=nv.querySelector('.menu');const set=o=>{nv.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};mb.addEventListener('click',()=>set(!nv.classList.contains('open')));document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.c).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.c));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)}))}</script>
+</body></html>

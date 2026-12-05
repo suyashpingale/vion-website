@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VION | The Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,300;1,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --maroon:#6E0F12;--graphite:#1E1E1E;--ink:#202020;--paper:#F3F3F1;--silver:#B8B8B8;
+  --ion:#5C6B73;--green:#3E6B61;--amber:#A65A2E;--red:#8B1E24;--warm:#D9D6D1;--black:#0D0D0D;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --gut:clamp(20px,3.2vw,60px);
+  --nav:97px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:100px}
+body{background:var(--paper);color:var(--graphite);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--maroon);outline-offset:4px}
+.wrap{width:100%;margin:0 auto;padding-inline:var(--gut);position:relative;z-index:1}
+
+/* navigation bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(251,251,250,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(184,184,184,.55)}
+nav{display:flex;align-items:center;gap:clamp(24px,3vw,48px);min-height:96px}
+.brand{display:flex;align-items:flex-end;gap:3px;margin-right:auto}
+.brand svg{width:31px;height:auto;margin-bottom:0}
+.brand span{font:700 41px/.72 var(--sans);letter-spacing:.03em;color:var(--black)}
+.links{display:flex;gap:clamp(22px,2.4vw,44px);font-size:17.5px;color:#2b2b2b}
+.links a{position:relative;padding-block:8px}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--maroon);transition:right .3s}
+.links a:hover::after{right:0}
+.links a.cur{color:var(--maroon);font-weight:500}.links a.cur::after{right:0;height:2px}
+.talk{background:var(--maroon);color:var(--paper);padding:15px 28px;border-radius:999px;font-size:17px;font-weight:600;transition:background .2s}
+.talk:hover{background:var(--red)}
+.links .mtalk{display:none}
+.menu{display:none;background:none;border:1px solid var(--silver);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;color:var(--graphite)}
+
+
+
+/* technology: dark theme */
+body.dk{background:var(--black);color:var(--paper)}
+.dk .bar{background:rgba(13,13,13,.72);border-bottom:1px solid rgba(243,243,241,.1);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px)}
+.dk .brand span{color:var(--paper)}.dk .brand svg polygon{fill:var(--paper)}
+.dk .links a{color:#b9b6b1}.dk .links a:hover,.dk .links a.cur{color:#fff}
+.dk .menu{color:var(--paper);border-color:rgba(243,243,241,.4)}
+/* cover */
+.tc{position:relative;height:calc(100svh - var(--nav));min-height:660px;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;padding:clamp(22px,3.6vh,44px) var(--gut) clamp(16px,2.6vh,30px);row-gap:clamp(6px,1.4vh,16px)}
+.tc::before{content:"";position:absolute;inset:0;background:radial-gradient(38% 48% at 50% 60%,rgba(110,15,18,.55),rgba(110,15,18,0) 72%),radial-gradient(60% 50% at 50% 110%,rgba(92,107,115,.22),rgba(92,107,115,0) 70%);opacity:0;transition:opacity 2.6s 2.5s}
+.tc.go::before{opacity:1;animation:tglow 8s ease-in-out 6s infinite}
+@keyframes tglow{50%{opacity:.62}}
+.thead{position:relative;z-index:2;text-align:center}
+.tengr{font:800 clamp(15px,1.15vw,20px)/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#343434;text-shadow:0 1px 0 rgba(243,243,241,.16),0 -1px 0 #000;margin:0 0 clamp(14px,2.2vh,24px)}
+.tk{font:500 clamp(11.5px,.9vw,14px)/1 var(--mono);letter-spacing:.34em;color:#8d8a85;margin:0 0 clamp(10px,1.6vh,18px)}
+.tc h1{margin:0;font:300 clamp(19px,2vw,39px)/1 var(--sans);letter-spacing:-.02em;color:#a9a6a0}
+.tc h1 span{display:block}
+.tc h1 b{display:block;margin-top:-.07em;font:800 clamp(34px,4.2vw,82px)/1 var(--sans);letter-spacing:-.035em;color:#fff;white-space:nowrap;
+  background:linear-gradient(100deg,#fff 0%,#fff 38%,#d8b4b0 50%,#fff 62%,#fff 100%);background-size:260% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tc.go h1 b{animation:sheen 7s ease-in-out 6s infinite}
+@keyframes sheen{0%,55%{background-position:120% 0}100%{background-position:-60% 0}}
+.up{opacity:0;transform:translateY(18px);transition:opacity .9s var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.tc.go .up{opacity:1;transform:none}
+/* the band stage */
+.stage{position:relative;z-index:1;align-self:stretch;height:100%;width:100%;display:flex;align-items:center;justify-content:center;perspective:1400px;min-height:0}
+.tc.go.tc.go.tc.go.flow{position:absolute;top:0;bottom:0;left:calc(-1*var(--gut));width:100vw;pointer-events:none}
+.chip{position:absolute;left:0;top:0;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(160deg,#1c1c1e,#121213);border:1px solid rgba(243,243,241,.16);box-shadow:0 10px 24px -12px #000,inset 0 1px 0 rgba(255,255,255,.06);color:#F3F3F1;font:600 13.5px/1 var(--sans);letter-spacing:-.01em;will-change:transform,opacity}
+.chip svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip svg .f{fill:currentColor;stroke:none}
+.chip.ion{color:#e7b9b3}
+.bandw.bf{position:absolute;z-index:3;pointer-events:none}
+.bandw.bf .b-main{filter:none}
+.flow{z-index:2}
+.rd{position:absolute;z-index:4;left:0;top:0;display:flex;align-items:center;gap:14px;pointer-events:none}
+.rd i{display:block;height:1px;width:clamp(40px,4.5vw,80px);background:linear-gradient(90deg,rgba(243,243,241,.15),rgba(243,243,241,.85));transform-origin:0 50%;transform:scaleX(0);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.rd p{margin:0;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.rd.on i{transform:scaleX(1)}
+.rd.on p{opacity:1;transform:none;transition-delay:.22s}
+.rd b{display:block;font:500 clamp(10px,.76vw,11.5px)/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#e7b9b3}
+.rd b em{font-style:normal;color:#fff;letter-spacing:.06em;margin-left:.7em;padding:3px 7px;border:1px solid rgba(243,243,241,.3);border-radius:6px;font-size:1.05em}
+.rd span{display:block;margin-top:9px;font:400 clamp(15px,1.25vw,21px)/1.2 var(--sans);letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.rd.col{flex-direction:column;gap:8px;text-align:center;transform:translateX(-50%)}
+.rd.col i{width:1px;height:22px;background:rgba(243,243,241,.6);transform-origin:50% 0;transform:scaleY(0)}
+.rd.col.on i{transform:scaleY(1)}
+.tnote{--d:6s;position:absolute;z-index:2;right:var(--gut);bottom:clamp(10px,1.8vh,20px);margin:0;white-space:nowrap;font:500 10px/1 var(--mono);letter-spacing:.16em;color:#5f5c58;--d:4.8s}
+/* numbers strip, first scroll */
+.nums{position:relative;border-top:1px solid rgba(243,243,241,.1);background:linear-gradient(#0D0D0D,#111112);padding-block:clamp(26px,4.2vh,50px)}
+.nums ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.nums li{padding:0 clamp(16px,2.6vw,48px);border-left:1px solid rgba(243,243,241,.14);opacity:0;transform:translateY(22px);transition:opacity .9s calc(var(--i)*.14s),transform 1s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.14s)}
+.nums li:first-child{border-left:0;padding-left:0}
+.nums.go li{opacity:1;transform:none}
+.nums b i{font-style:normal}
+.nums b{display:block;font:200 clamp(38px,4.2vw,82px)/.92 var(--sans);letter-spacing:-.05em;color:#fff;font-variant-numeric:tabular-nums}
+.nums b sup{font-size:.5em;font-weight:300;vertical-align:top;position:relative;top:.12em;margin-left:.04em;color:#e7b9b3}
+.nums strong{display:block;margin-top:clamp(10px,1.4vh,16px);font:600 clamp(15px,1.2vw,20px)/1.2 var(--sans);color:#fff}
+.nums span{display:block;margin-top:4px;font:400 clamp(13px,.92vw,15.5px)/1.45 var(--sans);color:#a9a6a0;min-height:2.9em}
+@media(min-width:1181px){.nums span{white-space:nowrap}}
+.bandw{position:relative;flex:none;height:300px;aspect-ratio:670/1180;transform-style:preserve-3d;will-change:transform}
+.rot{position:absolute;inset:0;transform:rotate(-9deg)}
+.bandw{z-index:1}
+.bandw img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
+.b-main{opacity:0;filter:drop-shadow(0 0 1px rgba(243,243,241,.5)) drop-shadow(0 30px 60px rgba(0,0,0,.9)) drop-shadow(0 0 70px rgba(110,15,18,.45));transition:opacity 2.8s cubic-bezier(.3,0,.2,1) 2.1s}
+.tc.go .b-main{opacity:1}
+.b-l{opacity:0;mix-blend-mode:screen;filter:brightness(1.6);will-change:opacity}
+.b-l1{-webkit-mask-image:radial-gradient(ellipse 13% 4% at 71.5% 42.2%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 13% 4% at 71.5% 42.2%,#000 45%,transparent 100%)}
+.b-l2{-webkit-mask-image:radial-gradient(ellipse 17% 4% at 74.4% 50.5%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 17% 4% at 74.4% 50.5%,#000 45%,transparent 100%)}
+.b-l3{-webkit-mask-image:radial-gradient(ellipse 13% 4% at 76.2% 58.2%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 13% 4% at 76.2% 58.2%,#000 45%,transparent 100%)}
+.tc.go .b-l1{animation:lon 1.1s cubic-bezier(.3,0,.2,1) 0.5s both}
+.tc.go .b-l2{animation:lon 1.1s cubic-bezier(.3,0,.2,1) 0.95s both}
+.tc.go .b-l3{animation:lon 1.1s cubic-bezier(.3,0,.2,1) 1.4s both}
+@keyframes lon{from{opacity:0}to{opacity:.85}}
+@keyframes read{0%,100%{opacity:.85}6%{opacity:0}14%{opacity:1}22%{opacity:.85}}
+.sweep{position:absolute;inset:0;-webkit-mask:var(--band) center/100% 100% no-repeat;mask:var(--band) center/100% 100% no-repeat;background:linear-gradient(104deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%) 130% 0/300% 100% no-repeat;mix-blend-mode:screen;opacity:0}
+.tc.go .sweep{opacity:1;animation:sweep 7s cubic-bezier(.5,0,.3,1) 5.2s infinite}
+@keyframes sweep{0%{background-position:130% 0}45%,100%{background-position:-40% 0}}
+.floaty{position:absolute;inset:0;transform-style:preserve-3d}
+.tc.go .floaty{animation:floaty 7s ease-in-out 5.5s infinite}
+@keyframes floaty{50%{transform:translateY(-9px)}}
+.tline2{position:relative;z-index:2;margin:clamp(8px,1.6vh,16px) 0 0;font:italic 400 clamp(15px,1.25vw,21px)/1.4 var(--sans);color:#c9c6c0;--d:2.2s}
+/* one reading, start to finish: a pinned stage driven by scroll */
+.rd1{position:relative;height:640vh;background:#0D0D0D;border-top:1px solid rgba(243,243,241,.1)}
+.rpin{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));overflow:hidden;background:#0D0D0D}
+.rarm{position:absolute;inset:0;will-change:opacity}
+#rcv,.rdrop{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rdrop{opacity:0;will-change:opacity}
+.rshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0D0D0D 0,rgba(13,13,13,0) 16%,rgba(13,13,13,0) 60%,rgba(13,13,13,.9) 84%,#0D0D0D 100%),linear-gradient(90deg,rgba(13,13,13,.55),rgba(13,13,13,0) 22%,rgba(13,13,13,0) 78%,rgba(13,13,13,.6))}
+.rscr{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,#0D0D0D 0,rgba(13,13,13,.93) 30%,rgba(13,13,13,0) 52%)}
+.rhead{position:absolute;z-index:3;left:var(--gut);top:clamp(22px,5vh,56px);max-width:min(90vw,820px)}
+.rhead h2{margin:0;font:300 clamp(26px,3.3vw,62px)/1.06 var(--sans);letter-spacing:-.025em;color:#d9d6d1}
+.rhead h2 b{display:block;font-weight:800;color:#fff}
+.rfig{position:absolute;z-index:2;left:51%;top:42.5%;width:min(84vw,calc((100svh - var(--nav))*1.36),1400px);transform:translate(-50%,-50%);opacity:0;will-change:opacity;overflow:visible}
+.rfig text{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;fill:#8a8782}
+.rfig .ln{fill:none;stroke:rgba(243,243,241,.3);stroke-width:1.4}
+.rfig .bed{fill:none;stroke:rgba(243,243,241,.09);stroke-width:15;stroke-linecap:round}
+.rfig .liq{fill:none;stroke:#e7b9b3;stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.rfig .pad rect{fill:#0D0D0D;stroke:rgba(243,243,241,.34);stroke-width:1.4;transition:stroke .35s,filter .35s}
+.rfig .pad text{font:600 18px var(--sans);letter-spacing:0;fill:#77746f;transition:fill .35s}
+.rfig .pad circle{fill:#e7b9b3;opacity:0;transition:opacity .35s}
+.rfig .pad.on rect{stroke:#e7b9b3;filter:drop-shadow(0 0 9px rgba(231,185,179,.6))}
+.rfig .pad.on text{fill:#fff}.rfig .pad.on circle{opacity:1}
+.rfig .fs rect{transition:stroke .35s,filter .35s}.rfig .fs.on rect{stroke:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.5))}
+.rfig .fs.on text{fill:#fff}
+.rfig .hot{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;opacity:0}.rfig .fs.on .hot{opacity:.9;animation:hot 1.6s ease-in-out infinite}
+@keyframes hot{50%{opacity:.25}}
+.rfig .big{font:700 30px var(--sans);letter-spacing:-.01em;fill:#fff}
+.rfig .wnd{fill:rgba(231,185,179,.07);stroke:rgba(231,185,179,.45);stroke-width:1.2;stroke-dasharray:5 7}
+.rfig .cv{fill:none;stroke:#5c5a56;stroke-width:3;stroke-linecap:round}
+.rfig .cvh{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.rbase{position:absolute;z-index:3;left:var(--gut);top:44%;width:min(36vw,540px);transform:translateY(-50%);opacity:0;will-change:opacity}
+.rbase p{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.16em;color:#9c9994}
+.rbase svg{display:block;width:100%;overflow:visible}
+.rbase strong{display:block;margin-top:18px;font:800 clamp(26px,2.9vw,52px)/1.05 var(--sans);letter-spacing:-.02em;color:#fff}
+.rcap{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:clamp(26px,5.4vh,58px);height:clamp(84px,13vh,128px)}
+.rcap article{position:absolute;inset:0;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.05fr);align-items:center;column-gap:clamp(16px,2.4vw,44px);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.rcap article.on{opacity:1;transform:none}
+.rcap i{font:500 13px/1 var(--mono);font-style:normal;letter-spacing:.16em;color:#e7b9b3}
+.rcap h3{margin:0;font:700 clamp(22px,2.5vw,46px)/1.08 var(--sans);letter-spacing:-.022em;color:#fff}
+.rcap p{margin:0;font:400 clamp(15px,1.25vw,21px)/1.45 var(--sans);color:#b9b6b1;max-width:34em}
+.rrail{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:clamp(12px,2vh,22px);height:2px;background:rgba(243,243,241,.12);margin:0}
+.rrail b{position:absolute;left:0;top:0;bottom:0;width:100%;background:#e7b9b3;transform-origin:0 50%;transform:scaleX(0)}
+.rnote{position:absolute;z-index:3;right:var(--gut);top:clamp(16px,2.6vh,26px);margin:0;font:500 10px/1 var(--mono);letter-spacing:.16em;color:#5f5c58}
+/* what it reads: four layers, one pinned stage */
+.wr{position:relative;height:820vh;background:#0D0D0D;border-top:1px solid rgba(243,243,241,.1)}
+.wpin{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));overflow:hidden;background:#0D0D0D}
+#wcv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;will-change:opacity}
+.wshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0D0D0D 0,rgba(13,13,13,.94) 30%,rgba(13,13,13,0) 56%),linear-gradient(#0D0D0D 0,rgba(13,13,13,0) 14%,rgba(13,13,13,0) 82%,#0D0D0D 100%)}
+.wshr{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(270deg,#0D0D0D 0,rgba(13,13,13,.94) 22%,rgba(13,13,13,0) 36%)}
+.wleft{position:absolute;z-index:3;left:var(--gut);top:clamp(22px,5vh,56px);bottom:clamp(150px,25.5vh,256px);width:min(40vw,590px);display:flex;flex-direction:column}
+.wleft .tengr{margin-bottom:clamp(10px,1.8vh,18px)}
+.widx{list-style:none;margin:0 0 clamp(14px,2.6vh,26px);padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.widx li{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#56534f;transition:color .4s}
+.widx li.on{color:var(--c)}
+.wtxt{position:relative;flex:1}
+.wtxt article{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.wtxt article.on{opacity:1;transform:none;pointer-events:auto}
+.wtxt i{display:block;font:500 13px/1 var(--mono);font-style:normal;letter-spacing:.16em;color:var(--lc,#e7b9b3);margin:clamp(16px,3.4vh,36px) 0 14px}
+.wtxt h3{margin:0;font:800 clamp(28px,3.55vw,64px)/1.02 var(--sans);letter-spacing:-.03em;color:#fff}
+.wtxt dl,.wtxt p{margin-top:auto!important}
+.wtxt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:baseline}
+.wtxt dt{font:500 11px/1.5 var(--mono);letter-spacing:.14em;color:#8a8782}
+.wtxt dd{margin:0;font:400 clamp(15px,1.2vw,20px)/1.45 var(--sans);color:#c9c6c0}
+.wtxt p{margin:0;font:400 clamp(15px,1.2vw,20px)/1.45 var(--sans);color:#c9c6c0;max-width:26em}
+.wfig{position:absolute;z-index:2;left:46%;right:1%;top:6%;bottom:11%;width:53%;height:83%;opacity:0;will-change:opacity;overflow:visible}
+#w1{left:0;right:0;top:0;bottom:0;width:100%;height:100%}
+#w2{left:49%;top:10%;width:49%;height:80%}
+.wfig text{font-family:var(--mono);font-size:13px;letter-spacing:.14em;fill:#8a8782}
+.wfig .ln{fill:none;stroke:rgba(243,243,241,.3);stroke-width:1.4}
+.wfig .dr{fill:none;stroke:#e7b9b3;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.wfig .ion{font:700 22px var(--sans);letter-spacing:0;fill:#fff}
+.wfig .ionn{font:400 14px var(--sans);letter-spacing:0;fill:#b9b6b1}
+.wfig .gl{fill:#3a3836;transition:fill .3s}.wfig .gl.on{fill:#d9d6d1}
+.wfig .tr{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.wfig .big{font:700 46px var(--sans);letter-spacing:-.02em;fill:#fff}
+.wfig .lab{font:600 19px var(--sans);letter-spacing:0;fill:#fff}
+.wfig .pl{fill:rgba(243,243,241,.02);stroke:rgba(243,243,241,.16);stroke-width:1.4;transition:fill .5s,stroke .5s}
+.wfig .pl.on{fill:rgba(231,185,179,.17);stroke:#e7b9b3;stroke-width:2}
+.wfig .pn{font:700 20px var(--sans);letter-spacing:0;fill:#5c5a56;transition:fill .5s}.wfig .pn.on{fill:#fff}
+.wfig .lk{stroke:#e7b9b3;stroke-width:1.4;stroke-dasharray:3 6;opacity:0;transition:opacity .5s}.wfig .lk.on{opacity:1;animation:lk 1.2s linear infinite}
+@keyframes lk{to{stroke-dashoffset:-18}}
+.wfig .lkt{font-size:11.5px;fill:#e7b9b3;opacity:0;transition:opacity .5s}.wfig .lkt.on{opacity:1}
+.wfig .cell{fill:#1b1a19;transition:fill .35s}
+.wro{position:absolute;z-index:2;right:var(--gut);top:clamp(56px,11.5vh,116px);width:min(26vw,390px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vh,32px) clamp(14px,1.8vw,30px);opacity:0;will-change:opacity}
+.wro div{border-top:1px solid #b8b8b8;padding-top:12px}
+.wro span{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.14em;color:#9c9994}
+.wro b{display:block;margin-top:8px;font:300 clamp(28px,2.7vw,50px)/1 var(--sans);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.wro b small{font:500 .36em var(--sans);letter-spacing:0;color:#b9b6b1;margin-left:.3em}
+.wsw{position:absolute;z-index:4;left:calc(40% + 29%);top:clamp(14px,3vh,34px);transform:translateX(-50%);display:flex;gap:6px;padding:5px;border:1px solid rgba(243,243,241,.18);border-radius:99px;background:rgba(13,13,13,.6);opacity:0;pointer-events:none;transition:opacity .4s}
+.wsw.on{opacity:1;pointer-events:auto}
+.wsw button{appearance:none;border:0;border-radius:99px;padding:10px 20px;font:600 14px/1 var(--sans);color:#b9b6b1;background:transparent;cursor:pointer;transition:background .3s,color .3s}
+.wsw button.on{background:#F3F3F1;color:#0D0D0D}
+.wnote{position:absolute;z-index:3;right:var(--gut);bottom:clamp(12px,2vh,22px);margin:0;font:500 10px/1 var(--mono);letter-spacing:.16em;color:#5f5c58}
+.wrail{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:clamp(30px,4.6vh,48px);height:2px;background:rgba(243,243,241,.12)}
+.wrail b{position:absolute;inset:0;background:var(--lc,#e7b9b3);transition:background .4s;transform-origin:0 50%;transform:scaleX(0)}
+/* your year, as each one sees it */
+.yr{position:relative;height:620vh;background:#0D0D0D;border-top:1px solid rgba(243,243,241,.1)}
+.ypin{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));overflow:hidden;background:#0D0D0D}
+.ybg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 62%;opacity:0;transform:scaleX(-1);will-change:opacity}
+.yshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0D0D0D 0,rgba(13,13,13,.5) 34%,rgba(13,13,13,.5) 66%,#0D0D0D 100%)}
+#ycv{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(min-width:1181px){.rcap article{align-items:start;align-content:center}.rcap i{margin-top:clamp(5px,.5vw,9px)}}
+@media(min-width:1181px){#ycap{bottom:clamp(12px,2.4vh,26px)}}
+.ytabs{position:absolute;z-index:4;left:var(--gut);right:var(--gut);top:29%;display:flex;flex-wrap:wrap;gap:8px}
+.ytabs button{appearance:none;border:1px solid rgba(243,243,241,.2);border-radius:99px;background:rgba(13,13,13,.5);padding:9px 16px;font:500 14px/1 var(--sans);color:#a9a6a0;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.ytabs button:hover{color:#fff;border-color:rgba(243,243,241,.5)}
+.ytabs button.on{background:#F3F3F1;border-color:#F3F3F1;color:#0D0D0D}
+.ytabs button.v.on{background:#e7b9b3;border-color:#e7b9b3}
+.ystat{position:absolute;z-index:3;right:var(--gut);top:clamp(26px,6vh,64px);text-align:right;transition:opacity .4s}
+.ystat b{display:block;font:300 clamp(30px,3.4vw,62px)/1 var(--sans);letter-spacing:-.03em;color:#fff}
+.ystat span{display:block;margin-top:10px;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#9c9994}
+.fgrid{display:grid;grid-template-columns:1.3fr .95fr .8fr auto;gap:clamp(28px,3.4vw,70px)}
+.fgrid>div:last-child{justify-self:end}
+.fend{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(36px,5vh,60px);padding-top:20px;border-top:1px solid rgba(243,243,241,.14);font:12.5px/1.5 var(--mono);color:#8d8a85}
+.fgrid{grid-template-columns:1fr}
+@media(max-width:1180px){.brand svg{width:22px}.brand span{font-size:29px}
+  .fgrid{grid-template-columns:1fr}.fgrid>div:last-child{justify-self:start}.foot .fline{white-space:normal}}
+/* the proof: what has been measured, and the next run */
+.pf{background:#F3F3F1;color:#1E1E1E;padding:clamp(56px,9vh,110px) var(--gut) clamp(52px,8vh,100px)}
+.pf .tengr{color:#d2cfc9;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.2)}
+.pf h2{margin:0;font:300 clamp(26px,3.3vw,62px)/1.06 var(--sans);letter-spacing:-.025em;color:#3a3a3a}
+.pf h2 b{display:block;font-weight:800;color:#0D0D0D}
+.pfg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,4.4vw,80px);align-items:end;margin-top:clamp(28px,5vh,56px)}
+.pfc{margin:0}
+.pfc svg{display:block;width:100%;height:auto;overflow:visible}
+.pfc text{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;fill:#6f6c68}
+.pfc .st{font:700 19px var(--sans);letter-spacing:-.01em;fill:#0D0D0D}
+.pfc .tr{fill:none;stroke:#1E1E1E;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.3,.6,.2,1)}
+.pf.in .pfc .tr{stroke-dashoffset:0}
+.pfc .mk{opacity:0;transition:opacity .7s 2.3s}.pf.in .pfc .mk{opacity:1}
+.pfc figcaption{margin-top:14px;font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a8782}
+.pfs{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,3vh,32px)}
+.pfs li{border-top:1px solid rgba(30,30,30,.22);padding-top:clamp(12px,1.8vh,18px)}
+.pfs b{display:block;font:200 clamp(44px,5vw,96px)/.92 var(--sans);letter-spacing:-.05em;color:#0D0D0D;font-variant-numeric:tabular-nums}
+.pfs b small{font:500 .3em var(--sans);letter-spacing:0;margin-left:.25em;color:#3a3a3a}
+.pfs span{display:block;margin-top:8px;font:400 clamp(15px,1.15vw,19px)/1.4 var(--sans);color:#3a3a3a}
+.pfh{list-style:none;margin:clamp(34px,6vh,68px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px)}
+.pfh li{position:relative;padding-left:30px;font:400 clamp(15px,1.15vw,19px)/1.4 var(--sans);color:#3a3a3a}
+.pfh li::before{content:"";position:absolute;left:0;top:.2em;width:17px;height:17px;border-radius:50%;background:#3E6B61}
+.pfh li::after{content:"";position:absolute;left:5px;top:calc(.2em + 4px);width:6px;height:4px;border-left:2px solid #F3F3F1;border-bottom:2px solid #F3F3F1;transform:rotate(-45deg)}
+.pfh b{display:block;font:700 clamp(17px,1.35vw,23px)/1.2 var(--sans);letter-spacing:-.01em;color:#0D0D0D;margin-bottom:4px}
+.pfhd{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(24px,4vw,80px)}
+.pfi{list-style:none;margin:0;padding:0;display:flex;gap:clamp(26px,3.4vw,64px)}
+.pfi{align-items:flex-end}
+.pfi li{max-width:15em;display:flex;flex-direction:column;justify-content:flex-end}
+.pfi li>:not(.pfseal){flex:none}
+.pfi{align-items:stretch}
+.pfi li{justify-content:flex-start}
+.pfi .pfseal{margin-top:auto}
+.pfi li{display:grid;grid-template-rows:clamp(52px,4.6vw,80px) auto auto auto;align-items:end}
+.pfseal.big{height:clamp(39px,3.45vw,60px)}
+.pfi .pfseal{margin:auto 0;align-self:center;filter:none}.pfi .pfseal i{background:#1E1E1E}.pfi li{max-width:none;align-content:start;align-items:start}.pfi li>:not(.pfseal){max-width:15rem}.pfi .pfseal{max-width:none}.pfi li>small{max-width:none;white-space:nowrap}.pfi small{margin-top:14px}
+.pfseal{display:block;height:clamp(34px,3vw,52px);margin-bottom:14px;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 rgba(0,0,0,.12))}
+.pfseal i{display:block;width:100%;height:100%;background:#d9d6d1;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left center;mask-position:left center}
+.pfi small{display:block;font:500 9.5px/1.3 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#8a8782;margin-bottom:6px}
+.pfi b{display:block;font:700 clamp(13.5px,.95vw,16px)/1.2 var(--sans);letter-spacing:-.01em;color:#0D0D0D}
+.pfi em{display:block;margin-top:3px;font:400 clamp(12px,.8vw,13.5px)/1.4 var(--sans);font-style:normal;color:#4a4a4a}
+.pfn{margin-top:clamp(40px,7vh,84px);padding-top:clamp(30px,5vh,56px);border-top:1px solid rgba(30,30,30,.22)}
+.pfn h3{margin:0 0 clamp(26px,4.4vh,50px);font:800 clamp(24px,2.6vw,48px)/1.05 var(--sans);letter-spacing:-.025em;color:#0D0D0D}
+.pft{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));position:relative}
+.pft::before{content:"";position:absolute;left:8px;right:0;top:8px;height:2px;background:linear-gradient(90deg,#3E6B61 0,#3E6B61 9%,rgba(30,30,30,.2) 9%)}
+.pft li{position:relative;padding:34px clamp(14px,2vw,34px) 0 0}
+.pft li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;border:2px solid #1E1E1E;background:#F3F3F1;box-sizing:border-box}
+.pft li.now{padding-right:clamp(26px,4vw,72px)}
+.pft li.now::before{background:#3E6B61;border-color:#3E6B61}
+.pft i{display:block;font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.16em;color:#8a8782;margin-bottom:10px}
+.pft li.now i{color:#3E6B61}
+.pft b{display:block;font:700 clamp(17px,1.4vw,24px)/1.2 var(--sans);letter-spacing:-.01em;color:#0D0D0D}
+.pft span{display:block;margin-top:6px;font:400 clamp(14px,1.05vw,17.5px)/1.4 var(--sans);color:#4a4a4a;max-width:17em}
+.pfe{margin:clamp(52px,9vh,110px) 0 0;font:300 clamp(24px,2.9vw,54px)/1.1 var(--sans);letter-spacing:-.025em;color:#3a3a3a}
+.pfe b{font-weight:800;color:#0D0D0D}
+.handb{background:var(--maroon);color:var(--paper);padding-block:clamp(40px,7vh,84px)}
+.handb .hand{margin:0;padding:0;border:0;font-size:clamp(23px,2.5vw,48px)}
+.handb .hand em{font-style:italic}
+.handb .hand a{color:#fff}
+.handb .hand small{color:rgba(243,243,241,.7)}
+.hand{margin:clamp(44px,7vh,84px) 0 0;padding-top:clamp(22px,3vh,34px);border-top:1px solid rgba(30,30,30,.25);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;font:300 clamp(22px,2.3vw,44px)/1.15 var(--sans);letter-spacing:-.02em}
+.hand a{font-weight:800;color:var(--maroon)}
+.hand a i{font-style:normal;display:inline-block;transition:transform .25s}
+.hand a:hover i{transform:translateX(6px)}
+.hand small{font:500 11.5px/1 var(--mono);letter-spacing:.16em;color:var(--ion);margin-left:auto}
+.foot{background:#0D0D0D;color:#b9b6b1;font-size:clamp(14px,1.02vw,16.5px);line-height:1.6}
+.foot .wrap{padding-block:clamp(48px,7vh,84px) 28px}
+.foot .fline{margin:20px 0 0;max-width:none;white-space:nowrap;font:300 clamp(22px,1.95vw,38px)/1.14 var(--sans);letter-spacing:-.02em;color:#F3F3F1}
+.foot ul.one{grid-template-columns:1fr}
+.foot .brand{color:#F3F3F1;display:inline-flex}
+.foot p{margin:16px 0 0;max-width:420px}
+.foot h4{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;color:#8d8a85}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.foot a{color:#F3F3F1}
+.foot address{font-style:normal}
+@media(max-width:1180px){
+  :root{--nav:73px}
+  .links,.talk{display:none}.menu{display:inline-block}
+  nav{position:relative;min-height:72px}.brand svg{width:22px}.brand span{font-size:29px}
+  nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:#0D0D0D;border-bottom:1px solid rgba(243,243,241,.14);padding:8px var(--gut) 16px}
+  nav.open .links .mtalk{display:block;color:#e7b9b3;font-weight:700;border-bottom:0}
+  nav.open .links a{padding:14px 0;border-bottom:1px solid rgba(243,243,241,.12);font-size:18px}
+  .tc{height:auto;min-height:calc(100svh - var(--nav));grid-template-rows:auto auto auto;gap:18px}
+  .tc h1 b{white-space:normal;font-size:clamp(38px,11vw,84px)}
+  .stage{height:min(58vh,520px)}
+  .chip{width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:14px;font-size:13px}.chip svg{width:21px;height:21px}
+  .tnote{display:none}
+  .pfg{grid-template-columns:1fr}.pfs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pfs b{font-size:clamp(34px,10vw,56px)}
+  .pfh{grid-template-columns:1fr}
+  .pfhd{flex-direction:column}.pfi{flex-wrap:wrap}
+  .pft{grid-template-columns:1fr;gap:22px}.pft::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:rgba(30,30,30,.2)}.pft li{padding:0 0 0 34px}.pft li.now{padding-right:0}
+  .ytabs{top:25%;gap:6px}.ytabs button{padding:7px 11px;font-size:12px}
+  .ystat{display:none}
+  .wshr{display:none}
+  .wshade{background:linear-gradient(rgba(13,13,13,.2) 0,rgba(13,13,13,0) 20%,rgba(13,13,13,.94) 52%,#0D0D0D 70%)}
+  .wleft{top:auto;bottom:54px;width:auto;right:var(--gut);display:block}
+  .wtxt{min-height:250px;flex:none}.wtxt article{display:block}.wtxt h3{margin-bottom:14px}
+  #w2{left:0;top:2%;width:100%;height:46%}.wtxt h3{font-size:clamp(26px,7.4vw,40px)}
+  .wfig{left:0;right:0;top:2%;bottom:auto;width:100%;height:46%}
+  #w1{height:100%}
+  .wro{right:var(--gut);left:var(--gut);width:auto;top:6%;transform:none;grid-template-columns:repeat(4,1fr);gap:10px}.wro b{font-size:24px}.wro span{font-size:8.5px}
+  .wnote{display:none}.wrail{bottom:30px}
+  .rcap{height:auto;top:auto;bottom:34px;min-height:150px}
+  #ycap{min-height:120px}
+  .rcap article{grid-template-columns:1fr;row-gap:8px;align-content:end}
+  .rfig{left:50%;top:40%;width:min(150vw,900px)}#rg{width:min(108vw,900px)}
+  .rscr{background:linear-gradient(rgba(13,13,13,0) 46%,rgba(13,13,13,.94) 58%,#0D0D0D 100%)}
+  .rbase{right:var(--gut);left:var(--gut);width:auto;top:auto;bottom:176px;transform:none}
+  .rbase strong{margin-top:8px}
+  .rbase svg{max-width:420px}
+  .rnote{display:none}
+  .nums ul{grid-template-columns:1fr 1fr;row-gap:44px}.nums li:nth-child(3){border-left:0;padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .tc::before,.tc h1 b,.sweep,.floaty,  .b-l{opacity:.85}.up,.b-main,}
+/* footer and handover, as on the Science page */
+/* handover band */
+.handb{background:var(--maroon);color:var(--paper);padding-block:clamp(40px,7vh,84px)}
+.handb .hand{margin:0;padding:0;border:0;font-size:clamp(23px,2.5vw,48px)}
+.handb .hand em{font-style:italic}
+.handb .hand a{color:#fff}
+.handb .hand small{color:rgba(243,243,241,.7)}
+.hand{margin:clamp(44px,7vh,84px) 0 0;padding-top:clamp(22px,3vh,34px);border-top:1px solid rgba(30,30,30,.25);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;font:300 clamp(22px,2.3vw,44px)/1.15 var(--sans);letter-spacing:-.02em}
+.hand a{font-weight:800;color:var(--maroon)}
+.hand a i{font-style:normal;display:inline-block;transition:transform .25s}
+.hand a:hover i{transform:translateX(6px)}
+.hand small{font:500 11.5px/1 var(--mono);letter-spacing:.16em;color:var(--ion);margin-left:auto}
+/* footer */
+.foot{background:#0D0D0D;color:#b9b6b1;font-size:clamp(14px,1.02vw,16.5px);line-height:1.6}
+.foot .wrap{padding-block:clamp(48px,7vh,84px) 28px}
+.fgrid{display:grid;grid-template-columns:1.3fr .95fr .8fr auto;gap:clamp(28px,3.4vw,70px)}
+.foot .fline{margin:20px 0 0;max-width:none;white-space:nowrap;font:300 clamp(22px,1.95vw,38px)/1.14 var(--sans);letter-spacing:-.02em;color:#F3F3F1}
+.foot .fline b{font-weight:800;display:block}
+.foot ul.one{grid-template-columns:1fr}
+.foot .brand{color:#F3F3F1;display:inline-flex}
+.foot .brand span{color:#F3F3F1}
+.foot .brand svg polygon{fill:#F3F3F1}
+.foot p{margin:16px 0 0;max-width:420px}
+.foot h4{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;color:#8d8a85}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.foot a{color:#F3F3F1}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot address{font-style:normal}
+.foot address b{color:#F3F3F1;font-weight:600}
+.fgrid>div:last-child{justify-self:end}
+.fend{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(36px,5vh,60px);padding-top:20px;border-top:1px solid rgba(243,243,241,.14);font:12.5px/1.5 var(--mono);color:#8d8a85}
+.handb .wrap,.foot .wrap{width:100%;margin:0 auto;padding-inline:var(--gut);position:relative;z-index:1}
+@media(max-width:1180px){.fgrid{grid-template-columns:1fr}.fgrid>div:last-child{justify-self:start}.foot .fline{white-space:normal}}
+</style>
+</head>
+<body id="top" class="dk">
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/" aria-label="VION home">
+        <svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103" fill="#0D0D0D"/></svg>
+        <span aria-hidden="true">ION</span>
+      </a>
+      <div class="links">
+        <a href="/">Home</a><a href="/science">Science</a><a class="cur" href="#top" aria-current="page">Technology</a><a class="mtalk" href="/#contact">Talk to us</a>
+      </div>
+      <a class="talk" href="/#contact">Talk to us</a>
+      <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="tc" id="tcover" aria-labelledby="th" style="--band:url(TBAND_on)">
+  <div class="thead">
+    <p class="tengr up" style="--d:3.3s">The technology</p>
+    <h1 id="th"><span class="up" style="--d:3.45s">Seven reasons sweat was unreadable.</span><b class="up" style="--d:3.6s">One system answers all seven.</b></h1>
+  </div>
+  <div class="stage" id="stage">
+    <div class="flow" id="flow" aria-hidden="true"></div>
+    <div class="bandw" id="bandw"><div class="rot"><div class="floaty">
+      <img class="b-main" src="TBAND_on" alt="The VION band: a black woven band with three small lights" width="670" height="1180">
+      <img class="b-l b-l1" src="TBAND_on" alt="" aria-hidden="true"><img class="b-l b-l2" src="TBAND_on" alt="" aria-hidden="true"><img class="b-l b-l3" src="TBAND_on" alt="" aria-hidden="true">
+      <div class="sweep"></div>
+    </div></div></div>
+    <div class="bandw bf" id="bandf" aria-hidden="true"><div class="rot"><div class="floaty"><img class="b-main" src="TBAND_front" alt=""></div></div></div>
+    <div class="rd" id="rd" aria-live="polite"><i></i><p><b></b><span></span></p></div>
+  </div>
+    <p class="tnote up">READINGS SHOWN ARE ILLUSTRATIVE</p>
+
+</section>
+
+<section class="nums" id="nums" aria-label="The system in numbers">
+  <div class="wrap"><ul>
+    <li style="--i:0"><b><i data-n="6">6</i><sup>+</sup></b><strong>Biomarkers</strong><span>Read from one drop of sweat.<br>Built to add more.</span></li>
+    <li style="--i:1"><b><i data-n="4">4</i></b><strong>Signal layers</strong><span>Biochemical, physical,<br>electrical and behavioural.</span></li>
+    <li style="--i:2"><b><i data-n="0">0</i></b><strong>Needles</strong><span>Nothing breaks the skin.<br>No blood is drawn.</span></li>
+    <li style="--i:3"><b><i data-n="365">365</i></b><strong>Readings a year</strong><span>One every day,<br>in place of one a year.</span></li>
+  </ul></div>
+</section>
+
+<section class="rd1" id="reading" aria-labelledby="rh">
+  <div class="rpin" id="rpin">
+    <div class="rarm" id="rarm"><canvas id="rcv" role="img" aria-label="The camera moves in on the VION band worn on a forearm at rest"></canvas></div>
+    <canvas class="rdrop" id="rcd" role="img" aria-label="A single bead of sweat forms on the skin"></canvas>
+    <div class="rshade"></div><div class="rscr" id="rscr"></div>
+    <header class="rhead" id="rhead"><p class="tengr">One reading</p><h2 id="rh">Follow one drop,<b>from skin to answer.</b></h2></header>
+    <p class="rnote">ILLUSTRATION · SIMPLIFIED</p>
+
+    <svg class="rfig" id="rx" viewBox="0 0 1200 560" role="img" aria-label="Inside the band: sweat enters a sealed window, its flow is measured, and it splits into six streams, one for each sensor">
+      <rect class="ln" x="50" y="50" width="1100" height="460" rx="84"/>
+      <rect class="ln" x="96" y="96" width="1008" height="368" rx="46" stroke-dasharray="3 7" style="stroke:rgba(243,243,241,.2)"/>
+      <text x="100" y="34">INSIDE THE BAND</text>
+      <circle class="ln" cx="215" cy="280" r="70"/>
+      <circle class="ln" cx="215" cy="280" r="54" stroke-dasharray="4 6"/>
+      <circle id="rxw" cx="215" cy="280" r="54" fill="#e7b9b3" opacity="0"/>
+      <text x="215" y="384" text-anchor="middle">SEALED SKIN WINDOW</text>
+      <path class="bed" d="M285 280H500"/><path class="bed" d="M500 135V425"/>
+      <path class="liq" id="rxc" pathLength="1" d="M285 280H500"/>
+      <path class="liq" id="rxm1" pathLength="1" d="M500 280V135"/><path class="liq" id="rxm2" pathLength="1" d="M500 280V425"/>
+      <g id="rxb"></g>
+      <g class="fs" id="rxf"><rect class="ln" x="348" y="214" width="88" height="34" rx="9"/>
+        <path class="hot" d="M372 240q5 -5 0 -9t0 -9M392 240q5 -5 0 -9t0 -9M412 240q5 -5 0 -9t0 -9"/>
+        <path class="ln" d="M366 248v14M418 248v14" stroke-dasharray="2 4"/>
+        <text x="392" y="200" text-anchor="middle">FLOW SENSOR</text><text x="392" y="322" text-anchor="middle" style="font-size:11px">NO CONTACT</text></g>
+      <rect class="ln" x="900" y="112" width="150" height="336" rx="26"/>
+      <path class="ln" style="stroke:rgba(243,243,241,.12)" d="M920 150h110M920 190h110M920 230h110M920 270h110M920 310h110M920 350h110M920 390h110"/>
+      <text x="975" y="484" text-anchor="middle">SINK</text>
+      <text x="670" y="84" text-anchor="middle">SIX SENSORS · ONE ION EACH</text>
+    </svg>
+
+    <svg class="rfig" id="rg" viewBox="0 0 1200 560" role="img" aria-label="Sweat flow over one session, with the reading taken only while the flow sits inside a matched window">
+      <text class="big" id="rgs" x="140" y="96">Waiting for the right flow</text>
+      <rect class="wnd" x="140" y="160" width="920" height="64"/>
+      <text x="1060" y="148" text-anchor="end" style="fill:#e7b9b3">MATCHED FLOW WINDOW</text>
+      <path class="ln" d="M140 120V410H1060"/>
+      <text x="140" y="440">START</text><text x="1060" y="440" text-anchor="end">END OF SESSION</text>
+      <text x="124" y="270" text-anchor="middle" transform="rotate(-90 124 270)">SWEAT FLOW</text>
+      <path class="cv" id="rgc" d="M140 392C290 392 330 205 470 192S700 184 800 196S950 380 1060 390"/>
+      <path class="cvh" id="rgh" pathLength="1" d="M418 224C436 204 452 194 470 192S700 184 800 196C812 199 824 208 838 224"/>
+      <line class="ln" id="rgp" x1="140" x2="140" y1="120" y2="410" style="stroke:rgba(255,255,255,.5)"/>
+      <circle id="rgd" r="7" fill="#fff" cx="140" cy="392"/>
+      <path class="bed" d="M140 482H1060" style="stroke-width:8"/>
+      <path class="liq" id="rgb" pathLength="1" d="M418 482H838" style="stroke:#fff"/>
+      <text x="628" y="522" text-anchor="middle" id="rgt">READING TAKEN HERE ONLY</text>
+    </svg>
+
+    <div class="rbase" id="rbase">
+      <p>POTASSIUM K⁺ · YOUR LAST 14 DAYS</p>
+      <svg viewBox="0 0 520 200" role="img" aria-label="Fourteen daily readings sitting inside your own range, with today's reading inside it too">
+        <rect x="0" y="62" width="520" height="76" rx="8" fill="rgba(231,185,179,.09)" stroke="rgba(231,185,179,.4)" stroke-dasharray="5 7"/>
+        <text x="8" y="50" style="font:500 11px var(--mono);letter-spacing:.14em;fill:#e7b9b3">YOUR OWN RANGE</text>
+        <g id="rbd"></g>
+        <text id="rbt" x="494" y="170" text-anchor="middle" style="font:500 11px var(--mono);letter-spacing:.14em;fill:#fff">TODAY</text>
+      </svg>
+      <strong>Inside your normal.</strong>
+    </div>
+
+    <div class="rcap" id="rcap">
+      <article><i>01 / 06</i><h3>It starts while you sit still.</h3><p>The band prompts one small patch of skin to sweat. No exercise. No needle.</p></article>
+      <article><i>02 / 06</i><h3>A single drop is enough.</h3><p>Under the band, sweat rises through the skin, one bead at a time.</p></article>
+      <article><i>03 / 06</i><h3>Sweat enters through a sealed window.</h3><p>Only what your skin releases gets in. Nothing from outside mixes with it.</p></article>
+      <article><i>04 / 06</i><h3>One stream becomes six.</h3><p>Its speed is measured without touching it. Then each stream meets a sensor that answers to a single ion.</p></article>
+      <article><i>05 / 06</i><h3>It reads only at the right moment.</h3><p>Sweat changes with how fast it flows. VION waits for the same flow every time, then reads.</p></article>
+      <article><i>06 / 06</i><h3>Then today is compared with you.</h3><p>A change beyond your own normal is flagged to your doctor, who decides what comes next.</p></article>
+    </div>
+    <div class="rrail"><b id="rrb"></b></div>
+  </div>
+</section>
+
+<section class="wr" id="reads" aria-labelledby="wh">
+  <div class="wpin" id="wpin">
+    <canvas id="wcv" role="img" aria-label="Close views of the sweat drop, the band and the forearm"></canvas>
+    <div class="wshade"></div><div class="wshr" id="wshr"></div>
+    <svg class="wfig" id="w1" aria-hidden="true"></svg>
+    <svg class="wfig" id="w2" viewBox="0 0 1000 700" role="img" aria-label="A fixed stimulus reaches a patch of skin, sweat glands respond one by one, and six voltage signals settle to steady lines that agree with total conductivity">
+      <path class="ln" id="w2p" d="M40 96h60v-34h70v34h60v-34h70v34h120" style="stroke:#d9d6d1;stroke-dasharray:1;stroke-dashoffset:1" pathLength="1"/>
+      <text x="40" y="40">STIMULUS · THE SAME DOSE EVERY TIME</text>
+      <rect class="ln" x="40" y="150" width="380" height="380" rx="30"/>
+      <g id="w2g"></g>
+      <text x="40" y="574">GLANDS ANSWERING</text><text class="big" id="w2n" x="40" y="632">0</text>
+      <text x="520" y="40">EACH ION, READ AS A VOLTAGE</text>
+      <g id="w2t"></g>
+      <path class="ln" d="M520 574H960"/>
+      <text x="520" y="612">SIX IONS</text><text x="740" y="612" text-anchor="middle" style="fill:#fff">=</text><text x="960" y="612" text-anchor="end">TOTAL CONDUCTIVITY</text>
+      <g id="w2c" opacity="0"><circle cx="740" cy="652" r="15" fill="none" stroke="#d9d6d1" stroke-width="1.6"/><path d="M732 652l6 6 11-13" fill="none" stroke="#d9d6d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="766" y="657" style="fill:#d9d6d1">THEY AGREE</text></g>
+    </svg>
+    <div class="wro" id="w3">
+      <div><span>SWEAT FLOW</span><b>5.2<small>µL / min</small></b></div>
+      <div><span>SKIN TEMPERATURE</span><b>33.4<small>°C</small></b></div>
+      <div><span>HEART RATE</span><b id="w3h">72<small>bpm</small></b></div>
+      <div><span>BLOOD OXYGEN</span><b>98<small>%</small></b></div>
+    </div>
+    <svg class="wfig" id="w4" viewBox="0 0 1000 700" role="img" aria-label="A 24-hour ring showing sleep, activity, meals, medicines and the day's reading"><g id="w4g"></g></svg>
+    <svg class="wfig" id="w7" viewBox="-80 0 1090 700" role="img" aria-label="Fourteen daily potassium readings sit inside a narrow band, your own range, within a much wider band, the range for everyone. A new reading then leaves your band while staying inside the wide one, and is flagged to your doctor"><g id="w7g"></g></svg>
+    <svg class="wfig" id="w6" viewBox="0 0 1000 700" role="img" aria-label="A grid that fills row by row, one row for each day, across all four layers"><g id="w6g"></g></svg>
+
+    <div class="wleft">
+      <p class="tengr">What it reads</p>
+      <ol class="widx" id="widx"><li style="--c:#e7b9b3">Biochemical</li><li style="--c:#d9d6d1">Electrical</li><li style="--c:#b8b8b8">Physical</li><li style="--c:#8fa3ad">Behavioural</li></ol>
+      <div class="wtxt" id="wtxt">
+        <article><i>LAYER 01</i><h3 id="wh">What your sweat carries.</h3><dl><dt>READS</dt><dd>Six ions: pH, ammonium, sodium, potassium, chloride and nitrate. Built to add more.</dd><dt>ANSWERS</dt><dd>Wearables today cannot see chemistry at all.</dd></dl></article>
+        <article><i>LAYER 02</i><h3>How your body answered.</h3><dl><dt>READS</dt><dd>Each ion as a voltage. The dose that triggered the sweat. How many glands responded. Total salt, as a cross-check.</dd><dt>ANSWERS</dt><dd>A number means little unless you know how it was produced.</dd></dl></article>
+        <article><i>LAYER 03</i><h3>The conditions of the reading.</h3><dl><dt>READS</dt><dd>Sweat flow, skin temperature, heart rate and blood oxygen.</dd><dt>ANSWERS</dt><dd>Sweat shifts with flow and temperature, so both are measured every time.</dd></dl></article>
+        <article><i>LAYER 04</i><h3>How you lived that day.</h3><dl><dt>READS</dt><dd>Move, rest and routine: activity, sleep, meals, medicines, fasting, and whether the reading was on time.</dd><dt>ANSWERS</dt><dd>A change in chemistry needs its cause.</dd></dl></article>
+        <article><i>EVERY DAY</i><h3>Day after day, they become you.</h3><p>Each reading adds a row. Over weeks the rows form your own pattern, the baseline that every new day is compared with.</p></article>
+        <article><i>YOUR BASELINE</i><h3>Your normal is narrower than “normal”.</h3><p>A lab compares you with everyone. VION learns the range your own body keeps, day after day, and reads each new day against it.</p></article>
+        <article><i>DRIFT</i><h3>Normal for everyone. A change for you.</h3><p>When a reading leaves your own range, VION flags it to your doctor with the trend. The doctor decides what comes next.</p></article>
+      </div>
+    </div>
+    <p class="wnote">VALUES SHOWN ARE ILLUSTRATIVE</p>
+    <div class="wrail"><b id="wrb"></b></div>
+  </div>
+</section>
+
+<section class="yr" id="year" aria-labelledby="yh">
+  <div class="ypin" id="ypin">
+    <img class="ybg" id="ybg" src="TTOP" alt="">
+    <div class="yshade"></div>
+    <canvas id="ycv" role="img" aria-label="One year drawn as a strip of 365 days across four layers. A yearly blood test fills one day. A smartwatch fills two layers but no chemistry. A glucose monitor fills one thin line. An athlete sweat patch fills scattered days. A clinic sweat test fills one day. VION fills all four layers across the whole year"></canvas>
+    <header class="rhead"><p class="tengr">The difference</p><h2 id="yh">Your year,<b>as each one sees it.</b></h2></header>
+    <div class="ystat" id="ystat"><b></b><span></span></div>
+    <div class="ytabs" id="ytabs" role="group" aria-label="Choose what to compare"><button type="button">Yearly blood test</button><button type="button">Smartwatch or ring</button><button type="button">Glucose monitor</button><button type="button">Athlete sweat patch</button><button type="button">Clinic sweat test</button><button type="button" class="v">VION</button></div>
+    <div class="rcap" id="ycap">
+      <article><i>01 / 06</i><h3>Yearly blood test</h3><p>Real chemistry, trusted by every doctor. One day out of 365, through a needle.</p></article>
+      <article><i>02 / 06</i><h3>Smartwatch or ring</h3><p>Every day, without effort. Movement and pulse, but no chemistry.</p></article>
+      <article><i>03 / 06</i><h3>Glucose monitor</h3><p>Chemistry every day. One molecule, through a filament under the skin.</p></article>
+      <article><i>04 / 06</i><h3>Athlete sweat patch</h3><p>Sweat, with no needle. Only during exercise, when one day cannot be compared with the next.</p></article>
+      <article><i>05 / 06</i><h3>Clinic sweat test</h3><p>Sweat, read under control. One molecule, once, in a clinic.</p></article>
+      <article><i>06 / 06</i><h3>VION</h3><p>Built to read all four layers, every day, with nothing under the skin.</p></article>
+      <article><i>TOGETHER</i><h3>Each one sees a part of you.</h3><p>VION is built to see the year. A flag brings the blood test forward. It never replaces it.</p></article>
+    </div>
+    <div class="rrail"><b id="yrb"></b></div>
+  </div>
+</section>
+
+<section class="pf" id="proof" aria-labelledby="ph">
+  <div class="pfhd">
+    <div><p class="tengr">The proof</p>
+    <h2 id="ph">What the bench<b>has already shown.</b></h2></div>
+    <ul class="pfi">
+      <li><span class="pfseal big" style="aspect-ratio:1194/238"><i style="-webkit-mask-image:url(TIISC);mask-image:url(TIISC)"></i></span><small>Fabrication feasibility reviewed at</small><b>IISc Bengaluru</b><em>India’s foremost institution for scientific research.</em></li>
+      <li><span class="pfseal" style="aspect-ratio:640/191"><i style="-webkit-mask-image:url(TIIITDM);mask-image:url(TIIITDM)"></i></span><small>Developed at</small><b>IIITDM Jabalpur</b><em>India’s first national institute for design and manufacturing.</em></li>
+    </ul>
+  </div>
+  <div class="pfg">
+    <figure class="pfc">
+      <svg id="pfsvg" viewBox="0 0 1000 440" role="img" aria-label="The measured output of the readout chain over three minutes. It holds one level in a neutral solution, a higher level in an acid, a lower level in a base, and returns to the same higher level when the acid is read again: 2.320 volts, then 2.318 volts"></svg>
+      <figcaption>Bench run · 19 June 2026 · the band’s readout chain · one reading a second</figcaption>
+    </figure>
+    <ul class="pfs">
+      <li><b>355</b><span>Readings in one continuous run.</span></li>
+      <li><b>3</b><span>Solutions told apart, each on its own steady level.</span></li>
+      <li><b>2<small>mV</small></b><span>Between two readings of the same solution, taken minutes apart: 2.320 V, then 2.318 V.</span></li>
+    </ul>
+  </div>
+  <ul class="pfh">
+    <li><b>Validated in the lab</b>The readout chain stands at Technology Readiness Level 4.</li>
+    <li><b>Designed end to end</b>Every part of the band is specified, with its pass marks written before testing.</li>
+    <li><b>Patent application published</b>Indian patent application 202521072481.</li>
+  </ul>
+  <div class="pfn">
+    <h3>The next run.</h3>
+    <ol class="pft">
+      <li class="now"><i>TODAY</i><b>The lab</b></li>
+      <li><i>NEXT</i><b>The band, on the bench</b><span>Against the pass marks already written.</span></li>
+      <li><i>THEN</i><b>On its founders</b><span>First on ourselves, with a physician present.</span></li>
+      <li><i>THEN</i><b>On healthy volunteers</b><span>To measure how much one person normally varies.</span></li>
+      <li><i>THEN</i><b>In patients</b><span>Read side by side with their blood tests.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="handb"><div class="wrap"><p class="hand"><span>VION reads, compares and flags. The doctor decides.</span> <a href="team.html">Meet the people building <em>VION</em> <i>→</i></a></p></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/" aria-label="VION home"><svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103"/></svg><span>ION</span></a>
+        <p class="fline">Building India&rsquo;s <b>missing health layer.</b></p>
+      </div>
+      <div>
+        <h4>EXPLORE</h4>
+        <ul><li><a href="/">Home</a></li><li><a href="#top">The science</a></li><li><a href="/#problem">The problem</a></li><li><a href="/#answer">The answer</a></li><li><a href="/#behind">Behind VION</a></li><li><a href="/#contact">Talk to us</a></li></ul>
+      </div>
+      <div>
+        <h4>IN THE PRESS</h4>
+        <ul class="one"><li><a href="https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/" target="_blank" rel="noopener">ETV Bharat &#8599;</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener">Rajasthan Patrika &#8599;</a></li><li><a href="https://www.youtube.com/watch?v=RvF5IHInav4" target="_blank" rel="noopener">Watch the demo &#8599;</a></li></ul>
+      </div>
+      <div>
+        <h4>COMPANY</h4>
+        <address><b>VION Health Technologies Private Limited</b><br>Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7,<br>Deccan Gymkhana, Pune 411004, Maharashtra, India<br>CIN U26511PN2026PTC254313<br><a href="mailto:contact@vion-global.com">contact@vion-global.com</a><br><a href="tel:+919665437830">+91 96654 37830</a> · <a href="tel:+918669338496">+91 86693 38496</a></address>
+      </div>
+    </div>
+    <div class="fend"><span>&copy; 2026 VION Health Technologies Private Limited · DPIIT-recognised startup · Made in India</span><span>VION does not diagnose. Clinical decisions rest with the treating doctor.</span></div>
+  </div>
+</footer>
+<script>
+{
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, NS='http://www.w3.org/2000/svg';
+  { const nv=document.querySelector('nav'), mb=nv.querySelector('.menu'); const set=o=>{ nv.classList.toggle('open',o); mb.setAttribute('aria-expanded',o); mb.textContent=o?'Close':'Menu'; };
+    mb.addEventListener('click',()=>set(!nv.classList.contains('open'))); }
+  const el=(n,a,p)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); p&&p.appendChild(e); return e; };
+  const cov=document.getElementById('tcover');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cov.classList.add('go')));
+  /* signals flow in from the left and thread into the band; a reading comes out of its lights */
+  const stage=document.getElementById('stage'), bw=document.getElementById('bandw'), bf=document.getElementById('bandf'), flow=document.getElementById('flow'), rd=document.getElementById('rd'), rdb=rd.querySelector('b'), rds=rd.querySelector('span'), LED=[...bw.querySelectorAll('.b-l')];
+  const I=d=>'<svg viewBox="-13 -13 26 26">'+d+'</svg>';
+  const SG=[
+    [I('<path d="M0 9 C-14 0 -10 -10 -4 -9 C-1.5 -8.5 0 -6 0 -5 C0 -6 1.5 -8.5 4 -9 C10 -10 14 0 0 9Z"/>'),0,'Heart rate','HR','72 bpm, at rest'],
+    ['K⁺',1,'Potassium','K⁺','Steady against your baseline'],
+    [I('<circle r="9.5"/><text x="0" y="4" text-anchor="middle" style="font:600 10px var(--sans);fill:currentColor;stroke:none">O₂</text>'),0,'Blood oxygen','SpO₂','98%'],
+    ['Na⁺',1,'Sodium','Na⁺','Inside your normal'],
+    [I('<path d="M-10 6 A10 10 0 0 1 10 6"/><path d="M0 6 L5 -3"/><circle class="f" cx="0" cy="6" r="1.8"/>'),0,'Sweat rate','','Matched to yesterday'],
+    ['Cl⁻',1,'Chloride','Cl⁻','Steady'],
+    [I('<path d="M-2.6 -10 a2.6 2.6 0 0 1 5.2 0 V2 a5.4 5.4 0 1 1 -5.2 0 Z"/><circle class="f" cx="0" cy="6.6" r="2.4"/>'),0,'Skin temperature','','33.4 °C'],
+    ['NH₄⁺',1,'Ammonium','NH₄⁺','Steady'],
+    [I('<circle class="f" cx="5" cy="0" r="2.8"/><path d="M-2 -7 A8.5 8.5 0 0 0 -2 7"/><path d="M-8 -10 A13 13 0 0 0 -8 10"/>'),0,'Motion','','Still. Good to read'],
+    ['pH',1,'pH','H⁺','6.3, your usual'],
+    ['NO₃⁻',1,'Nitrate','NO₃⁻','Steady']];
+  const ROT=-9*Math.PI/180, pt=(u,v,w,h,bx,by)=>{ const dx=(u-.5)*w, dy=(v-.5)*h; return [bx+dx*Math.cos(ROT)-dy*Math.sin(ROT), by+dx*Math.sin(ROT)+dy*Math.cos(ROT)]; };
+  let CH=[], SP=92, FW=0, FH=0, G=0, TX=0, TY=0, off=0, lastT=0, T=0, sw=0, started=false;
+  const lay=()=>{ const r=stage.getBoundingClientRect(); FW=innerWidth; FH=r.height; G=r.left; const col=FW<700, bb=Math.min(r.height*(col?.78:.9),r.width*.8), h=bb/1.077, w=h*670/1180;
+    bw.style.height=h.toFixed(0)+'px'; bw.style.marginBottom=col?(r.height*.14).toFixed(0)+'px':'0';
+    const bx=bw.offsetLeft+w/2, by=bw.offsetTop+h/2; bf.style.height=h.toFixed(0)+'px'; bf.style.left=bw.offsetLeft+'px'; bf.style.top=bw.offsetTop+'px';
+    const hc=pt(.435,.462,w,h,bx,by); TX=hc[0]+G; TY=hc[1];
+    rd.classList.toggle('col',col); if(col){ rd.style.left=(r.width/2)+'px'; rd.style.top=(by+bb/2+4)+'px'; } else { const lp=pt(.93,.70,w,h,bx,by); rd.style.left=(lp[0]+6)+'px'; rd.style.top=(lp[1]-24)+'px'; }
+    flow.innerHTML=''; CH=[]; SP=col?64:92; const n=Math.ceil((FW+SP*2)/SP);
+    for(let i=0;i<n;i++){ const e=document.createElement('div'); e.className='chip'; flow.appendChild(e); CH.push({e,k:-1,s:-1}); } };
+  const flash=()=>LED.forEach((l,i)=>{ if(l.animate) l.animate([{opacity:.85},{opacity:.05,offset:.18},{opacity:1,offset:.45},{opacity:.85}],{duration:700,delay:i*70}); });
+  const say=k=>{ clearTimeout(sw); rd.classList.remove('on'); sw=setTimeout(()=>{ rdb.innerHTML=SG[k][2]+(SG[k][3]?'<em>'+SG[k][3]+'</em>':''); rds.textContent=SG[k][4]; rd.classList.add('on'); flash(); },started?260:0); started=true; };
+  const tick=now=>{ const dt=Math.min(.05,(now-lastT)/1000||0); lastT=now; T+=dt; if(T>5.3&&!still) off+=dt*36;
+    CH.forEach((c,i)=>{ const raw=off-i*SP, lap=Math.floor(raw/(CH.length*SP)+1), x=FW+SP-((i*SP-off)%(CH.length*SP)+CH.length*SP)%(CH.length*SP);
+      const idx=((Math.floor((off-i*SP)/(CH.length*SP)+1)*CH.length+i)%SG.length+SG.length)%SG.length;
+      if(c.k!==idx){ c.k=idx; c.e.className='chip'+(SG[idx][1]?' ion':''); c.e.innerHTML=SG[idx][0]; c.told=false; }
+      const u=(x-TX)/(FW/2), y=TY-(TY-FH*.2)*u*u*.55, near=1-Math.min(1,Math.abs(x-TX)/(FW*.28)), edge=Math.min(1,(x+SP)/170,(FW+SP-x)/170);
+      const o=(still?1:Math.max(0,Math.min(1,(T-5.3)/1.4)))*Math.max(0,edge)*(.3+.5*near);
+      c.e.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+(-u*8).toFixed(2)+'deg) scale('+(.82+.18*near).toFixed(3)+')'; c.e.style.opacity=o.toFixed(2);
+      if(!c.told&&x>=TX-SP*.1&&x<TX+SP*.7&&(T>5.6||still)){ c.told=true; say(idx); } });
+    if(!still) requestAnimationFrame(tick); };
+  lay(); addEventListener('resize',lay);
+  if(still){ off=SP*3; tick(0); } else requestAnimationFrame(tick);
+  /* the numbers strip */
+  { const nm=document.getElementById('nums'); const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting||nm.classList.contains('go')) return; nm.classList.add('go');
+      if(!still) nm.querySelectorAll('i[data-n]').forEach((b,i)=>{ const n=+b.dataset.n; if(!n) return; b.textContent='0'; setTimeout(()=>{ const t0=performance.now(); const go=t=>{ const k=Math.min(1,(t-t0)/1400), e2=1-Math.pow(1-k,3); b.textContent=Math.round(n*e2); if(k<1) requestAnimationFrame(go); }; requestAnimationFrame(go); },200+i*140); }); }),{threshold:.35}); io.observe(nm); }
+  /* one reading, start to finish: scroll drives a single shot through five beats */
+  { const sec=document.getElementById('reading'), pin=document.getElementById('rpin'), arm=document.getElementById('rarm'), cv=document.getElementById('rcv'), cx=cv.getContext('2d'), cd=document.getElementById('rcd'), dx=cd.getContext('2d'),
+      head=document.getElementById('rhead'), scr=document.getElementById('rscr'), rx=document.getElementById('rx'), rg=document.getElementById('rg'), base=document.getElementById('rbase'), caps=[...document.querySelectorAll('#rcap article')], rail=document.getElementById('rrb');
+    const FW2=1132, FH2=720, FR=TFRAMES.map(u=>{ const i=new Image(); i.decoding='async'; i.src=u; i.onload=()=>req(); return i; }), DR=TDROP.map(u=>{ const i=new Image(); i.decoding='async'; i.src=u; i.onload=()=>req(); return i; }), LT=TLIGHT.map(u=>{ const i=new Image(); i.decoding='async'; i.src=u; i.onload=()=>req(); return i; }), cl=(v,a,b)=>Math.max(a,Math.min(b,v)), n=(a,b,p)=>cl((p-a)/(b-a),0,1), ss=(a,b,p)=>{ const t=n(a,b,p); return t*t*(3-2*t); }, lerp=(a,b,t)=>a+(b-a)*t;
+    const ION=['pH','NH₄⁺','Na⁺','K⁺','Cl⁻','NO₃⁻'], gb=document.getElementById('rxb'), BR=[], PAD=[];
+    ION.forEach((t,i)=>{ const y=135+58*i; el('path',{class:'bed',d:'M500 '+y+'H900'},gb); BR.push(el('path',{class:'liq',pathLength:1,d:'M500 '+y+'H900'},gb));
+      const g=el('g',{class:'pad'},gb); el('rect',{x:606,y:y-19,width:128,height:38,rx:19},g); const tx=el('text',{x:670,y:y+6,'text-anchor':'middle'},g); tx.textContent=t; el('circle',{cx:770,cy:y,r:4.5},g); PAD.push(g); });
+    const bd=document.getElementById('rbd'), DY=[104,92,110,98,118,88,101,112,95,106,90,115,99]; DY.forEach((y,i)=>el('circle',{cx:26+i*36,cy:y,r:4.5,fill:'#6f6c68'},bd));
+    const td=el('circle',{cx:494,cy:103,r:8,fill:'#fff'},bd), tr=el('circle',{cx:494,cy:103,r:15,fill:'none',stroke:'#fff','stroke-width':1.2,opacity:.5},bd);
+    const xw=document.getElementById('rxw'), xc=document.getElementById('rxc'), m1=document.getElementById('rxm1'), m2=document.getElementById('rxm2'), fsn=document.getElementById('rxf'),
+      gc=document.getElementById('rgc'), gh=document.getElementById('rgh'), gp=document.getElementById('rgp'), gd=document.getElementById('rgd'), gbar=document.getElementById('rgb'), gs=document.getElementById('rgs'), GLn=gc.getTotalLength();
+    const yAt=x=>{ let a=0,b=GLn; for(let k=0;k<18;k++){ const m=(a+b)/2; if(gc.getPointAtLength(m).x<x) a=m; else b=m; } return gc.getPointAtLength(a).y; };
+    let vw=0,vh=0,dpr=1,cur=-1,raf=0;
+    const size=()=>{ vw=pin.clientWidth; vh=pin.clientHeight; dpr=Math.min(1.5,devicePixelRatio||1); cd.width=cv.width=Math.round(vw*dpr); cd.height=cv.height=Math.round(vh*dpr); draw(); };
+    const draw=()=>{ raf=0; const r=sec.getBoundingClientRect(), nav=pin.getBoundingClientRect().top, p=cl((nav-r.top)/(r.height-vh),0,1), wide=vw>900;
+      /* the forearm film: scroll moves the camera in; it returns on its last frame for the answer */
+      const late=p>.5, k=late?1:ss(.012,.175,p); let fi=Math.round(k*(FR.length-1)); while(fi>0&&!(FR[fi].complete&&FR[fi].naturalWidth)) fi--;
+      const sc=Math.max(vw/FW2,vh/FH2)*(late&&!wide?1.25:1), W=FW2*sc, H=FH2*sc, fx=lerp(.34,.59,k), fy=late?.51:.5, tx=late&&wide?vw*.6:vw*.5, ty=late?(wide?vh*.41:vh*.27):vh*.5,
+        x0=cl(tx-fx*W,vw-W,0), y0=cl(ty-fy*H,vh-H,0);
+      if(FR[fi].complete&&FR[fi].naturalWidth){ cx.setTransform(dpr,0,0,dpr,0,0); cx.drawImage(FR[fi],x0,y0,W,H); }
+      arm.style.opacity=(late?ss(.84,.89,p):1-ss(.2,.24,p)).toFixed(3);
+      /* the drop: one bead forms on the skin */
+      { const o=ss(.165,.205,p)*(1-ss(.33,.38,p)); cd.style.opacity=o.toFixed(3);
+        if(o>0){ const q=n(.19,.33,p); let di=Math.round(q*(DR.length-1)); while(di>0&&!(DR[di].complete&&DR[di].naturalWidth)) di--;
+          const s2=Math.max(vw/FW2,vh/FH2)*lerp(1.02,1.14,q), W2=FW2*s2, H2=FH2*s2, X=cl(vw*.5-.565*W2,vw-W2,0), Y=cl(vh*.46-.5*H2,vh-H2,0);
+          if(DR[di].complete&&DR[di].naturalWidth){ dx.setTransform(dpr,0,0,dpr,0,0); dx.drawImage(DR[di],X,Y,W2,H2); } } }
+      /* the answer: the three lights come on, from the real clip, laid exactly over the last frame */
+      if(late){ let li=Math.round(n(.885,.95,p)*(LT.length-1)); while(li>0&&!(LT[li].complete&&LT[li].naturalWidth)) li--;
+        if(LT[li].complete&&LT[li].naturalWidth) cx.drawImage(LT[li],x0+.3999*W,y0+.163*H,.4199*W,.7519*H); }
+      head.style.opacity=(1-ss(.06,.12,p)).toFixed(3);
+      /* inside the band */
+      rx.style.opacity=(ss(.35,.4,p)*(1-ss(.66,.7,p))).toFixed(3);
+      const b2=n(.39,.5,p), b3=n(.5,.66,p); rx.style.transform=wide?'':'translate(calc(-50% + '+(lerp(.2,-.15,ss(.46,.56,p))*rx.clientWidth).toFixed(0)+'px),-50%)';
+      xw.setAttribute('opacity',(.9*ss(0,.5,b2)).toFixed(3)); xw.setAttribute('r',(54*Math.sqrt(ss(0,.5,b2))).toFixed(1));
+      xc.style.strokeDashoffset=1-n(.5,1,b2); fsn.classList.toggle('on',b2>.72);
+      m1.style.strokeDashoffset=m2.style.strokeDashoffset=1-n(0,.22,b3);
+      BR.forEach((b,i)=>{ const d=Math.abs(i-2.5)/2.5*.1, f=n(.2+d,.72+d,b3); b.style.strokeDashoffset=1-f; PAD[i].classList.toggle('on',f>.36); });
+      /* read only inside the matched flow window */
+      rg.style.opacity=(ss(.68,.72,p)*(1-ss(.82,.86,p))).toFixed(3);
+      const b4=n(.71,.82,p), gx=140+920*b4, inw=gx>418&&gx<838; gp.setAttribute('x1',gx); gp.setAttribute('x2',gx); gd.setAttribute('cx',gx); gd.setAttribute('cy',yAt(gx)); gd.setAttribute('r',inw?9:6);
+      gh.style.strokeDashoffset=gbar.style.strokeDashoffset=1-n(418,838,gx); const st=gx<=418?'Waiting for the right flow':inw?'Reading':'Read. Flow has moved on'; if(gs.textContent!==st) gs.textContent=st;
+      /* compared with you */
+      scr.style.opacity=base.style.opacity=ss(.92,.97,p).toFixed(3); td.setAttribute('r',(8*ss(.94,.98,p)).toFixed(1)); tr.setAttribute('r',(15+10*(1-ss(.94,.995,p))).toFixed(1));
+      const c=p<.185?0:p<.36?1:p<.5?2:p<.67?3:p<.84?4:5; if(c!==cur){ cur=c; caps.forEach((a,i)=>a.classList.toggle('on',i===c)); }
+      rail.style.transform='scaleX('+p.toFixed(4)+')'; };
+    const req=()=>{ if(!raf) raf=requestAnimationFrame(draw); };
+    addEventListener('scroll',req,{passive:true}); addEventListener('resize',size); size(); self.VF={FR,DR,LT}; }
+  /* what it reads: four layers, then the matrix */
+  { const sec=document.getElementById('reads'), pin=document.getElementById('wpin'), cv=document.getElementById('wcv'), cx=cv.getContext('2d'), VF=self.VF,
+      F=[1,2,4,6,7].map(i=>document.getElementById('w'+i)), w1=F[0], ro=document.getElementById('w3'), shr=document.getElementById('wshr'), arts=[...document.querySelectorAll('#wtxt article')], idx=[...document.querySelectorAll('#widx li')], rail=document.getElementById('wrb');
+    const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), n=(a,b,p)=>cl((p-a)/(b-a),0,1), ss=(a,b,p)=>{ const t=n(a,b,p); return t*t*(3-2*t); }, rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4242);
+    const ld=u=>{ const i=new Image(); i.decoding='async'; i.src=u; i.onload=()=>req(); return i; }, MV=TMOVE.map(ld); let st4=null;
+    const ED=[0,.15,.31,.45,.6,.74,.87,1.0001], LC=['#e7b9b3','#d9d6d1','#b8b8b8','#8fa3ad','#F3F3F1','#e7b9b3','#e7b9b3'];
+    /* 01 leader lines out of the bead */
+    const IONS=[['pH','Acidity'],['NH₄⁺','Ammonium'],['Na⁺','Sodium'],['K⁺','Potassium'],['Cl⁻','Chloride'],['NO₃⁻','Nitrate']], L1=IONS.map(()=>({l:el('path',{class:'dr',pathLength:1},w1),d:el('circle',{r:3,fill:'#e7b9b3'},w1),a:el('text',{class:'ion'},w1),b:el('text',{class:'ionn'},w1)}));
+    IONS.forEach((t,i)=>{ L1[i].a.textContent=t[0]; L1[i].b.textContent=t[1]; }); const more=el('text',{},w1); more.textContent='BUILT TO ADD MORE';
+    /* 02 glands and voltages */
+    const g2=document.getElementById('w2g'), GLD=[]; for(let r=0;r<8;r++) for(let c=0;c<8;c++){ const x=78+c*43.5+(rnd()-.5)*18, y=188+r*43.5+(rnd()-.5)*18; GLD.push({e:el('circle',{class:'gl',cx:x.toFixed(1),cy:y.toFixed(1),r:4.2},g2),t:.12+.62*((x-60)/360)+rnd()*.14}); }
+    const t2=document.getElementById('w2t'), TR=IONS.map((t,i)=>{ const y=96+i*76; let d='M560 '+(y+(rnd()-.5)*40).toFixed(1); for(let k=1;k<=50;k++){ const a=Math.exp(-k/11)*22; d+='L'+(560+k*8)+' '+(y+(rnd()-.5)*2*a).toFixed(1); }
+      const tx=el('text',{x:520,y:y+6,style:'font:700 17px var(--sans);letter-spacing:0;fill:#fff'},t2); tx.textContent=t[0]; return el('path',{class:'tr',pathLength:1,d},t2); });
+    const p2=document.getElementById('w2p'), n2=document.getElementById('w2n'), c2=document.getElementById('w2c');
+    /* 04 the day as a ring */
+    const g4=document.getElementById('w4g'), CX=500, CY=322, R=236, pol=(h,r)=>{ const a=(h/24)*Math.PI*2-Math.PI/2; return [CX+Math.cos(a)*r, CY+Math.sin(a)*r]; }, arc=(h0,h1,r)=>{ const a=pol(h0,r), b=pol(h1,r), big=((h1-h0+24)%24)>12?1:0; return 'M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+'A'+r+' '+r+' 0 '+big+' 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1); };
+    el('circle',{class:'ln',cx:CX,cy:CY,r:R,style:'stroke:rgba(243,243,241,.16)'},g4);
+    for(let h=0;h<24;h++){ const a=pol(h,R-(h%6?6:12)), b=pol(h,R+(h%6?0:2)); el('path',{class:'ln',d:'M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+'L'+b[0].toFixed(1)+' '+b[1].toFixed(1)},g4); if(h%6===0){ const p=pol(h,R-34), t=el('text',{x:p[0],y:p[1]+5,'text-anchor':'middle'},g4); t.textContent=(h<10?'0':'')+h+':00'; } }
+    const slp=el('path',{d:arc(23,6.4,R+26),fill:'none',stroke:'#56646b','stroke-width':13,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},g4);
+    const ACT=[[7,.25],[7.5,.5],[8,.3],[10,.2],[11.5,.25],[13,.35],[15,.2],[17.5,.5],[18,.95],[18.5,.8],[19,.4],[21,.15]].map(a=>{ const p0=pol(a[0],R+14), p1=pol(a[0],R+14+a[1]*62); return el('path',{d:'M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+'L'+p1[0].toFixed(1)+' '+p1[1].toFixed(1),stroke:'#a9bcc6','stroke-width':7,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},g4); });
+    const MK4=[[8.6,'o'],[13.4,'o'],[20.4,'o'],[9,'d'],[21,'d']].map(m=>{ const p=pol(m[0],R-66); return m[1]==='o'?el('circle',{cx:p[0],cy:p[1],r:7,fill:'none',stroke:'#fff','stroke-width':1.6,opacity:0},g4):el('rect',{x:p[0]-6,y:p[1]-6,width:12,height:12,fill:'#fff',transform:'rotate(45 '+p[0].toFixed(1)+' '+p[1].toFixed(1)+')',opacity:0},g4); });
+    const rp=pol(7.2,R), rdg=el('g',{opacity:0},g4); el('circle',{cx:rp[0],cy:rp[1],r:9,fill:'#fff'},rdg); el('circle',{cx:rp[0],cy:rp[1],r:17,fill:'none',stroke:'#fff','stroke-width':1.2,opacity:.5},rdg); { const t=el('text',{x:rp[0]+28,y:rp[1]-16,style:'fill:#fff'},rdg); t.textContent="TODAY'S READING"; }
+    { const t=el('text',{x:CX,y:CY-6,'text-anchor':'middle',class:'lab'},g4); t.textContent='One day'; const u=el('text',{x:CX,y:CY+22,'text-anchor':'middle'},g4); u.textContent='24 HOURS'; st4=u;
+      [['MOVE',160,'#a9bcc6','bar'],['REST',400,'#56646b','bar'],['MEALS',630,'#fff','o'],['MEDICINES',820,'#fff','d']].forEach(k=>{ const y=688; if(k[3]==='bar') el('path',{d:'M'+k[1]+' '+y+'h26',stroke:k[2],'stroke-width':8,'stroke-linecap':'round'},g4); else if(k[3]==='o') el('circle',{cx:k[1]+13,cy:y,r:7,fill:'none',stroke:'#fff','stroke-width':1.6},g4); else el('rect',{x:k[1]+7,y:y-6,width:12,height:12,fill:'#fff',transform:'rotate(45 '+(k[1]+13)+' '+y+')'},g4); const t=el('text',{x:k[1]+40,y:y+5},g4); t.textContent=k[0]; }); }
+    /* 05 the matrix */
+    const g6=document.getElementById('w6g'), CELLS=[], COL=['#e7b9b3','#d9d6d1','#b8b8b8','#7f8f97']; ['BIOCHEMICAL','ELECTRICAL','PHYSICAL','BEHAVIOURAL'].forEach((nm,j)=>{ const t=el('text',{x:170+j*176+80,y:108,'text-anchor':'middle',style:'fill:'+LC[j]},g6); t.textContent=nm; });
+    for(let r=0;r<14;r++){ for(let c=0;c<16;c++){ const j=c>>2; CELLS.push({e:el('rect',{class:'cell',x:170+c*44,y:130+r*34,width:36,height:24,rx:5},g6),r,c:COL[j],o:.28+rnd()*.72}); } }
+    { const t=el('text',{x:150,y:130+13*34+17,'text-anchor':'end',style:'fill:#fff'},g6); t.textContent='TODAY'; const u=el('text',{x:150,y:147,'text-anchor':'end'},g6); u.textContent='DAY 1'; const v=el('text',{x:522,y:60,'text-anchor':'middle',class:'lab'},g6); v.textContent='Your personal matrix'; }
+    /* 06 and 07: the baseline, then drift */
+    const g7=document.getElementById('w7g'), BY=[372,356,381,362,388,349,367,383,358,374,352,386,364,370], DY2=[336,296,252], bx=i=>150+i*46;
+    { const t=el('text',{x:110,y:70,class:'lab'},g7); t.textContent='Potassium  K⁺'; el('path',{class:'ln',d:'M110 130V580H940'},g7); const a=el('text',{x:150,y:612,'text-anchor':'middle'},g7); a.textContent='DAY 1'; [30,20,10,0,-10,-20,-30].forEach(v=>{ const y=369-v*4.5; el('path',{class:'ln',d:'M104 '+y+'h6',style:'stroke:rgba(243,243,241,.4)'},g7); const k=el('text',{x:96,y:y+4.5,'text-anchor':'end',style:v?'':'fill:#fff'},g7); k.textContent=v?(v>0?'+':'−')+Math.abs(v)+'%':'YOUR AVERAGE'; }); el('path',{d:'M110 369H940',stroke:'rgba(243,243,241,.22)','stroke-width':1,'stroke-dasharray':'2 6'},g7); }
+    const wband=el('rect',{x:110,y:176,width:830,height:354,fill:'rgba(243,243,241,.045)',stroke:'rgba(243,243,241,.3)','stroke-width':1.2,'stroke-dasharray':'5 7',opacity:0},g7), wideT=el('text',{x:124,y:200,opacity:0},g7); wideT.textContent='NORMAL FOR EVERYONE';
+    const own=el('rect',{x:110,y:346.5,width:830,height:45,fill:'rgba(231,185,179,.13)',stroke:'#e7b9b3','stroke-width':1.2,'stroke-dasharray':'5 7',opacity:0},g7), ownT=el('text',{x:124,y:414,style:'fill:#e7b9b3',opacity:0},g7); ownT.textContent='NORMAL FOR YOU · WITHIN 5%';
+    const bl=el('path',{d:'M'+BY.map((y,i)=>bx(i)+' '+y).join('L'),fill:'none',stroke:'#8a8782','stroke-width':1.6,pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},g7), BD=BY.map((y,i)=>el('circle',{cx:bx(i),cy:y,r:5,fill:'#d9d6d1',opacity:0},g7));
+    const dl=el('path',{d:'M'+bx(13)+' '+BY[13]+DY2.map((y,i)=>'L'+bx(14+i)+' '+y).join(''),fill:'none',stroke:'#e7b9b3','stroke-width':2.2,pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},g7), DD=DY2.map((y,i)=>el('circle',{cx:bx(14+i),cy:y,r:i===2?8:5.5,fill:'#e7b9b3',opacity:0},g7));
+    const ring=el('circle',{cx:bx(16),cy:DY2[2],r:16,fill:'none',stroke:'#e7b9b3','stroke-width':1.3,opacity:0},g7), tdy=el('text',{x:bx(16),y:612,'text-anchor':'middle',style:'fill:#fff',opacity:0},g7); tdy.textContent='TODAY'; const pct=el('text',{x:bx(16)+26,y:DY2[2]+8,style:'font:700 24px var(--sans);letter-spacing:-.01em;fill:#e7b9b3',opacity:0},g7); pct.textContent='+26%';
+    const fl=el('path',{d:'M'+bx(16)+' '+(DY2[2]-18)+'V112H700',fill:'none',stroke:'#e7b9b3','stroke-width':1.4,pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},g7), flg=el('g',{opacity:0},g7);
+    el('circle',{cx:676,cy:112,r:19,fill:'none',stroke:'#e7b9b3','stroke-width':1.5},flg); el('path',{d:'M676 102v20M666 112h20',stroke:'#e7b9b3','stroke-width':2,'stroke-linecap':'round'},flg); { const t=el('text',{x:646,y:108,'text-anchor':'end',style:'fill:#fff'},flg); t.textContent='FLAGGED TO YOUR DOCTOR'; const u=el('text',{x:646,y:128,'text-anchor':'end'},flg); u.textContent='THE DOCTOR DECIDES'; }
+    let vw=0,vh=0,dpr=1,cur=-1,raf=0;
+    const img=(a,i)=>{ const m=a[i]; return m&&m.complete&&m.naturalWidth?m:null; };
+    const size=()=>{ vw=pin.clientWidth; vh=pin.clientHeight; dpr=Math.min(1.5,devicePixelRatio||1); cv.width=Math.round(vw*dpr); cv.height=Math.round(vh*dpr); w1.setAttribute('viewBox','0 0 '+vw+' '+vh); draw(); };
+    const put=(m,fx,fy,tx,ty,k,flip)=>{ const s=Math.max(vw/1132,vh/720)*k, W=1132*s, H=720*s, x0=cl(tx-(flip?1-fx:fx)*W,vw-W,0), y0=cl(ty-fy*H,vh-H,0); if(flip){ cx.setTransform(-dpr,0,0,dpr,vw*dpr,0); cx.drawImage(m,vw-x0-W,y0,W,H); } else { cx.setTransform(dpr,0,0,dpr,0,0); cx.drawImage(m,x0,y0,W,H); } return [x0,y0,W,H]; };
+    const draw=()=>{ raf=0; const r=sec.getBoundingClientRect(), nav=pin.getBoundingClientRect().top, p=cl((nav-r.top)/(r.height-vh),0,1), wide=vw>900;
+      const s=ED.findIndex((e,i)=>p>=e&&p<ED[i+1]), q=n(ED[s],ED[s+1],p), vis=i=>ss(ED[i]-.012,ED[i]+.03,p)*(1-ss(ED[i+1]-.035,ED[i+1]+.005,p));
+      if(s!==cur){ cur=s; arts.forEach((a,i)=>a.classList.toggle('on',i===s)); idx.forEach((a,i)=>a.classList.toggle('on',s>=4||i===s)); pin.style.setProperty('--lc',LC[s]); }
+      /* backdrops: the bead, the band, the forearm */
+      let co=0;
+      if(s===0){ const m=img(VF.DR,VF.DR.length-1); if(m){ const b=put(m,.565,.5,wide?vw*.7:vw*.5,wide?vh*.5:vh*.26,wide?1.24:1.7); co=vis(0);
+          const bx=b[0]+.563*b[2], by=b[1]+.5*b[3], rr=.075*b[3], RL=wide?Math.min(vh*.36,vw*.175):vw*.27; IONS.forEach((t,i)=>{ const a=(-150+i*60)*Math.PI/180, x1=bx+Math.cos(a)*rr*1.25, y1=by+Math.sin(a)*rr*1.25, x2=bx+Math.cos(a)*RL, y2=by+Math.sin(a)*RL*(wide?.92:.62), o=L1[i], f=n(.08+i*.07,.3+i*.07,q), rt=Math.cos(a)>=0;
+            o.l.setAttribute('d','M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)); o.l.style.strokeDashoffset=1-f; o.d.setAttribute('cx',x2); o.d.setAttribute('cy',y2); o.d.setAttribute('opacity',f>=1?1:0);
+            const lx=x2+(rt?12:-12); [o.a,o.b].forEach((e,k)=>{ e.setAttribute('x',lx); e.setAttribute('y',y2+(k?24:5)); e.setAttribute('text-anchor',rt?'start':'end'); e.setAttribute('opacity',ss(.26+i*.07,.36+i*.07,q)); }); });
+          more.setAttribute('x',bx); more.setAttribute('y',by+RL*(wide?.92:.62)+(wide?62:56)); more.setAttribute('text-anchor','middle'); more.setAttribute('opacity',ss(.74,.84,q)); } }
+      else if(s===2){ const m=img(VF.FR,VF.FR.length-1), l=img(VF.LT,VF.LT.length-1); if(m){ const b=put(m,.585,.51,wide?vw*.6:vw*.5,wide?vh*.5:vh*.3,wide?1:1.15); if(l) cx.drawImage(l,b[0]+.3999*b[2],b[1]+.163*b[3],.4199*b[2],.7519*b[3]); co=vis(2); } }
+      else if(s===3){ const fq=n(.08,.92,q); let mi=Math.round(fq*(MV.length-1)); while(mi>0&&!img(MV,mi)) mi--; const m=img(MV,mi), mov=fq>.2&&fq<.84; if(m){ put(m,.36,.6,wide?vw*.72:vw*.5,wide?vh*.55:vh*.3,wide?1.04:1.2,true); co=vis(3)*.55; }
+        const t=mov?'MOVING · READING PAUSED':'STILL · GOOD TO READ'; if(st4&&st4.textContent!==t){ st4.textContent=t; st4.style.fill=mov?'#a9bcc6':'#fff'; } }
+      cv.style.opacity=co.toFixed(3);
+      F[0].style.opacity=vis(0).toFixed(3); F[1].style.opacity=vis(1).toFixed(3); shr.style.opacity=ro.style.opacity=vis(2).toFixed(3); F[2].style.opacity=vis(3).toFixed(3); F[3].style.opacity=vis(4).toFixed(3); F[4].style.opacity=ss(ED[5]-.012,ED[5]+.03,p).toFixed(3);
+      if(s===1){ p2.style.strokeDashoffset=1-n(0,.2,q); let c=0; GLD.forEach(g=>{ const on=q>g.t; g.e.classList.toggle('on',on); if(on) c++; }); n2.textContent=c; TR.forEach((t,i)=>{ t.style.strokeDashoffset=1-n(.36+i*.03,.82+i*.02,q); }); c2.setAttribute('opacity',ss(.9,.97,q)); }
+      if(s===3){ slp.style.strokeDashoffset=1-n(.05,.35,q); ACT.forEach((a,i)=>{ a.style.strokeDashoffset=1-n(.3+i*.025,.42+i*.025,q); }); MK4.forEach((m,i)=>m.setAttribute('opacity',ss(.62+i*.04,.7+i*.04,q))); rdg.setAttribute('opacity',ss(.8,.88,q)); }
+      if(s===4){ const rows=q*17; CELLS.forEach(c=>{ const on=c.r<rows-(c.e.x.baseVal.value-170)/700; c.e.style.fill=on?c.c:''; c.e.style.opacity=on?(c.r===13?1:c.o):1; }); }
+      if(s>=5){ const b=s===5?q:1, d=s===6?q:0; bl.style.strokeDashoffset=1-n(.04,.46,b); BD.forEach((c,i)=>c.setAttribute('opacity',ss(.04+i*.03,.1+i*.03,b))); wband.setAttribute('opacity',ss(.48,.62,b)); wideT.setAttribute('opacity',ss(.52,.66,b));
+        const o=ss(.66,.86,b); own.setAttribute('opacity',o); own.setAttribute('y',369-22.5*o); own.setAttribute('height',45*o); ownT.setAttribute('opacity',ss(.78,.92,b));
+        dl.style.strokeDashoffset=1-n(.08,.5,d); DD.forEach((c,i)=>c.setAttribute('opacity',ss(.14+i*.13,.22+i*.13,d))); ring.setAttribute('opacity',.7*ss(.48,.58,d)); tdy.setAttribute('opacity',ss(.48,.58,d)); pct.setAttribute('opacity',ss(.5,.6,d)); fl.style.strokeDashoffset=1-n(.58,.82,d); flg.setAttribute('opacity',ss(.8,.92,d)); }
+      rail.style.transform='scaleX('+p.toFixed(4)+')'; };
+    const req=()=>{ if(!raf) raf=requestAnimationFrame(draw); };
+    addEventListener('scroll',req,{passive:true}); addEventListener('resize',size); [VF.DR[VF.DR.length-1],VF.FR[VF.FR.length-1],VF.LT[VF.LT.length-1]].forEach(m=>m.addEventListener('load',req)); size(); }
+  /* your year, as each one sees it */
+  { const sec=document.getElementById('year'), pin=document.getElementById('ypin'), cv=document.getElementById('ycv'), cx=cv.getContext('2d'), bg=document.getElementById('ybg'), head=pin.querySelector('.rhead'),
+      tabs=[...document.querySelectorAll('#ytabs button')], caps=[...document.querySelectorAll('#ycap article')], rail=document.getElementById('yrb'), stat=document.getElementById('ystat'), sb=stat.querySelector('b'), sp=stat.querySelector('span');
+    const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), n=(a,b,p)=>cl((p-a)/(b-a),0,1), ss=(a,b,p)=>{ const t=n(a,b,p); return t*t*(3-2*t); }, rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(977);
+    const NM=['Biochemical','Electrical','Physical','Behavioural'], LC=['#e7b9b3','#d9d6d1','#b8b8b8','#8fa3ad'], G='#a9a6a0', OPT=['Yearly blood test','Smartwatch or ring','Glucose monitor','Athlete sweat patch','Clinic sweat test','VION'],
+      ST=[['1 day','1 of 4 layers'],['Every day','2 of 4 layers'],['Every day','1 molecule'],['Workout days','1 of 4 layers'],['1 day','1 molecule'],['Every day','4 of 4 layers']];
+    const WK=[]; for(let d=4;d<365;d+=1+Math.floor(rnd()*4)){ if(!(d>150&&d<186)&&rnd()>.25) WK.push(d); }
+    /* what each option fills: [row, kind, ...] */
+    const SEG=[ [[0,'dot',196]], [[2,'all'],[3,'all']], [[0,'thin']], [[0,'days',WK]], [[0,'dot',118]], [[0,'all',1],[1,'all',1],[2,'all',1],[3,'all',1]] ];
+    let vw=0,vh=0,dpr=1,cur=-1,raf=0;
+    const strip=(k,x0,x1,y0,h,sw,a,lab)=>{ const W=x1-x0, gap=Math.max(2,h*.07), rh=(h-gap*3)/4, dw=W/365, xs=x0+W*sw, has=SEG[k].map(s=>s[0]);
+      for(let r=0;r<4;r++){ const y=y0+r*(rh+gap); cx.globalAlpha=a; cx.fillStyle='rgba(243,243,241,.055)'; cx.fillRect(x0,y,W,rh);
+        if(lab){ cx.fillStyle=has.includes(r)?LC[r]:'#5f5c58'; cx.font='500 11px "IBM Plex Mono",monospace'; cx.textAlign='right'; cx.textBaseline='middle'; cx.fillText(NM[r].toUpperCase(),x0-14,y+rh/2); } }
+      SEG[k].forEach(s=>{ const y=y0+s[0]*(rh+gap); cx.globalAlpha=a; cx.fillStyle=LC[s[0]];
+        if(s[1]==='all'){ cx.fillRect(x0,y,xs-x0,rh); if(k===5){ cx.globalAlpha=a*.16; cx.fillStyle='#0D0D0D'; for(let d=7;d<365*sw;d+=7) cx.fillRect(x0+d*dw,y,Math.max(1,dw*.3),rh); } }
+        else if(s[1]==='thin'){ cx.fillRect(x0,y+rh*.42,xs-x0,Math.max(2,rh*.16)); }
+        else if(s[1]==='days'){ s[2].forEach(d=>{ if(d<=365*sw) cx.fillRect(x0+d*dw,y+rh*.12,Math.max(2,dw*.9),rh*.76); }); }
+        else if(s[1]==='dot'){ const t=ss(s[2]/365,s[2]/365+.06,sw); if(t>0){ const px=x0+s[2]*dw, py=y+rh/2, rr=Math.min(rh*.36,13)*t; cx.globalAlpha=a*.25*t; cx.beginPath(); cx.arc(px,py,rr*2.6,0,7); cx.fill(); cx.globalAlpha=a; cx.beginPath(); cx.arc(px,py,rr,0,7); cx.fill(); } } });
+      cx.globalAlpha=1; };
+    const size=()=>{ vw=pin.clientWidth; vh=pin.clientHeight; dpr=Math.min(2,devicePixelRatio||1); cv.width=Math.round(vw*dpr); cv.height=Math.round(vh*dpr); draw(); };
+    const draw=()=>{ raf=0; const r=sec.getBoundingClientRect(), nav=pin.getBoundingClientRect().top, p=cl((nav-r.top)/(r.height-vh),0,1), wide=vw>900, s=Math.min(6,Math.floor(p*7)), q=p*7-s, gut=head.offsetLeft;
+      if(s!==cur){ cur=s; tabs.forEach((t,i)=>t.classList.toggle('on',i===s)); caps.forEach((c,i)=>c.classList.toggle('on',i===s)); if(s<6){ sb.textContent=ST[s][0]; sp.textContent=ST[s][1]; sb.style.color='#fff'; } stat.style.opacity=s<6?1:0; }
+      cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,vw,vh);
+      const x0=gut+(wide?128:0), x1=vw-gut, a=ss(0,.07,q)*(s<6?1-ss(.93,1,q):1);
+      if(s<6){ const y0=vh*(wide?.43:.45), h=vh*(wide?.32:.22); strip(s,x0,x1,y0,h,n(.05,.48,q),a,wide);
+        cx.globalAlpha=a; cx.fillStyle='#5f5c58'; cx.font='500 10px "IBM Plex Mono",monospace'; cx.textBaseline='top'; cx.textAlign='left'; 'JFMAMJJASOND'.split('').forEach((m,i)=>cx.fillText(m,x0+(x1-x0)*(i/12)+3,y0+h+10)); cx.textAlign='right'; cx.fillText('365 DAYS',x1,y0-20); cx.globalAlpha=1; }
+      else { const y0=vh*(wide?.41:.44), H=vh*(wide?.4:.3), bh=H/6, lx=gut+(wide?196:104); OPT.forEach((nm,k)=>{ const ak=a*ss(k*.07,k*.07+.16,q), y=y0+k*bh; strip(k,lx,x1,y+bh*.08,bh*.84,1,ak,false);
+          cx.globalAlpha=ak; cx.fillStyle=k===5?'#fff':'#a9a6a0'; cx.font=(k===5?'700 ':'500 ')+(wide?15:11)+'px "DM Sans",sans-serif'; cx.textAlign='left'; cx.textBaseline='middle'; cx.fillText(nm,gut,y+bh/2); cx.globalAlpha=1; }); }
+      bg.style.opacity=(s===5?a*.3:s===6?.3:0).toFixed(3);
+      rail.style.transform='scaleX('+p.toFixed(4)+')'; };
+    const req=()=>{ if(!raf) raf=requestAnimationFrame(draw); };
+    tabs.forEach((t,i)=>t.addEventListener('click',()=>{ const r=sec.getBoundingClientRect(); scrollTo({top:scrollY+r.top-(innerHeight-vh)+((i+.6)/7)*(r.height-vh),behavior:'smooth'}); }));
+    addEventListener('scroll',req,{passive:true}); addEventListener('resize',size); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(req); size(); }
+  /* the proof: the real bench trace, drawn from the raw log */
+  { const sec=document.getElementById('proof'), sv=document.getElementById('pfsvg'), V=[2.047, 2.047, 2.045, 2.049, 2.048, 2.048, 2.056, 2.059, 2.058, 2.061, 2.061, 2.07, 2.111, 2.151, 2.173, 2.176, 2.177, 2.28, 2.056, 2.057, 2.057, 2.048, 2.048, 2.048, 2.049, 2.048, 2.046, 2.048, 2.046, 2.048, 2.046, 2.046, 2.047, 2.047, 2.049, 2.046, 2.047, 2.044, 2.044, 2.047, 2.045, 2.044, 2.045, 2.045, 2.045, 2.045, 2.044, 2.045, 2.044, 2.044, 2.046, 2.044, 2.046, 2.046, 2.046, 2.045, 2.085, 2.113, 2.201, 2.314, 2.317, 2.319, 2.318, 2.319, 2.327, 2.32, 2.327, 2.318, 2.32, 2.32, 2.32, 2.32, 2.319, 2.318, 2.32, 2.319, 2.32, 2.327, 2.32, 2.318, 2.318, 2.32, 2.32, 2.319, 2.319, 2.319, 2.319, 2.319, 2.318, 2.319, 2.318, 2.32, 2.319, 2.327, 2.321, 2.33, 2.37, 2.381, 2.395, 2.302, 2.239, 2.214, 2.198, 2.185, 2.176, 2.173, 2.173, 2.237, 2.279, 2.083, 2.007, 1.982, 1.978, 1.971, 1.971, 1.97, 1.968, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.969, 1.97, 1.97, 1.972, 1.97, 1.97, 1.97, 1.971, 1.97, 1.969, 1.97, 1.972, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.97, 1.972, 1.97, 1.971, 1.97, 1.969, 1.97, 1.992, 2.019, 2.032, 2.035, 2.044, 2.018, 2.314, 2.319, 2.319, 2.318, 2.317, 2.318, 2.318, 2.319, 2.319, 2.321, 2.318, 2.318, 2.318, 2.318, 2.319, 2.317, 2.318, 2.317, 2.319, 2.318, 2.317, 2.318, 2.318, 2.318, 2.318, 2.317], N=V.length, X0=70, X1=980, Y0=58, Y1=372, lo=1.9, hi=2.4, x=i=>X0+(X1-X0)*i/(N-1), y=v=>Y1-(Y1-Y0)*(v-lo)/(hi-lo);
+    [[0,55,'Neutral','2.045 V'],[56,94,'Acid','2.320 V'],[111,157,'Base','1.972 V'],[164,188,'Acid, again','2.318 V']].forEach((w,k)=>{ el('rect',{x:x(w[0]),y:Y0,width:x(w[1])-x(w[0]),height:Y1-Y0,fill:k%2?'rgba(110,15,18,.07)':'rgba(30,30,30,.05)'},sv); const cx=(x(w[0])+x(w[1]))/2, a=el('text',{x:cx,y:30,'text-anchor':'middle'},sv); a.textContent=w[2].toUpperCase(); const b=el('text',{x:cx,y:50,'text-anchor':'middle',class:'st'},sv); b.textContent=w[3]; if(k%2) b.style.fill='#6E0F12'; });
+    [2.0,2.1,2.2,2.3].forEach(v=>{ el('path',{d:'M'+X0+' '+y(v)+'H'+X1,stroke:'rgba(30,30,30,.1)','stroke-width':1},sv); const t=el('text',{x:X0-12,y:y(v)+4,'text-anchor':'end'},sv); t.textContent=v.toFixed(1)+' V'; });
+    el('path',{d:'M'+X0+' '+Y0+'V'+Y1+'H'+X1,fill:'none',stroke:'rgba(30,30,30,.45)','stroke-width':1.2},sv);
+    [0,60,120,180].forEach(s=>{ const t=el('text',{x:x(s),y:Y1+24,'text-anchor':'middle'},sv); t.textContent=s+' S'; });
+    const g=el('g',{class:'mk'},sv); el('path',{d:'M'+x(56)+' '+y(2.319)+'H'+x(188),stroke:'#6E0F12','stroke-width':1.4,'stroke-dasharray':'4 6'},g); const t=el('text',{x:(x(94)+x(164))/2,y:y(2.319)-12,'text-anchor':'middle',style:'fill:#6E0F12'},g); t.textContent='THE SAME LEVEL, TWICE';
+    el('path',{class:'tr',pathLength:1,d:'M'+V.map((v,i)=>x(i).toFixed(1)+' '+y(Math.max(lo,Math.min(hi,v))).toFixed(1)).join('L')},sv);
+    if('IntersectionObserver' in self){ const io=new IntersectionObserver(e=>{ if(e[0].isIntersecting){ sec.classList.add('in'); io.disconnect(); } },{threshold:.3}); io.observe(sec); } else sec.classList.add('in'); }
+  /* the band leans toward the pointer */
+  let tx=0,ty=0,px=0,py=0;
+  if(!still&&matchMedia('(hover:hover)').matches){ cov.addEventListener('pointermove',e=>{ const r=cov.getBoundingClientRect(); tx=((e.clientX-r.left)/r.width-.5)*2; ty=((e.clientY-r.top)/r.height-.5)*2; });
+    cov.addEventListener('pointerleave',()=>{ tx=ty=0; });
+    const loop=()=>{ px+=(tx-px)*.06; py+=(ty-py)*.06; bf.style.transform=bw.style.transform='rotateY('+(px*9).toFixed(2)+'deg) rotateX('+(-py*6).toFixed(2)+'deg) translate3d('+(px*10).toFixed(1)+'px,'+(py*6).toFixed(1)+'px,0)'; requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+</script>
+</body>
+</html>

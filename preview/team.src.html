@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VION | The team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,300;1,9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --maroon:#6E0F12;--graphite:#1E1E1E;--ink:#202020;--paper:#F3F3F1;--silver:#B8B8B8;
+  --ion:#5C6B73;--green:#3E6B61;--amber:#A65A2E;--red:#8B1E24;--warm:#D9D6D1;--black:#0D0D0D;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --gut:clamp(20px,3.2vw,60px);
+  --nav:97px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:100px}
+body{background:var(--paper);color:var(--graphite);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--maroon);outline-offset:4px}
+.wrap{width:100%;margin:0 auto;padding-inline:var(--gut);position:relative;z-index:1}
+
+/* navigation bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(251,251,250,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(184,184,184,.55)}
+nav{display:flex;align-items:center;gap:clamp(24px,3vw,48px);min-height:96px}
+.brand{display:flex;align-items:flex-end;gap:3px;margin-right:auto}
+.brand svg{width:31px;height:auto;margin-bottom:0}
+.brand span{font:700 41px/.72 var(--sans);letter-spacing:.03em;color:var(--black)}
+.links{display:flex;gap:clamp(22px,2.4vw,44px);font-size:17.5px;color:#2b2b2b}
+.links a{position:relative;padding-block:8px}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--maroon);transition:right .3s}
+.links a:hover::after{right:0}
+.links a.cur{color:var(--maroon);font-weight:500}.links a.cur::after{right:0;height:2px}
+.talk{background:var(--maroon);color:var(--paper);padding:15px 28px;border-radius:999px;font-size:17px;font-weight:600;transition:background .2s}
+.talk:hover{background:var(--red)}
+.links .mtalk{display:none}
+.menu{display:none;background:none;border:1px solid var(--silver);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;color:var(--graphite)}
+
+
+
+/* technology: dark theme */
+body.dk{background:var(--black);color:var(--paper)}
+.dk .bar{background:rgba(13,13,13,.72);border-bottom:1px solid rgba(243,243,241,.1);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px)}
+.dk .brand span{color:var(--paper)}.dk .brand svg polygon{fill:var(--paper)}
+.dk .links a{color:#b9b6b1}.dk .links a:hover,.dk .links a.cur{color:#fff}
+.dk .menu{color:var(--paper);border-color:rgba(243,243,241,.4)}
+@media(max-width:1180px){
+  :root{--nav:73px}
+  .links,.talk{display:none}.menu{display:inline-block}
+  nav{position:relative;min-height:72px}.brand svg{width:22px}.brand span{font-size:29px}
+  nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:#0D0D0D;border-bottom:1px solid rgba(243,243,241,.14);padding:8px var(--gut) 16px}
+  nav.open .links .mtalk{display:block;color:#e7b9b3;font-weight:700;border-bottom:0}
+  nav.open .links a{padding:14px 0;border-bottom:1px solid rgba(243,243,241,.12);font-size:18px}
+  .tc{height:auto;min-height:calc(100svh - var(--nav));grid-template-rows:auto auto auto;gap:18px}
+  .tc h1 b{white-space:normal;font-size:clamp(38px,11vw,84px)}
+  .stage{height:min(58vh,520px)}
+  .chip{width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:14px;font-size:13px}.chip svg{width:21px;height:21px}
+  .tnote{display:none}
+  .pfg{grid-template-columns:1fr}.pfs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pfs b{font-size:clamp(34px,10vw,56px)}
+  .pfh{grid-template-columns:1fr}
+  .pfhd{flex-direction:column}.pfi{flex-wrap:wrap}
+  .pft{grid-template-columns:1fr;gap:22px}.pft::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:rgba(30,30,30,.2)}.pft li{padding:0 0 0 34px}.pft li.now{padding-right:0}
+  .ytabs{top:25%;gap:6px}.ytabs button{padding:7px 11px;font-size:12px}
+  .ystat{display:none}
+  .wshr{display:none}
+  .wshade{background:linear-gradient(rgba(13,13,13,.2) 0,rgba(13,13,13,0) 20%,rgba(13,13,13,.94) 52%,#0D0D0D 70%)}
+  .wleft{top:auto;bottom:54px;width:auto;right:var(--gut);display:block}
+  .wtxt{min-height:250px;flex:none}.wtxt article{display:block}.wtxt h3{margin-bottom:14px}
+  #w2{left:0;top:2%;width:100%;height:46%}.wtxt h3{font-size:clamp(26px,7.4vw,40px)}
+  .wfig{left:0;right:0;top:2%;bottom:auto;width:100%;height:46%}
+  #w1{height:100%}
+  .wro{right:var(--gut);left:var(--gut);width:auto;top:6%;transform:none;grid-template-columns:repeat(4,1fr);gap:10px}.wro b{font-size:24px}.wro span{font-size:8.5px}
+  .wnote{display:none}.wrail{bottom:30px}
+  .rcap{height:auto;top:auto;bottom:34px;min-height:150px}
+  #ycap{min-height:120px}
+  .rcap article{grid-template-columns:1fr;row-gap:8px;align-content:end}
+  .rfig{left:50%;top:40%;width:min(150vw,900px)}#rg{width:min(108vw,900px)}
+  .rscr{background:linear-gradient(rgba(13,13,13,0) 46%,rgba(13,13,13,.94) 58%,#0D0D0D 100%)}
+  .rbase{right:var(--gut);left:var(--gut);width:auto;top:auto;bottom:176px;transform:none}
+  .rbase strong{margin-top:8px}
+  .rbase svg{max-width:420px}
+  .rnote{display:none}
+  .nums ul{grid-template-columns:1fr 1fr;row-gap:44px}.nums li:nth-child(3){border-left:0;padding-left:0}
+}/* footer and handover, as on the Science page */
+/* handover band */
+.handb{background:var(--maroon);color:var(--paper);padding-block:clamp(40px,7vh,84px)}
+.handb .hand{margin:0;padding:0;border:0;font-size:clamp(23px,2.5vw,48px)}
+.handb .hand em{font-style:italic}
+.handb .hand a{color:#fff}
+.handb .hand small{color:rgba(243,243,241,.7)}
+.hand{margin:clamp(44px,7vh,84px) 0 0;padding-top:clamp(22px,3vh,34px);border-top:1px solid rgba(30,30,30,.25);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;font:300 clamp(22px,2.3vw,44px)/1.15 var(--sans);letter-spacing:-.02em}
+.hand a{font-weight:800;color:var(--maroon)}
+.hand a i{font-style:normal;display:inline-block;transition:transform .25s}
+.hand a:hover i{transform:translateX(6px)}
+.hand small{font:500 11.5px/1 var(--mono);letter-spacing:.16em;color:var(--ion);margin-left:auto}
+/* footer */
+.foot{background:#0D0D0D;color:#b9b6b1;font-size:clamp(14px,1.02vw,16.5px);line-height:1.6}
+.foot .wrap{padding-block:clamp(48px,7vh,84px) 28px}
+.fgrid{display:grid;grid-template-columns:1.3fr .95fr .8fr auto;gap:clamp(28px,3.4vw,70px)}
+.foot .fline{margin:20px 0 0;max-width:none;white-space:nowrap;font:300 clamp(22px,1.95vw,38px)/1.14 var(--sans);letter-spacing:-.02em;color:#F3F3F1}
+.foot .fline b{font-weight:800;display:block}
+.foot ul.one{grid-template-columns:1fr}
+.foot .brand{color:#F3F3F1;display:inline-flex}
+.foot .brand span{color:#F3F3F1}
+.foot .brand svg polygon{fill:#F3F3F1}
+.foot p{margin:16px 0 0;max-width:420px}
+.foot h4{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;color:#8d8a85}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.foot a{color:#F3F3F1}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot address{font-style:normal}
+.foot address b{color:#F3F3F1;font-weight:600}
+.fgrid>div:last-child{justify-self:end}
+.fend{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(36px,5vh,60px);padding-top:20px;border-top:1px solid rgba(243,243,241,.14);font:12.5px/1.5 var(--mono);color:#8d8a85}
+.handb .wrap,.foot .wrap{width:100%;margin:0 auto;padding-inline:var(--gut);position:relative;z-index:1}
+@media(max-width:1180px){.fgrid{grid-template-columns:1fr}.fgrid>div:last-child{justify-self:start}.foot .fline{white-space:normal}}
+
+/* team: opening */
+.tm{position:relative;overflow:hidden;padding:clamp(40px,7vh,84px) 0 clamp(44px,7vh,88px)}
+.tm::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 60% at 86% 0%,rgba(110,15,18,.5),rgba(110,15,18,0) 70%),radial-gradient(50% 60% at 0% 110%,rgba(92,107,115,.2),rgba(92,107,115,0) 70%);pointer-events:none}
+.tengr{font:800 clamp(15px,1.15vw,20px)/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#3a3a3a;text-shadow:0 1px 0 rgba(243,243,241,.16),0 -1px 0 #000;margin:0 0 clamp(16px,2.4vh,26px)}
+.tm h1{margin:0;font:300 clamp(30px,4.3vw,84px)/1.04 var(--sans);letter-spacing:-.035em;color:#a9a6a0}
+.tm h1 b{font-weight:800;color:#fff}
+.tm .lede{margin:clamp(16px,2.4vh,26px) 0 0;max-width:46em;font:400 clamp(16px,1.25vw,22px)/1.5 var(--sans);color:#b9b6b1}
+.tw{list-style:none;margin:clamp(30px,5vh,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.2vw,22px)}
+.tw li{position:relative;display:grid;grid-template-rows:clamp(150px,13.5vw,230px) 1fr;background:linear-gradient(180deg,rgba(243,243,241,.07),rgba(243,243,241,.025));border:1px solid rgba(243,243,241,.13);border-radius:18px;overflow:hidden;cursor:pointer;opacity:0;transform:translateY(14px);animation:twin .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.25s + var(--i)*.09s);transition:border-color .35s,box-shadow .35s}
+.tw li:hover,.tw li:focus-within,.tw li.on{border-color:rgba(243,243,241,.34);box-shadow:0 24px 60px -30px rgba(110,15,18,.9)}
+@keyframes twin{to{opacity:1;transform:none}}
+.tw .lg{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.2vw,22px);padding:20px 22px;transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.tw .lg i{display:block;flex:none;height:clamp(78px,7.4vw,126px);background:#F3F3F1;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.tw .lg i.w{height:clamp(52px,5vw,84px)}
+.tw .lg em{font:300 clamp(18px,1.6vw,28px)/1 var(--sans);color:#6f6c68;font-style:normal}
+.tw .pl{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(243,243,241,.28);display:grid;place-items:center;font:300 17px/1 var(--sans);color:#d9d6d1;z-index:3;transition:transform .4s,background .3s}
+.tw li:hover .pl,.tw li:focus-within .pl,.tw li.on .pl{transform:rotate(45deg);background:rgba(243,243,241,.12)}
+.tw .ab{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:clamp(20px,1.7vw,30px);background:linear-gradient(160deg,#1b1112 0%,#101010 62%);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.tw li:hover .ab,.tw li:focus-within .ab,.tw li.on .ab{opacity:1;transform:none;pointer-events:auto}
+.tw .ab small{font:500 clamp(9px,.66vw,11px)/1 var(--mono);letter-spacing:.2em;color:#8d8a85}
+.tw .ab h3{margin:10px 0 0;font:800 clamp(18px,1.5vw,27px)/1.1 var(--sans);letter-spacing:-.02em;color:#fff}
+.tw .ab p{margin:12px 0 0;font:400 clamp(13px,.98vw,16.5px)/1.5 var(--sans);color:#cfccc6}
+.tw .ab a{margin-top:auto;padding-top:14px;align-self:flex-start;font:600 clamp(13px,.95vw,15.5px)/1 var(--sans);color:#fff;border-bottom:1px solid rgba(243,243,241,.4);padding-bottom:4px}
+.tw .ab a:hover{border-color:#fff}
+.tw .cp{border-top:1px solid rgba(243,243,241,.1);padding:clamp(14px,1.2vw,20px) clamp(16px,1.4vw,24px) clamp(16px,1.3vw,22px);display:flex;flex-direction:column;gap:6px}
+.tw .cp b{font:700 clamp(15px,1.2vw,20px)/1.2 var(--sans);color:#fff;letter-spacing:-.01em}
+.tw .cp span{font:400 clamp(13px,.95vw,15.5px)/1.45 var(--sans);color:#b9b6b1}
+.tw .cp small{margin-top:auto;padding-top:10px;font:500 clamp(9px,.68vw,11px)/1.3 var(--mono);letter-spacing:.16em;color:#8fa3ad}
+@media(max-width:1180px){.tw{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tw{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tw li{animation:none;opacity:1;transform:none}}
+
+/* team: light theme */
+.tm{background:var(--paper)}
+.tm::before{background:radial-gradient(46% 60% at 90% 0%,rgba(110,15,18,.10),rgba(110,15,18,0) 70%)}
+.tengr{color:#cfccc6;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.14)}
+.tm h1{color:#6a6762}.tm h1 b{color:#0D0D0D}
+.tm .lede{max-width:none;color:#4a4a4a}
+.tw{grid-template-columns:repeat(5,1fr)}
+.tw li{background:#fff;border-color:rgba(30,30,30,.12);box-shadow:0 1px 0 rgba(30,30,30,.04)}
+.tw li:hover,.tw li:focus-within,.tw li.on{border-color:rgba(30,30,30,.4);box-shadow:0 26px 60px -34px rgba(30,30,30,.55)}
+.tw .lg i{background:#1E1E1E;height:clamp(64px,6vw,104px)}
+.tw .lg i.w{height:clamp(40px,3.7vw,62px);max-width:100%}
+.tw .lg em{color:#b8b8b8}
+.tw .pl{border-color:rgba(30,30,30,.28);color:#1E1E1E}
+.tw li:hover .pl,.tw li:focus-within .pl,.tw li.on .pl{background:rgba(243,243,241,.14);border-color:rgba(243,243,241,.4);color:#fff}
+.tw .cp{border-top-color:rgba(30,30,30,.1)}
+.tw .cp b{color:#0D0D0D}.tw .cp span{color:#4a4a4a}.tw .cp small{color:var(--ion)}
+@media(max-width:1180px){.tw{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tw{grid-template-columns:1fr}}
+.tw .lg img{display:block;flex:none;height:clamp(84px,8vw,136px);width:auto;max-width:100%;object-fit:contain}.tw .lg img.w{height:clamp(44px,4.1vw,70px)}.tw .lg:has(em) img{height:clamp(66px,6.2vw,106px)}
+
+/* founder profile */
+.fp{background:#fff;border-top:1px solid rgba(30,30,30,.1);padding:clamp(48px,8vh,104px) 0}
+.fp.alt{background:var(--paper)}
+.fpg{display:grid;grid-template-columns:minmax(260px,.82fr) 2fr;gap:clamp(28px,4.4vw,88px);align-items:start}
+.fpl{position:sticky;top:calc(var(--nav) + 28px)}
+.fpl figure{margin:0;border-radius:20px;overflow:hidden;background:#e9e7e3;aspect-ratio:4/5}
+.fpl img{display:block;width:100%;height:100%;object-fit:cover}
+.fpl .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fpl .lk a{font:500 12.5px/1 var(--sans);padding:9px 14px;border:1px solid rgba(30,30,30,.2);border-radius:999px;color:#1E1E1E;transition:background .2s,color .2s}
+.fpl .lk a:hover{background:#0D0D0D;color:#fff}
+.fpk{font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.24em;color:var(--maroon);margin:0 0 14px}
+.fp h2{margin:0;font:800 clamp(38px,5vw,96px)/.98 var(--sans);letter-spacing:-.04em;color:#0D0D0D}
+.fp .role{margin:12px 0 0;font:500 clamp(15px,1.25vw,22px)/1.3 var(--sans);color:#4a4a4a}
+.fp .lead{margin:clamp(18px,2.6vh,30px) 0 0;max-width:24em;font:300 clamp(22px,2.3vw,44px)/1.14 var(--sans);letter-spacing:-.025em;color:#1E1E1E}
+.fp .bio{margin:clamp(16px,2.2vh,24px) 0 0;max-width:44em;font:400 clamp(15.5px,1.12vw,19px)/1.6 var(--sans);color:#4a4a4a}
+.fpn{list-style:none;margin:clamp(26px,4vh,46px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(30,30,30,.16);border-bottom:1px solid rgba(30,30,30,.16)}
+.fpn li{padding:clamp(16px,1.6vw,26px) clamp(12px,1.2vw,22px) clamp(16px,1.6vw,24px) 0}
+.fpn li+li{padding-left:clamp(12px,1.4vw,24px);border-left:1px solid rgba(30,30,30,.12)}
+.fpn b{display:block;font:800 clamp(28px,3vw,58px)/1 var(--sans);letter-spacing:-.04em;color:#0D0D0D}
+.fpn b sup{font-size:.42em;font-weight:700;vertical-align:top;margin-left:2px;letter-spacing:0}
+.fpn span{display:block;margin-top:8px;font:400 clamp(12.5px,.92vw,15px)/1.4 var(--sans);color:#4a4a4a}
+.fph{margin:clamp(34px,5.5vh,64px) 0 clamp(14px,2vh,22px);font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.24em;color:#8a8782}
+.fpr{list-style:none;margin:0;padding:0}
+.fpr li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2vw,40px);padding:clamp(14px,1.5vw,22px) 0;border-top:1px solid rgba(30,30,30,.1)}
+.fpr li:last-child{border-bottom:1px solid rgba(30,30,30,.1)}
+.fpr b{display:block;font:700 clamp(16px,1.3vw,22px)/1.2 var(--sans);letter-spacing:-.015em;color:#0D0D0D}
+.fpr small{display:block;margin-top:5px;font:400 clamp(12.5px,.92vw,15px)/1.4 var(--sans);color:#6a6762}
+.fpr p{margin:0;font:400 clamp(14.5px,1.08vw,18px)/1.5 var(--sans);color:#1E1E1E}
+.fpr p em{font-style:normal;color:var(--maroon);font-weight:600}
+.fpp{list-style:none;margin:0;padding:0 0 0 clamp(22px,2vw,34px);position:relative;counter-reset:s}
+.fpp::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1.5px;background:linear-gradient(#b8b8b8,var(--maroon))}
+.fpp li{position:relative;padding:0 0 clamp(14px,1.8vh,22px);font:400 clamp(14.5px,1.08vw,18px)/1.5 var(--sans);color:#4a4a4a}
+.fpp li:last-child{padding-bottom:0}
+.fpp li::before{content:"";position:absolute;left:calc(-1*clamp(22px,2vw,34px));top:.45em;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #8a8782}
+.fpp li:last-child::before{background:var(--maroon);border-color:var(--maroon)}
+.fpp b{color:#0D0D0D;font-weight:700}
+.fps{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(20px,3vw,56px)}
+.fps div{padding:clamp(12px,1.3vw,18px) 0;border-top:1px solid rgba(30,30,30,.1)}
+.fps dt{font:700 clamp(15px,1.15vw,19px)/1.25 var(--sans);color:#0D0D0D;letter-spacing:-.01em}
+.fps dd{margin:4px 0 0;font:400 clamp(13px,.95vw,15.5px)/1.45 var(--sans);color:#6a6762}
+@media(max-width:1000px){.fpg{grid-template-columns:1fr}.fpl{position:static;max-width:420px}.fpn{grid-template-columns:repeat(2,1fr)}.fpn li:nth-child(3){padding-left:0;border-left:0}.fpn li:nth-child(n+3){border-top:1px solid rgba(30,30,30,.12)}.fpr li{grid-template-columns:1fr;gap:8px}.fps{grid-template-columns:1fr}}
+
+/* founder cover + shared profile bits */
+.cv{background:#fff;border-top:1px solid rgba(30,30,30,.1);padding:clamp(44px,7vh,96px) 0}
+.cvg{display:grid;grid-template-columns:minmax(240px,.7fr) 2fr;gap:clamp(28px,4.4vw,88px);align-items:center}
+.cvp{display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#e9e7e3}
+.cvp img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cvp:hover img{transform:scale(1.035)}
+.fpk{font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.24em;color:var(--maroon);margin:0 0 14px}
+.cv h2,.ph h1{margin:0;font:800 clamp(40px,5.6vw,108px)/.96 var(--sans);letter-spacing:-.045em;color:#0D0D0D}
+.role{margin:12px 0 0;font:500 clamp(15px,1.25vw,22px)/1.3 var(--sans);color:#4a4a4a}
+.tags{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font:500 clamp(11.5px,.82vw,13.5px)/1 var(--sans);padding:8px 13px;border-radius:999px;background:var(--paper);border:1px solid rgba(30,30,30,.12);color:#1E1E1E}
+.lead{margin:clamp(18px,2.6vh,30px) 0 0;font:300 clamp(22px,2.3vw,44px)/1.14 var(--sans);letter-spacing:-.025em;color:#1E1E1E}
+.crs{list-style:none;margin:clamp(24px,3.6vh,42px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(30,30,30,.14);border-bottom:1px solid rgba(30,30,30,.14)}
+.crs li{padding:clamp(16px,1.5vw,24px) clamp(10px,1vw,18px)}
+.crs li+li{border-left:1px solid rgba(30,30,30,.1)}
+.crs li:first-child{padding-left:0}
+.crs span{display:flex;align-items:center;height:clamp(40px,3.6vw,60px)}
+.crs img{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.crs b{display:block;margin-top:12px;font:700 clamp(13px,1vw,16.5px)/1.2 var(--sans);color:#0D0D0D;letter-spacing:-.01em}
+.crs small{display:block;margin-top:4px;font:400 clamp(11.5px,.84vw,13.5px)/1.35 var(--sans);color:#6a6762}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(22px,3.4vh,38px);background:#0D0D0D;color:#fff;padding:16px 28px;border-radius:999px;font:600 clamp(14.5px,1.05vw,17px)/1 var(--sans);transition:background .2s}
+.more:hover{background:var(--maroon)}.more i{font-style:normal;transition:transform .25s}.more:hover i{transform:translateX(5px)}
+@media(max-width:1000px){.cvg{grid-template-columns:1fr}.cvp{max-width:380px}.crs{grid-template-columns:repeat(2,1fr)}.crs li{padding-left:0!important;border-left:0!important;border-top:1px solid rgba(30,30,30,.1)}.crs li:nth-child(-n+2){border-top:0}}
+
+.cvg{align-items:stretch}
+.cvp{aspect-ratio:auto;height:100%;min-height:clamp(380px,36vw,620px)}
+.cvm{align-self:center}
+.cv .lead b{font-weight:800;color:#0D0D0D}.cvp img{object-position:50% 22%}
+.crs span{height:clamp(54px,5.1vw,88px);justify-content:flex-start;align-items:center}
+.crs img{height:100%;width:auto;max-width:none}#ark-patil .crs li:nth-child(4) img{height:66%}#ark-patil .crs li:nth-child(5) img{height:80%}
+.cvm{position:relative}.alm{position:absolute;top:0;right:0;display:flex;align-items:center;gap:14px;text-align:right;flex-direction:row-reverse}.alm img{height:clamp(40px,3.6vw,60px);width:auto}.alm span{font:500 clamp(9.5px,.72vw,11.5px)/1.3 var(--mono);letter-spacing:.2em;color:#8a8782}.alm b{display:block;margin-top:5px;font:500 clamp(11.5px,.86vw,13.5px)/1.3 var(--sans);letter-spacing:0;color:#4a4a4a}@media(max-width:1000px){.alm{position:static;flex-direction:row;text-align:left;margin-bottom:22px}}
+.alm{flex-direction:column;align-items:flex-end;gap:10px}@media(max-width:1000px){.alm{flex-direction:column;align-items:flex-start}}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:clamp(22px,3.4vh,38px)}.cta .more{margin-top:0}.ghost{display:inline-flex;align-items:center;padding:15px 24px;border-radius:999px;border:1px solid rgba(30,30,30,.28);font:600 clamp(14.5px,1.05vw,17px)/1 var(--sans);color:#0D0D0D;transition:background .2s,color .2s}.ghost:hover{background:#0D0D0D;color:#fff}
+.crs img.wd{height:44%}
+.cv.alt{background:var(--paper)}.cv.alt .cvp{order:2}.cv.alt .cvg{grid-template-columns:2fr minmax(240px,.7fr)}@media(max-width:1000px){.cv.alt .cvg{grid-template-columns:1fr}.cv.alt .cvp{order:0}}
+
+/* advisors */
+.adv{background:#fff;border-top:1px solid rgba(30,30,30,.1);padding:clamp(48px,8vh,104px) 0}
+.adv>.wrap>header p{margin:0 0 12px;font:800 clamp(13px,1vw,17px)/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#cfccc6}
+.adv>.wrap>header h2{margin:0;font:300 clamp(28px,3.4vw,64px)/1.04 var(--sans);letter-spacing:-.035em;color:#6a6762}
+.adv>.wrap>header h2 b{font-weight:800;color:#0D0D0D}
+.lw{display:block;background:#1E1E1E;-webkit-mask:var(--m) left center/contain no-repeat;mask:var(--m) left center/contain no-repeat}
+.af{margin-top:clamp(28px,4.4vh,52px);background:#0D0D0D;color:#F3F3F1;border-radius:24px;padding:clamp(26px,3vw,56px);display:grid;grid-template-columns:1.05fr 1.4fr;gap:clamp(24px,3.6vw,72px);position:relative;overflow:hidden}
+.af::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 0% 0%,rgba(110,15,18,.6),rgba(110,15,18,0) 70%);pointer-events:none}
+.af>*{position:relative}
+.af .k{margin:0 0 14px;font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.24em;color:#e7b9b3}
+.af h3{margin:0;font:800 clamp(34px,4.2vw,80px)/.98 var(--sans);letter-spacing:-.04em;color:#fff}
+.af .cr{margin:14px 0 0;font:500 clamp(14px,1.1vw,19px)/1.35 var(--sans);color:#d9d6d1}
+.af .q{margin:clamp(18px,2.6vh,30px) 0 0;font:300 clamp(20px,1.9vw,36px)/1.16 var(--sans);letter-spacing:-.025em;color:#fff}
+.af .q b{font-weight:800}
+.af .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,2.6vh,28px)}
+.af .lk a{font:500 12.5px/1 var(--sans);padding:9px 14px;border:1px solid rgba(243,243,241,.3);border-radius:999px;color:#fff;transition:background .2s,color .2s}
+.af .lk a:hover{background:#fff;color:#0D0D0D}
+.afl{list-style:none;margin:0;padding:0;align-self:center}
+.afl li{display:grid;grid-template-columns:clamp(64px,6vw,100px) 1fr;gap:clamp(16px,1.8vw,30px);align-items:center;padding:clamp(14px,1.5vw,22px) 0;border-top:1px solid rgba(243,243,241,.14)}
+.afl li:last-child{border-bottom:1px solid rgba(243,243,241,.14)}
+.afl .lw{height:clamp(52px,4.8vw,78px);background:#F3F3F1;-webkit-mask-position:center;mask-position:center}
+.afl b{display:block;font:700 clamp(15.5px,1.25vw,21px)/1.2 var(--sans);color:#fff;letter-spacing:-.01em}
+.afl span{display:block;margin-top:4px;font:400 clamp(13px,.98vw,16px)/1.45 var(--sans);color:#b9b6b1}
+.ag{list-style:none;margin:clamp(14px,1.6vw,26px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,1.6vw,26px)}
+.ag li{background:var(--paper);border:1px solid rgba(30,30,30,.12);border-radius:20px;padding:clamp(22px,2.2vw,40px);display:flex;flex-direction:column}
+.ag .lr{display:flex;align-items:center;gap:clamp(14px,1.4vw,24px);height:clamp(48px,4.4vw,72px);margin-bottom:clamp(16px,2vh,24px)}
+.ag .lr .lw{height:100%;aspect-ratio:1}
+.ag .lr img{height:100%;width:auto}
+.ag .lr .tx{font:800 clamp(15px,1.2vw,20px)/1.1 var(--sans);letter-spacing:-.01em;color:#4E2A84}
+.ag .k{margin:0 0 10px;font:500 clamp(10.5px,.8vw,12.5px)/1 var(--mono);letter-spacing:.22em;color:var(--maroon)}
+.ag h3{margin:0;font:800 clamp(24px,2.3vw,42px)/1.02 var(--sans);letter-spacing:-.035em;color:#0D0D0D}
+.ag .cr{margin:10px 0 0;font:500 clamp(14px,1.05vw,17.5px)/1.4 var(--sans);color:#1E1E1E}
+.ag ul{list-style:none;margin:clamp(14px,1.8vh,20px) 0 0;padding:0}
+.ag ul li{display:block;background:none;border:0;border-top:1px solid rgba(30,30,30,.1);border-radius:0;padding:10px 0;font:400 clamp(13.5px,1vw,16px)/1.45 var(--sans);color:#4a4a4a}
+.ag a.pf{margin-top:auto;padding-top:16px;align-self:flex-start;font:600 clamp(13px,.95vw,15px)/1 var(--sans);color:#0D0D0D;border-bottom:1px solid rgba(30,30,30,.4);padding-bottom:4px}
+.ag a.pf:hover{color:var(--maroon);border-color:var(--maroon)}
+@media(max-width:1000px){.af{grid-template-columns:1fr}.ag{grid-template-columns:1fr}}
+.afh{display:grid;grid-template-columns:clamp(110px,11vw,190px) 1fr;gap:clamp(18px,2.2vw,40px);align-items:start}.afp{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;background:#fff}.af{grid-template-columns:1.25fr 1.2fr}.af h3{font-size:clamp(30px,3.5vw,66px)}.ag{grid-template-columns:repeat(3,1fr)}@media(max-width:1000px){.ag{grid-template-columns:1fr}.afh{grid-template-columns:96px 1fr}.af{grid-template-columns:1fr}}
+.ag .lr{height:clamp(84px,7.6vw,128px)}.ag .lr .pp{height:100%;width:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;margin-right:auto;background:#fff}.ag .lr .lw{height:52%}.ag .lr img:not(.pp){height:34%!important}
+.ag{grid-template-columns:repeat(2,1fr)}@media(max-width:1000px){.ag{grid-template-columns:1fr}}
+.advh{background:#0D0D0D;color:#F3F3F1;padding:clamp(40px,7vh,88px) 0}.advh p{margin:0 0 12px;font:800 clamp(13px,1vw,17px)/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#4a4a4a}.advh h2{margin:0;font:300 clamp(28px,3.4vw,64px)/1.04 var(--sans);letter-spacing:-.035em;color:#a9a6a0}.advh h2 b{font-weight:800;color:#fff}
+.crs .lw{height:100%;aspect-ratio:1.25;background:#1E1E1E}.crs .tx{font:800 clamp(14px,1.15vw,19px)/1.1 var(--sans);font-style:normal;letter-spacing:-.01em;color:#1E1E1E;padding:8px 12px;border:1px solid rgba(30,30,30,.22);border-radius:12px}
+#sudhir-shetkar .crs img,#puneet-tandon .crs img,#avinash-raja .crs img{height:100%}#puneet-tandon .crs li:nth-child(2) img,#avinash-raja .crs li:nth-child(3) img{height:46%}#puneet-tandon .crs li:nth-child(3) img,#avinash-raja .crs li:nth-child(4) img{height:82%}
+div.cvp{cursor:default}
+.hon{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.hon li{font:500 clamp(9.5px,.72vw,11.5px)/1.3 var(--mono);letter-spacing:.14em;color:#0D0D0D;border:1px solid rgba(30,30,30,.5);padding:7px 10px}
+.pnum{list-style:none;margin:clamp(18px,2.6vh,28px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:clamp(18px,2.6vw,48px)}.pnum b{display:block;font:800 clamp(26px,2.7vw,50px)/1 var(--sans);letter-spacing:-.04em;color:#0D0D0D}.pnum span{display:block;margin-top:6px;font:400 clamp(12px,.9vw,14.5px)/1.3 var(--sans);color:#6a6762}
+#puneet-tandon .crs{margin-top:clamp(18px,2.6vh,28px)}#puneet-tandon .crs li:nth-child(2) img,#puneet-tandon .crs li:nth-child(3) img{height:46%}
+#avinash-raja .crs img{height:100%}
+#puneet-tandon .crs img{height:auto!important;width:auto;max-height:100%;max-width:100%}#puneet-tandon .crs .lw{height:100%!important}
+.crs span{height:clamp(46px,4.2vw,70px)!important;align-items:center!important}.crs img{height:auto!important;width:auto!important;max-height:100%!important;max-width:100%!important}.crs .lw{height:100%!important}
+.cta .ghost{padding:12px 18px;font-size:clamp(13px,.95vw,15px)}.cta{gap:8px}
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="/" aria-label="VION home">
+        <svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103" fill="#0D0D0D"/></svg>
+        <span aria-hidden="true">ION</span>
+      </a>
+      <div class="links">
+        <a href="/">Home</a><a href="/science">Science</a><a href="technology.html">Technology</a><a class="cur" href="#top" aria-current="page">Team</a><a class="mtalk" href="/#contact">Talk to us</a>
+      </div>
+      <a class="talk" href="/#contact">Talk to us</a>
+      <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="tm" aria-labelledby="tmh">
+  <div class="wrap">
+    <p class="tengr">The team</p>
+    <h1 id="tmh"><b>Built by IIITians.</b> Reviewed at IISc, AIIMS and IIT&nbsp;Delhi.</h1>
+    <p class="lede">Engineers and designers from IIITDM Jabalpur, building the band that reads your body every day, learns your own normal and tells your doctor when it changes. Each institution below has developed, reviewed or recognised the work.</p>
+    <ul class="tw">
+      <li style="--i:0" tabindex="0"><span class="pl" aria-hidden="true">+</span><div class="lg"><img class="w" src="CIIITDM" alt="IIITDM Jabalpur"></div><div class="cp"><b>IIITDM Jabalpur</b><span>Where VION began. Developed under the guidance of its professors, and officially commended by the Director in an institute-wide letter.</span><small>DEVELOPED AT · DIRECTOR’S COMMENDATION</small></div>
+        <div class="ab"><small>ABOUT THE INSTITUTE</small><h3>IIITDM Jabalpur</h3><p>An Institute of National Importance, established by the Government of India in 2005 and developed with Japan under an agreement between the two Prime Ministers. India’s first national institute for design and manufacturing.</p><a href="https://www.iiitdmj.ac.in/" target="_blank" rel="noopener">Visit the institute &#8599;</a></div></li>
+      <li style="--i:1" tabindex="0"><span class="pl" aria-hidden="true">+</span><div class="lg"><img src="CIISC" alt="Indian Institute of Science"></div><div class="cp"><b>IISc Bengaluru</b><span>Fabrication reviewed and cleared by scientists at CeNSE. All India Rank 2, ISSS National Innovation Awards, conferred by Padma Vibhushan Dr V. K. Aatre.</span><small>FABRICATION CLEARED · ALL INDIA RANK 2</small></div>
+        <div class="ab"><small>ABOUT THE INSTITUTE</small><h3>Indian Institute of Science</h3><p>Founded in 1909 by Jamsetji Tata, the Maharaja of Mysore and the Government of India. Ranked first among India’s universities and research institutions by the Ministry of Education.</p><a href="https://www.iisc.ac.in/" target="_blank" rel="noopener">Visit the institute &#8599;</a></div></li>
+      <li style="--i:2" tabindex="0"><span class="pl" aria-hidden="true">+</span><div class="lg"><img src="CAIIMS" alt="AIIMS New Delhi"></div><div class="cp"><b>School of International Biodesign</b><span>Commended by a ten-member panel of senior AIIMS doctors and IIT Delhi professors, who set clinical testing as the next step.</span><small>COMMENDED · TEN-MEMBER PANEL</small></div>
+        <div class="ab"><small>ABOUT THE PROGRAMME</small><h3>AIIMS New Delhi × IIT Delhi</h3><p>India’s flagship medical-technology innovation programme, run by AIIMS and IIT Delhi for the Government of India’s Department of Biotechnology. Founded in 2007 as Stanford-India Biodesign; Stanford University remains one of its international collaborators.</p><a href="https://indiascienceandtechnology.gov.in/nurturing-minds/scholarships/post-graduation/ifellowship-school-international-biodesign-sib" target="_blank" rel="noopener">About the programme &#8599;</a></div></li>
+      <li style="--i:3" tabindex="0"><span class="pl" aria-hidden="true">+</span><div class="lg"><img src="CIITD" alt="IIT Delhi"></div><div class="cp"><b>IHFC, IIT Delhi</b><span>The expert panel of IIT Delhi’s technology innovation hub evaluated VION and backed the work with an offer of incubation.</span><small>INCUBATION AWARDED</small></div>
+        <div class="ab"><small>ABOUT THE HUB</small><h3>IHFC · IIT Delhi</h3><p>The I-Hub Foundation for Cobotics, IIT Delhi’s Technology Innovation Hub, set up under the Government of India’s National Mission on Interdisciplinary Cyber-Physical Systems.</p><a href="https://www.ihfc.co.in" target="_blank" rel="noopener">Visit IHFC &#8599;</a></div></li>
+      <li style="--i:4" tabindex="0"><span class="pl" aria-hidden="true">+</span><div class="lg"><img class="w" src="TDPIITC" alt="DPIIT, Startup India"></div><div class="cp"><b>DPIIT, Government of India</b><span>Certified by the Government of India, under Startup India, as an innovation-led startup in medical technology.</span><small>GOVERNMENT RECOGNISED</small></div>
+        <div class="ab"><small>ABOUT THE DEPARTMENT</small><h3>DPIIT · Startup India</h3><p>The Department for Promotion of Industry and Internal Trade, under the Ministry of Commerce and Industry. Startup India is its national programme for recognising innovation-led companies.</p><a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener">Visit Startup India &#8599;</a></div></li>
+    </ul>
+  </div>
+</section>
+<section class="cv" id="ark-patil" aria-labelledby="arkh">
+  <div class="wrap"><div class="cvg">
+    <a class="cvp" href="ark-patil.html" aria-label="Open Ark Patil's profile"><img src="ARKPHOTO" alt="Ark Patil, Founder and Chief Executive Officer of VION" width="800" height="1000"></a>
+    <div class="cvm">
+      <div class="alm"><img src="CIIITDM" alt="IIITDM Jabalpur"><span>ALMA MATER</span></div>
+      <p class="fpk">FOUNDER</p>
+      <h2 id="arkh">Ark Patil</h2>
+      <p class="role">Founder &amp; Chief Executive Officer</p>
+      
+      <p class="lead"><b>Inventor of the VION band.</b> He built its science, its hardware and the data a doctor reads.</p>
+      <ul class="crs">
+        <li><span><img src="FLIISC" alt="Indian Institute of Science"></span><b>All India Rank 2</b><small>ISSS National Innovation Awards, IISc Bengaluru</small></li>
+        <li><span><img src="FLAIIMS" alt="AIIMS New Delhi"></span><b>Shortlisted and interviewed</b><small>School of International Biodesign, AIIMS New Delhi</small></li>
+        <li><span><img src="FLIITD" alt="IIT Delhi"></span><b>Incubation offered</b><small>IHFC, IIT Delhi’s innovation hub</small></li>
+        <li><span><img src="CTIE" alt="TiE Global"></span><b>Honorary Charter Member</b><small>TiE Global, by invitation</small></li>
+        <li><span><img src="CIPI" alt="Intellectual Property India"></span><b>5 patent applications</b><small>Four published</small></li>
+      </ul>
+      <div class="cta"><a class="more" href="ark-patil.html">More about Ark <i>→</i></a><a class="ghost" href="https://www.linkedin.com/in/arkpatil/" target="_blank" rel="noopener">LinkedIn &#8599;</a><a class="ghost" href="mailto:ark@vion-global.com">ark@vion-global.com</a></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="cv alt" id="suyash-pingale" aria-labelledby="suyh">
+  <div class="wrap"><div class="cvg">
+    <a class="cvp" href="suyash-pingale.html" aria-label="Open Suyash Pingale's profile"><img src="SUYPHOTO" alt="Suyash Pingale, Co-founder and Chief Operating Officer of VION" width="800" height="1000"></a>
+    <div class="cvm">
+      <div class="alm"><img src="CIIITDM" alt="IIITDM Jabalpur"><span>ALMA MATER</span></div>
+      <p class="fpk">CO-FOUNDER</p>
+      <h2 id="suyh">Suyash Pingale</h2>
+      <p class="role">Co-founder &amp; Chief Operating Officer</p>
+      <p class="lead"><b>He built the company around the invention.</b> VION’s advisors, its first investor and its partners all came through him.</p>
+      <ul class="crs">
+        <li><span><img class="wd" src="CRAZOR" alt="Razorpay"></span><b>One of five, nationally</b><small>The Next Big Thing by Razorpay, as founder of Waldo</small></li>
+        <li><span><img class="wd" src="CASU" alt="Arizona State University"></span><b>Brand and launch of PIERA</b><small>Delivered at Arizona State University, through Devalok</small></li>
+        <li><span><img src="CKUMBH" alt="Nashik Kumbh Mela"></span><b>Co-lead, civic design</b><small>Nashik Simhastha Kumbh 2027, with Devalok Studio</small></li>
+        <li><span><img src="FLIITD" alt="IIT Delhi"></span><b>Incubation offered</b><small>To VION, by IHFC, IIT Delhi’s innovation hub</small></li>
+        <li><span><img class="wd" src="CWBDS" alt="World Brand Design Society"></span><b>Work published</b><small>World Brand Design Society</small></li>
+      </ul>
+      <div class="cta"><a class="more" href="suyash-pingale.html">More about Suyash <i>→</i></a><a class="ghost" href="mailto:suyash@vion-global.com">suyash@vion-global.com</a></div>
+    </div>
+  </div></div>
+</section>
+<section class="advh" id="advisors"><div class="wrap"><p>Advisors</p><h2>Guided by doctors and professors <b>who have built their fields.</b></h2></div></section>
+<section class="cv" id="sudhir-shetkar">
+  <div class="wrap"><div class="cvg">
+    <div class="cvp"><img src="PHSHETKARL" alt="Dr Sudhir Shetkar" width="800" height="1000"></div>
+    <div class="cvm">
+      <p class="fpk">CLINICAL ADVISOR</p>
+      <h2>Dr Sudhir Shetkar</h2>
+      <p class="role">Senior Consultant Interventional Cardiologist</p>
+      <p class="lead"><b>He set VION’s clinical course.</b> Monitor first, identify later.</p>
+      <ul class="crs" style="grid-template-columns:repeat(5,1fr)"><li><span><img src="FLAIIMS" alt="AIIMS New Delhi"></span><b>DM Cardiology</b><small>AIIMS New Delhi, then post-doctoral fellow</small></li><li><span><img src="CAPOLLO" alt="Apollo Hospitals"></span><b>Founder consultant cardiologist</b><small>Apollo Hospitals, Nashik, where he helped establish the department</small></li><li><span><img src="CMEDICOVER" alt="Medicover Hospitals"></span><b>Senior Consultant</b><small>Interventional cardiology, Medicover Hospitals</small></li><li><span><img src="CESC" alt="European Society of Cardiology"></span><b>Fellow, FESC</b><small>European Society of Cardiology</small></li><li><span><img src="CSCAI" alt="SCAI"></span><b>Fellow, FSCAI</b><small>Society for Cardiovascular Angiography and Interventions</small></li></ul>
+      <div class="cta"><a class="ghost" href="https://esc365.escardio.org/person/262806" target="_blank" rel="noopener">European Society of Cardiology &#8599;</a><a class="ghost" href="https://www.medicoverhospitals.in/doctors/dr-sudhir-suryakant-shetkar" target="_blank" rel="noopener">Medicover profile &#8599;</a><a class="ghost" href="https://www.apollo247.com/doctors/dr-sudhir-s-shetkar-8e62c9c1-6741-4777-9d7a-815934a16070" target="_blank" rel="noopener">Apollo profile &#8599;</a><a class="ghost" href="https://www.practo.com/Nashik/Doctor/dr-sudhir-shetkar-cardiologist" target="_blank" rel="noopener">Practo &#8599;</a></div>
+    </div>
+  </div></div>
+</section>
+<section class="cv alt" id="avinash-raja">
+  <div class="wrap"><div class="cvg">
+    <div class="cvp"><img src="PHRAJAL" alt="Dr Avinash Ravi Raja" width="800" height="1000"></div>
+    <div class="cvm">
+      <p class="fpk">CO-INVESTIGATOR</p>
+      <h2>Dr Avinash Ravi Raja</h2>
+      <p class="role">Assistant Professor, Mechanical Engineering, IIITDM Jabalpur</p>
+      <p class="lead"><b>Co-inventor of the VION band.</b> He mentored the work to its All India Rank 2.</p>
+      <ul class="crs" style="grid-template-columns:repeat(5,1fr)"><li><span><img src="FLIITBHU" alt="IIT (BHU) Varanasi"></span><b>PhD</b><small>IIT (BHU) Varanasi</small></li><li><span><img src="FLSHANDONG" alt="Shandong University"></span><b>Postdoctoral fellow</b><small>Shandong University, Jinan, China</small></li><li><span><img src="CIIITDM" alt="IIITDM Jabalpur"></span><b>Assistant Professor</b><small>Joint In-Charge, Advanced Manufacturing Lab</small></li><li><span><img src="CIPI" alt="Intellectual Property India"></span><b>20 patent applications</b><small>Published; eight as first inventor</small></li><li><span><img src="FLIISC" alt="Indian Institute of Science"></span><b>Mentor, All India Rank 2</b><small>ISSS National Innovation Awards</small></li></ul>
+      <div class="cta"><a class="ghost" href="http://faculty.iiitdmj.ac.in/faculty/avinash.raviraja" target="_blank" rel="noopener">Faculty profile &#8599;</a><a class="ghost" href="https://scholar.google.com/citations?user=bpWNojsAAAAJ" target="_blank" rel="noopener">Google Scholar &#8599;</a><a class="ghost" href="https://in.linkedin.com/in/dr-avinash-ravi-raja-235a9222" target="_blank" rel="noopener">LinkedIn &#8599;</a></div>
+    </div>
+  </div></div>
+</section>
+<section class="cv" id="puneet-tandon">
+  <div class="wrap"><div class="cvg">
+    <div class="cvp"><img src="PHTANDONL" alt="Prof. Puneet Tandon" width="800" height="1000"></div>
+    <div class="cvm">
+      <p class="fpk">INSTITUTIONAL ADVISOR</p>
+      <ul class="hon"><li>HONORARY PROFESSOR · NOSOV MAGNITOGORSK STATE TECHNICAL UNIVERSITY, RUSSIA</li><li>TOPIC CHAIR · ASME CONGRESS, USA</li><li>DUO-INDIA PROFESSOR FELLOW · UNIVERSITY OF PADOVA, ITALY</li></ul>
+      <h2>Prof. Puneet Tandon</h2>
+      <p class="role">Professor of Mechanical Engineering &amp; Design, IIITDM Jabalpur · Former Dean of Research</p>
+      <p class="lead"><b>He designed the programmes VION’s founders graduated from,</b> and has guided the work since its first sketch.</p>
+      <ul class="pnum"><li><b>46+</b><span>patents and designs</span></li><li><b>365+</b><span>publications</span></li><li><b>18</b><span>PhDs guided</span></li><li><b>1988</b><span>teaching engineering since</span></li></ul>
+      <ul class="crs" style="grid-template-columns:repeat(5,1fr)">
+        <li><span><img src="FLIITK" alt="IIT Kanpur"></span><b>PhD and M.Tech.</b><small>IIT Kanpur, where he was also a Research Engineer</small></li>
+        <li><span><img src="CIIITDM" alt="IIITDM Jabalpur"></span><b>Professor since 2009</b><small>IIITDM Jabalpur. Its first Dean of Research, and Principal Investigator of a ₹2.47 crore IMPRINT national-mission project</small></li>
+        <li><span><img src="FLMOE" alt="Ministry of Education, Government of India"></span><b>Vice-President and Convener</b><small>Institution’s Innovation Council, Ministry of Education. Former President, MHRD Innovation Cell</small></li>
+        <li><span><img src="FLTOKYO" alt="The University of Tokyo"></span><b>Principal Implementer, India</b><small>Japan–India joint research with the University of Tokyo, funded by the Japan Science and Technology Agency, on personalised, multimodal stress measurement</small></li>
+        <li><span><img src="FLMANIT" alt="MANIT Bhopal"></span><b>Board of Governors</b><small>MANIT Bhopal and IIITDM Jabalpur</small></li>
+      </ul>
+      <div class="cta"><a class="ghost" href="http://faculty.iiitdmj.ac.in/faculty/ptandon" target="_blank" rel="noopener">Faculty profile &#8599;</a><a class="ghost" href="https://www.linkedin.com/in/puneettandon01/" target="_blank" rel="noopener">LinkedIn &#8599;</a><a class="ghost" href="https://www.iiitdmj.ac.in/delogic.iiitdmj.ac.in/index.html" target="_blank" rel="noopener">deLOGIC Lab &#8599;</a><a class="ghost" href="https://scholar.google.com/citations?user=bDELRhMAAAAJ" target="_blank" rel="noopener">Google Scholar &#8599;</a><a class="ghost" href="https://www.scopus.com/authid/detail.uri?authorId=16643702300" target="_blank" rel="noopener">Scopus &#8599;</a><a class="ghost" href="https://www.iiitdmj.ac.in/delogic.iiitdmj.ac.in/publications.html" target="_blank" rel="noopener">Publications &#8599;</a><a class="ghost" href="https://orcid.org/0000-0001-7146-023X" target="_blank" rel="noopener">ORCID &#8599;</a></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="handb"><div class="wrap"><p class="hand"><span>The people are in place.</span> <a href="index.html#contact">See how <em>VION</em> scales <i>→</i></a><small>BUSINESS PAGE · COMING NEXT</small></p></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/" aria-label="VION home"><svg viewBox="149 171 987 932" aria-hidden="true"><polygon points="149,171 436,171 637,768 846,171 1136,171 764,1103 503,1103"/></svg><span>ION</span></a>
+        <p class="fline">Building India&rsquo;s <b>missing health layer.</b></p>
+      </div>
+      <div>
+        <h4>EXPLORE</h4>
+        <ul><li><a href="/">Home</a></li><li><a href="#top">The science</a></li><li><a href="/#problem">The problem</a></li><li><a href="/#answer">The answer</a></li><li><a href="/#behind">Behind VION</a></li><li><a href="/#contact">Talk to us</a></li></ul>
+      </div>
+      <div>
+        <h4>IN THE PRESS</h4>
+        <ul class="one"><li><a href="https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/" target="_blank" rel="noopener">ETV Bharat &#8599;</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener">Rajasthan Patrika &#8599;</a></li><li><a href="https://www.youtube.com/watch?v=RvF5IHInav4" target="_blank" rel="noopener">Watch the demo &#8599;</a></li></ul>
+      </div>
+      <div>
+        <h4>COMPANY</h4>
+        <address><b>VION Health Technologies Private Limited</b><br>Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7,<br>Deccan Gymkhana, Pune 411004, Maharashtra, India<br>CIN U26511PN2026PTC254313<br><a href="mailto:contact@vion-global.com">contact@vion-global.com</a><br><a href="tel:+919665437830">+91 96654 37830</a> · <a href="tel:+918669338496">+91 86693 38496</a></address>
+      </div>
+    </div>
+    <div class="fend"><span>&copy; 2026 VION Health Technologies Private Limited · DPIIT-recognised startup · Made in India</span><span>VION does not diagnose. Clinical decisions rest with the treating doctor.</span></div>
+  </div>
+</footer>
+<script>{const nv=document.querySelector('nav'),mb=nv.querySelector('.menu');const set=o=>{nv.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};mb.addEventListener('click',()=>set(!nv.classList.contains('open')))}document.querySelectorAll('.tw li').forEach(l=>l.addEventListener('click',e=>{if(e.target.closest('a'))return;const o=l.classList.contains('on');document.querySelectorAll('.tw li.on').forEach(x=>x.classList.remove('on'));if(!o&&matchMedia('(hover:none)').matches)l.classList.add('on')}));</script>
+</body></html>

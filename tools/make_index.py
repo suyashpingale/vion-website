@@ -3,6 +3,9 @@ Run from the repo root:  python3 tools/make_index.py"""
 import re, json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 s = (root / 'preview' / 'v6.src.html').read_text()
+import importlib.util
+_spec = importlib.util.spec_from_file_location('vsite', root / 'tools' / 'site.py'); S = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(S)
+s = S.links(s, 'home')
 
 URL = 'https://www.vion-global.com/'
 TITLE = 'VION | Building India\u2019s Missing Health Layer'
@@ -19,8 +22,8 @@ org = {
   "logo": URL + "icon-512.png", "image": URL + "og.png", "description": DESC,
   "slogan": "Building India’s missing health layer.",
   "foundingDate": "2026-04-08",
-  "founders": [{"@type": "Person", "name": "Ark Patil", "jobTitle": "Founder & CEO"},
-               {"@type": "Person", "name": "Suyash Pingale", "jobTitle": "Co-founder & COO"}],
+  "founders": [{"@type": "Person", "name": "Ark Patil", "jobTitle": "Founder & CEO", "url": URL + "team/ark-patil", "sameAs": ["https://www.linkedin.com/in/arkpatil/"]},
+               {"@type": "Person", "name": "Suyash Pingale", "jobTitle": "Co-founder & COO", "url": URL + "team/suyash-pingale"}],
   "email": "contact@vion-global.com", "telephone": "+91-96654-37830",
   "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": "U26511PN2026PTC254313"},
   "address": {"@type": "PostalAddress", "streetAddress": "Fl. No. 202, 2nd Floor, Arc Maestro, Sr. No. 1202/7, Deccan Gymkhana",

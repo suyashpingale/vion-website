@@ -3,6 +3,12 @@ Run from the repo root:  python3 tools/make_science.py"""
 import re, json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 s = (root / 'preview' / 'science.src.html').read_text()
+import importlib.util
+_spec = importlib.util.spec_from_file_location('vsite', root / 'tools' / 'site.py'); S = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(S)
+s = S.links(s, 'science')
+_h = '<a href="/#answer">See how <em>VION</em> answers each one <i>→</i></a><small>TECHNOLOGY PAGE · COMING NEXT</small>'
+assert s.count(_h) == 1
+s = s.replace(_h, '<a href="/technology">See how <em>VION</em> answers each one <i>→</i></a>')
 
 SITE = 'https://www.vion-global.com/'
 URL = SITE + 'science'
