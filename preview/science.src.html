@@ -167,6 +167,9 @@ input[type=range].rg{-webkit-appearance:none;appearance:none;width:100%;height:2
 #q1 .ev li small{font-size:11.5px;margin-top:2px}
 #q1 .qg{align-items:start}
 #q1 .fig{position:sticky;top:112px}
+.ev li .rg{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ion);margin-bottom:5px}
+.ev li .rg em{font-style:normal;color:var(--maroon);margin-right:10px}
+.ev li.rb .rg{color:var(--maroon)}
 .ev li a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(92,107,115,.5)}
 .ev li a:hover{color:var(--maroon);border-color:var(--maroon)}
 .ev[open] ul{animation:rise .4s both}
@@ -529,14 +532,15 @@ input[type=range].rg{-webkit-appearance:none;appearance:none;width:100%;height:2
         <p class="fnote">Illustration. The readings are not measurements.</p>
       </div>
     </div>
-    <details class="ev"><summary>Show the evidence</summary><ul>
-        <li><b>How you sweat: the trigger, the speed, the place.</b> Exercise, heat and rest make different sweat; so do different parts of the body. The gland also takes salt back as sweat travels out, so fast and slow sweat read differently.<small><a href="https://doi.org/10.1063/1.4921039" target="_blank" rel="noopener">Sonner et al. · Biomicrofluidics, 2015 ↗</a></small></li>
-        <li><b>How it’s collected: tiny amounts.</b> At rest there is very little sweat, and what there is evaporates, which changes its concentration.<small><a href="https://doi.org/10.1021/acsnano.4c10344" target="_blank" rel="noopener">Childs et al. · ACS Nano, 2024 ↗</a></small></li>
-        <li><b>How it’s collected: skin that isn’t clean.</b> Old sweat and residue on the skin surface mix into the new sample.<small><a href="https://doi.org/10.1063/1.4921039" target="_blank" rel="noopener">Sonner et al. · Biomicrofluidics, 2015 ↗</a></small></li>
-        <li><b>How it’s read: not everything follows blood.</b> For glucose, cortisol and inflammation markers, the research is too limited to treat sweat as a stand-in for blood.<small><a href="https://doi.org/10.1007/s00421-020-04323-7" target="_blank" rel="noopener">Baker and Wolfe · European Journal of Applied Physiology, 2020 ↗</a></small></li>
-        <li><b>How it’s read: sensors drift.</b> Calibration shifts with temperature, acidity, ageing and build-up on the sensor, and there is no agreed way to validate.<small><a href="https://doi.org/10.3390/bios16060336" target="_blank" rel="noopener">Mondal et al. · Biosensors, 2026 ↗</a></small></li>
-        <li><b>Exercise sweat swings from day to day</b> in the same person and does not follow blood; stimulated resting sweat is steadier.<small><a href="https://doi.org/10.1038/s41598-017-12211-y" target="_blank" rel="noopener">Fuster et al. · Scientific Reports, 2017 ↗</a></small></li>
-        <li><b>The gap underneath all of it: four people, three days.</b> That is the published record of how much one person’s sweat normally varies from day to day. Without it, no reading can say whether you have changed.<small><a href="https://doi.org/10.1038/s41598-017-12211-y" target="_blank" rel="noopener">Fuster et al. · Scientific Reports, 2017 ↗</a></small></li>
+    <details class="ev"><summary>See the seven reasons</summary><ul>
+        <li><span class="rg"><em>01</em>How you sweat</span><b>The trigger changes it.</b> Exercise, heat and rest each make different sweat. Exercise sweat swings from day to day in the same person and does not follow blood; stimulated resting sweat is steadier.<small><a href="https://doi.org/10.1038/s41598-017-12211-y" target="_blank" rel="noopener">Fuster et al. · Scientific Reports, 2017 ↗</a></small></li>
+        <li><span class="rg"><em>02</em>How you sweat</span><b>The speed changes it.</b> The gland takes salt back as sweat travels out, so fast and slow sweat read differently.<small><a href="https://doi.org/10.1063/1.4921039" target="_blank" rel="noopener">Sonner et al. · Biomicrofluidics, 2015 ↗</a></small></li>
+        <li><span class="rg"><em>03</em>How you sweat</span><b>The place changes it.</b> Different parts of the body make different sweat.<small><a href="https://doi.org/10.1063/1.4921039" target="_blank" rel="noopener">Sonner et al. · Biomicrofluidics, 2015 ↗</a></small></li>
+        <li><span class="rg"><em>04</em>How it’s collected</span><b>There is barely any, and it dries.</b> At rest there is very little sweat, and what there is evaporates, which changes its concentration.<small><a href="https://doi.org/10.1021/acsnano.4c10344" target="_blank" rel="noopener">Childs et al. · ACS Nano, 2024 ↗</a></small></li>
+        <li><span class="rg"><em>05</em>How it’s collected</span><b>The skin isn’t clean.</b> Old sweat and residue on the skin surface mix into the new sample.<small><a href="https://doi.org/10.1063/1.4921039" target="_blank" rel="noopener">Sonner et al. · Biomicrofluidics, 2015 ↗</a></small></li>
+        <li><span class="rg"><em>06</em>How it’s read</span><b>Not everything follows blood.</b> For glucose, cortisol and inflammation markers, the research is too limited to treat sweat as a stand-in for blood.<small><a href="https://doi.org/10.1007/s00421-020-04323-7" target="_blank" rel="noopener">Baker and Wolfe · European Journal of Applied Physiology, 2020 ↗</a></small></li>
+        <li><span class="rg"><em>07</em>How it’s read</span><b>The sensor drifts.</b> Calibration shifts with temperature, acidity, ageing and build-up on the sensor, and there is no agreed way to validate.<small><a href="https://doi.org/10.3390/bios16060336" target="_blank" rel="noopener">Mondal et al. · Biosensors, 2026 ↗</a></small></li>
+        <li class="rb"><span class="rg">And beneath all seven</span><b>Nobody knows your normal.</b> Four people, three days. That is the published record of how much one person’s sweat normally varies from day to day. Without it, no reading can say whether you have changed.<small><a href="https://doi.org/10.1038/s41598-017-12211-y" target="_blank" rel="noopener">Fuster et al. · Scientific Reports, 2017 ↗</a></small></li>
       </ul></details>
   </div>
 </section>
