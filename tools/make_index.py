@@ -9,7 +9,7 @@ s = S.links(s, 'home')
 
 URL = 'https://www.vion-global.com/'
 TITLE = 'VION | Building India\u2019s Missing Health Layer'
-DESC = ('India tests its health once a year. VION is building the layer that reads it every day, needle-free, '
+DESC = ('India tests its health once a year. VION is building the layer that reads it every day, learns your own normal, '
         'and tells your doctor when something changes.')
 
 s = s.replace('BAND_SRC', '/assets/band.webp').replace('HARVARD_SRC', '/assets/harvard.webp').replace('ICMR_SRC', '/assets/icmr.webp')
