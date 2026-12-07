@@ -5,9 +5,9 @@ import re, json
 SITE = 'https://www.vion-global.com/'
 ORG = {"@type": "Organization", "name": "VION", "legalName": "VION Health Technologies Private Limited",
        "url": SITE, "logo": SITE + "icon-512.png"}
-PAGES = [('home', '/', 'Home'), ('science', '/science', 'Science'), ('technology', '/technology', 'Technology'), ('team', '/team', 'Team')]
+PAGES = [('home', '/', 'Home'), ('science', '/science', 'Science'), ('technology', '/technology', 'Technology'), ('team', '/team', 'Team'), ('business', '/business', 'Business'), ('recognition', '/recognition', 'Recognition')]
 EXPLORE = [('/', 'Home'), ('/science', 'The science'), ('/technology', 'The technology'), ('/team', 'The team'),
-           ('/team/ark-patil', 'Ark Patil'), ('/team/suyash-pingale', 'Suyash Pingale'), ('/#behind', 'Behind VION'), ('/#contact', 'Talk to us')]
+           ('/team/ark-patil', 'Ark Patil'), ('/team/suyash-pingale', 'Suyash Pingale'), ('/business', 'The business'), ('/recognition', 'Recognition'), ('/#behind', 'Behind VION'), ('/#contact', 'Talk to us')]
 
 def nav(cur, here=True):
     out = []
@@ -26,6 +26,7 @@ def explore():
 
 def links(s, cur, here=True):
     """Rewrite preview-style links to production routes, and install the shared nav and footer list."""
+    s = re.sub(r'href="(science|technology|team|business|recognition)\.html(#[^"]*)?"', lambda m: f'href="/{m.group(1)}{m.group(2) or ""}"', s)
     for a, b in [('href="index.html#', 'href="/#'), ('href="index.html"', 'href="/"'), ('href="science.html"', 'href="/science"'),
                  ('href="technology.html"', 'href="/technology"'), ('href="team.html"', 'href="/team"'),
                  ('href="ark-patil.html"', 'href="/team/ark-patil"'), ('href="suyash-pingale.html"', 'href="/team/suyash-pingale"')]:

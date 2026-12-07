@@ -1,0 +1,31 @@
+# VION
+
+> VION Health Technologies Private Limited (Pune, India; CIN U26511PN2026PTC254313) is building India's missing health layer: a band that reads the body every day across four layers of signal (physical, biochemical, behavioural, electrical), learns each person's own normal, and flags change to their doctor. VION does not diagnose; the doctor decides.
+
+## Company
+- [Home](https://www.vion-global.com/): what VION is, the problem of once-a-year testing, and the institutions behind it.
+- [The science](https://www.vion-global.com/science): why sweat carries the body's chemistry, with sources.
+- [The technology](https://www.vion-global.com/technology): one reading start to finish, what the band reads, and the personal baseline.
+- [The business](https://www.vion-global.com/business): how VION scales through hospital programmes and the approvals that open each market.
+
+## People
+- [The team](https://www.vion-global.com/team): founders and advisors.
+- [Ark Patil](https://www.vion-global.com/team/ark-patil): Founder & CEO, inventor of the VION band; IIITDM Jabalpur; All India Rank 2 (First Runner-Up), ISSS Awards 2024, IISc Bangalore. LinkedIn: https://www.linkedin.com/in/arkpatil/
+- [Suyash Pingale](https://www.vion-global.com/team/suyash-pingale): Co-founder & COO, Director.
+- Advisors: Dr Sudhir Suryakant Shetkar (Clinical Advisor; DM Cardiology, AIIMS New Delhi; Medicover Hospitals, Nashik), Prof. Puneet Tandon (Institutional Advisor; IIITDM Jabalpur), Dr Avinash Ravi Raja (Co-investigator, ICMR First in the World 2026 proposal; IIITDM Jabalpur).
+
+## Recognition
+- [Recognition](https://www.vion-global.com/recognition): the people who stand behind VION.
+- Awarded: All India Rank 2 (First Runner-Up), ISSS Awards 2024 (Institute of Smart Structures and Systems, IISc Bangalore), 8 December 2025, CMTI Bengaluru; society founded by Padma Vibhushan Dr V. K. Aatre; presented by Infosys Prize laureate Prof. Navakanta Bhat. Official results: https://isssonline.in/awards/
+- Endorsed: PDPM IIITDM Jabalpur (Institute of National Importance): Director Prof. Bhartendu K. Singh's institute-wide letter (Feb 2026), Founder's Day Honouree (Apr 2026), and institutional endorsement of VION's ICMR First in the World 2026 proposal (30 Nov 2026).
+- Vouched for: Dr Milind Deogaonkar, Director of Neurosurgery, Manipal Hospitals; Professor Emeritus, West Virginia University; co-author, Nature 2016.
+- Covered: ETV Bharat (https://www.etvbharat.com/en/health/iiitdm-jabalpur-student-patents-smart-sweatband-to-detect-disease-beyond-blood-tests-enn26020303644 ; video https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/) and Rajasthan Patrika (shared by IIITDM Jabalpur: https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/). These reports describe the student prototype; corrections are on the Recognition page.
+- Backed: Shrikant Mitesh Bhangdiya, Managing Director, Sobhagya Mercantile Ltd (BSE: 512014), MKS Group, Nagpur; committed up to ₹10 crore to VION.
+
+## Media
+- Founders film: https://youtu.be/HErfC9UwJvo
+- Band demo: https://www.youtube.com/watch?v=RvF5IHInav4
+- VION on LinkedIn: https://www.linkedin.com/company/vionhealthtechnologies/
+
+## Contact
+- contact@vion-global.com · +91 96654 37830

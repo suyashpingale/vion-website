@@ -27,17 +27,26 @@ ark = {"@type": "Person", "@id": ARK + "#person", "name": "Ark Patil", "url": AR
        "jobTitle": "Founder & Chief Executive Officer", "email": "ark@vion-global.com",
        "description": "Founder and Chief Executive Officer of VION Health Technologies and inventor of the VION band.",
        "worksFor": S.ORG, "alumniOf": {"@type": "CollegeOrUniversity", "name": "IIITDM Jabalpur", "url": "https://www.iiitdmj.ac.in/"},
-       "award": ["All India Rank 2, ISSS National Innovation Awards", "International Second Prize, Together 7.0",
+       "award": ["All India Rank 2 (First Runner-Up), ISSS Awards 2024, IISc Bangalore", "Institute-wide letter of recognition, Director, IIITDM Jabalpur", "International Second Prize, Together 7.0",
                  "International Distinction Award, Hult Prize Global Entrepreneurship Bootcamp", "Founder’s Day Honouree, IIITDM Jabalpur"],
        "memberOf": [{"@type": "Organization", "name": "TiE Global"}, {"@type": "Organization", "name": "Institute of Smart Structures and Systems"}],
        "knowsAbout": ["sweat sensing", "wearable health monitoring", "medical devices", "smart manufacturing"],
-       "sameAs": ["https://www.linkedin.com/in/arkpatil/"]}
+       "sameAs": ["https://www.linkedin.com/in/arkpatil/"],
+       "subjectOf": [{"@type": "NewsArticle", "headline": "IIITDM Jabalpur Student Patents Smart Sweatband To Detect Disease: Beyond Blood Tests",
+                      "url": "https://www.etvbharat.com/en/health/iiitdm-jabalpur-student-patents-smart-sweatband-to-detect-disease-beyond-blood-tests-enn26020303644",
+                      "publisher": {"@type": "Organization", "name": "ETV Bharat"}},
+                     {"@type": "VideoObject", "name": "ETV Bharat video report", "contentUrl": "https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/",
+                      "thumbnailUrl": SITE + "assets/recognition/etv-video.webp", "uploadDate": "2026-02-03"},
+                     {"@type": "WebPage", "name": "ISSS Awards 2024 results", "url": "https://isssonline.in/awards/"},
+                     {"@type": "WebPage", "name": "VION Recognition", "url": SITE + "recognition"}]}
 suy = {"@type": "Person", "@id": SUY + "#person", "name": "Suyash Pingale", "url": SUY, "image": SITE + "assets/team/suyash-pingale.jpg",
        "jobTitle": "Co-founder & Chief Operating Officer", "email": "suyash@vion-global.com",
        "description": "Co-founder, Chief Operating Officer and Director of VION Health Technologies.",
        "worksFor": S.ORG, "alumniOf": {"@type": "CollegeOrUniversity", "name": "IIITDM Jabalpur", "url": "https://www.iiitdmj.ac.in/"},
        "award": ["National selection, The Next Big Thing by Razorpay", "Selected for publication, World Brand Design Society"],
-       "knowsAbout": ["design", "operations", "brand strategy", "wearable health monitoring"]}
+       "knowsAbout": ["design", "operations", "brand strategy", "wearable health monitoring"],
+       "subjectOf": [{"@type": "VideoObject", "name": "VION founders film", "contentUrl": "https://youtu.be/HErfC9UwJvo", "embedUrl": "https://www.youtube-nocookie.com/embed/HErfC9UwJvo", "thumbnailUrl": "https://i.ytimg.com/vi/HErfC9UwJvo/hqdefault.jpg"},
+                     {"@type": "WebPage", "name": "VION Recognition", "url": SITE + "recognition"}]}
 
 # ---------- Technology
 s = (root / 'preview' / 'technology.src.html').read_text()
@@ -80,3 +89,54 @@ for slug, person, T, D in [
            "isPartOf": {"@type": "WebSite", "name": "VION", "url": SITE}, "mainEntity": dict(person, **{"@context": "https://schema.org"})},
           S.crumbs([("VION", SITE), ("The Team", TEAM), (person["name"], url)])]
     write('team/' + slug, finish(s, S.head(T, D, url, person["image"], person["name"] + ', VION.', ld, 'profile')))
+
+# ---------- Business
+BIZ = SITE + 'business'
+s = (root / 'preview' / 'business.src.html').read_text(); s = S.links(s, 'business')
+T = 'VION | The Business: How VION Scales'
+D = ('How VION scales: one band read every day, hospital programmes of 500 members, 4,650 NABH-accredited hospitals in India, '
+     'each market opened by its approval, and a model that is hard to copy.')
+ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": T, "url": BIZ, "description": D, "inLanguage": "en-IN",
+       "isPartOf": {"@type": "WebSite", "name": "VION", "url": SITE}, "publisher": S.ORG, "about": S.ORG},
+      S.crumbs([("VION", SITE), ("The Business", BIZ)])]
+write('business', finish(s, S.head(T, D, BIZ, SITE + 'og.png', 'VION: how it scales.', ld)))
+
+# ---------- Recognition
+REC = SITE + 'recognition'
+rec_assets = {'RCAATRE': 'aatre', 'RCDIRECTOR': 'director', 'RCDEOGAONKAR': 'deogaonkar', 'RCSHETKAR': 'shetkar', 'RCTANDON': 'tandon',
+              'RCBHANGDIYA': 'bhangdiya', 'RCISSSSTAGE': 'isss-stage', 'RCISSSTALK': 'isss-talk', 'RCISSSCERT': 'isss-certificate',
+              'RCISSSMOMENT': 'isss-moment', 'RCENDORSE': 'iiitdm-endorsement', 'RCIIITDMPOST': 'iiitdm-post', 'RCETVVIDEO': 'etv-video',
+              'RCETVARTICLE': 'etv-article', 'RCETVLOGO': 'etv-logo'}
+s = (root / 'preview' / 'recognition.src.html').read_text()
+for k in sorted(rec_assets, key=len, reverse=True):
+    s = s.replace(k, '/assets/recognition/' + rec_assets[k] + '.webp')
+s = S.links(s, 'recognition')
+T = 'VION | Recognition: Awarded, Endorsed and Backed'
+D = ('The people who stand behind VION: All India Rank 2 at the ISSS Awards (IISc Bangalore), presented in the presence of Padma Vibhushan '
+     'Dr V. K. Aatre; endorsed by PDPM IIITDM Jabalpur; vouched for by Dr Milind Deogaonkar; guided by Dr Sudhir Shetkar; covered by ETV Bharat '
+     'and Rajasthan Patrika; backed by Shrikant Mitesh Bhangdiya.')
+P = lambda name, title, same, desc=None: {k: v for k, v in {"@type": "Person", "name": name, "jobTitle": title, "sameAs": same, "description": desc}.items() if v}
+mentions = [
+    P("Dr V. K. Aatre", "Former Director General, DRDO; Founder President, ISSS", ["https://en.wikipedia.org/wiki/V._K._Aatre"], "Padma Vibhushan"),
+    P("Prof. Navakanta Bhat", "Professor, Indian Institute of Science", ["https://www.infosysprize.org/laureates/2018/navakanta-bhat.html"], "Infosys Prize laureate, 2018"),
+    P("Prof. Bhartendu K. Singh", "Director, PDPM IIITDM Jabalpur", ["https://www.iiitdmj.ac.in/"]),
+    P("Dr Milind Deogaonkar", "Director, Neurosurgery, Manipal Hospitals", ["https://www.manipalhospitals.com/mukundapur/doctors/dr-milind-deogaonkar-neurosurgeon/"]),
+    P("Dr Sudhir Suryakant Shetkar", "Clinical Advisor, VION", ["https://www.medicoverhospitals.in/doctors/dr-sudhir-suryakant-shetkar", "https://esc365.escardio.org/person/262806"]),
+    P("Prof. Puneet Tandon", "Institutional Advisor, VION", ["http://faculty.iiitdmj.ac.in/faculty/ptandon", "https://www.linkedin.com/in/puneettandon01/"]),
+    P("Shrikant Mitesh Bhangdiya", "Managing Director, Sobhagya Mercantile Ltd", ["https://www.sobhagyaltd.com/about-us.php", "https://themksgroup.com/about-us.php"], "Investor in VION"),
+]
+news = [
+    {"@type": "NewsArticle", "headline": "IIITDM Jabalpur Student Patents Smart Sweatband To Detect Disease: Beyond Blood Tests",
+     "url": "https://www.etvbharat.com/en/health/iiitdm-jabalpur-student-patents-smart-sweatband-to-detect-disease-beyond-blood-tests-enn26020303644",
+     "datePublished": "2026-02-03", "publisher": {"@type": "Organization", "name": "ETV Bharat"}},
+    {"@type": "VideoObject", "name": "Jabalpur के Engineer ने बनाया शानदार बैंड", "description": "ETV Bharat video report with Ark Patil.",
+     "contentUrl": "https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/", "uploadDate": "2026-02-03",
+     "thumbnailUrl": SITE + "assets/recognition/etv-video.webp", "publisher": {"@type": "Organization", "name": "ETV Bharat"}},
+    {"@type": "VideoObject", "name": "VION founders film", "description": "Ark Patil and Suyash Pingale on why they are building VION.",
+     "embedUrl": "https://www.youtube-nocookie.com/embed/HErfC9UwJvo", "contentUrl": "https://youtu.be/HErfC9UwJvo",
+     "thumbnailUrl": "https://i.ytimg.com/vi/HErfC9UwJvo/hqdefault.jpg"}]
+ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": T, "url": REC, "description": D, "inLanguage": "en-IN",
+       "isPartOf": {"@type": "WebSite", "name": "VION", "url": SITE}, "publisher": S.ORG,
+       "about": [S.ORG, {"@id": ARK + "#person"}, {"@id": SUY + "#person"}], "mentions": mentions, "hasPart": news},
+      S.crumbs([("VION", SITE), ("Recognition", REC)])]
+write('recognition', finish(s, S.head(T, D, REC, SITE + 'assets/recognition/isss-stage.webp', 'Ark Patil receiving the ISSS award, CMTI Bengaluru.', ld)))

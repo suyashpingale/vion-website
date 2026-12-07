@@ -30,6 +30,14 @@ org = {
               "addressLocality": "Pune", "addressRegion": "Maharashtra", "postalCode": "411004", "addressCountry": "IN"},
   "contactPoint": [{"@type": "ContactPoint", "contactType": "enquiries", "email": "contact@vion-global.com",
                     "telephone": "+91-96654-37830", "areaServed": "IN"}],
+  "sameAs": ["https://www.linkedin.com/company/vionhealthtechnologies/"],
+  "award": ["All India Rank 2 (First Runner-Up), ISSS Awards 2024, IISc Bangalore"],
+  "funder": {"@type": "Person", "name": "Shrikant Mitesh Bhangdiya", "jobTitle": "Managing Director, Sobhagya Mercantile Ltd"},
+  "subjectOf": [{"@type": "NewsArticle", "headline": "IIITDM Jabalpur Student Patents Smart Sweatband To Detect Disease: Beyond Blood Tests",
+                 "url": "https://www.etvbharat.com/en/health/iiitdm-jabalpur-student-patents-smart-sweatband-to-detect-disease-beyond-blood-tests-enn26020303644",
+                 "publisher": {"@type": "Organization", "name": "ETV Bharat"}},
+                {"@type": "WebPage", "name": "VION Recognition", "url": URL + "recognition"},
+                {"@type": "WebPage", "name": "VION Business", "url": URL + "business"}],
   "knowsAbout": ["sweat sensing", "wearable health monitoring", "personal biological baseline", "non-communicable disease", "preventive health"]
 }
 site = {"@context": "https://schema.org", "@type": "WebSite", "name": "VION", "alternateName": "VION Health Technologies", "url": URL}
