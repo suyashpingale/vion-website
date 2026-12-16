@@ -142,7 +142,7 @@ body.dk{background:var(--black);color:var(--paper)}
 .rc-p h2{margin:0;font:800 clamp(15px,1.05vw,20px)/1.2 var(--sans);letter-spacing:-.01em;color:#fff}
 .rc-t{margin:6px 0 0;font:400 clamp(12px,.78vw,14px)/1.45 var(--sans);color:#bfb3b1}
 .rc-w{align-self:start;padding-top:12px;font:500 clamp(12.5px,.82vw,15px)/1.45 var(--sans);color:#F3F3F1;border-top:1px solid rgba(243,243,241,.14);margin-top:12px}
-.rc-press{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(26px,3.4vw,64px);margin-top:clamp(34px,5vh,60px);padding-top:clamp(18px,2.6vh,28px);border-top:1px solid rgba(243,243,241,.14)}
+.rc-press{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(20px,2.1vw,44px);margin-top:clamp(34px,5vh,60px);padding-top:clamp(18px,2.6vh,28px);border-top:1px solid rgba(243,243,241,.14)}
 .rc-press small{font:500 11.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#a38f8d}
 .rc-press a{display:flex;align-items:baseline;gap:10px;color:#fff;text-decoration:none;opacity:.85;transition:opacity .25s}
 .rc-press a:hover{opacity:1}
@@ -242,6 +242,18 @@ body.dk{background:var(--black);color:var(--paper)}
 @media (max-width:900px){.cv-g{grid-template-columns:1fr}.cv-paper{transform:none}}
 @media (prefers-reduced-motion:reduce){.cv-play{animation:none}}
 .cv-brand{display:flex;align-items:center;gap:10px}.cv-paper .cv-brand img{width:clamp(30px,2.4vw,40px);height:auto;filter:none;mix-blend-mode:normal;border-radius:3px}
+.cv-jg{margin-bottom:clamp(44px,6vh,80px);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.cv-paper .cv-brand img.cv-wm{width:clamp(110px,9vw,150px);border-radius:0}
+.cv-dj .cv-brand img{width:clamp(40px,3.2vw,52px);border-radius:0}
+.cv-dj .cv-brand b{font-weight:800}
+.cv-by{display:block;margin:-4px 0 14px;font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6b6460}
+.cv-ph{display:block;overflow:hidden}.cv-paper .cv-ph img{filter:grayscale(.15) contrast(1.02);mix-blend-mode:normal}
+.cv-gl{display:block;padding:14px 0 4px;border-top:1px solid rgba(0,0,0,.12);font:italic 400 clamp(14px,1.05vw,17px)/1.5 Georgia,'Times New Roman',serif;color:#3b3532}
+.cv-dj{transform:rotate(.5deg)}
+.cv-facts{grid-template-columns:1fr 1fr;margin-top:clamp(26px,4vh,44px)}
+.cv-facts div:nth-child(3){padding-left:0;border-left:0}
+.cv-facts div:nth-child(n+3){border-top:1px solid rgba(243,243,241,.12)}
+@media (max-width:900px){.cv-jg{grid-template-columns:1fr}.cv-dj{transform:none}}
 
 .bk{position:relative;overflow-x:clip;background:#0c0202;border-top:1px solid rgba(243,243,241,.08);color:#F3F3F1;padding:clamp(64px,10vh,128px) 0 clamp(56px,9vh,110px)}
 .bk::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 75% 10%,rgba(139,30,36,.38),rgba(139,30,36,0) 70%),radial-gradient(40% 40% at 10% 90%,rgba(110,15,18,.25),rgba(110,15,18,0) 70%);pointer-events:none}
@@ -333,9 +345,10 @@ body.dk{background:var(--black);color:var(--paper)}
     </ol>
     <div class="rc-press">
       <small>As covered by</small>
+      <a href="https://www.jagran.com/madhya-pradesh/jabalpur-jabalpur-student-invents-smart-sweat-band-for-health-monitoring-40463002.html" target="_blank" rel="noopener"><span class="rc-hi">जागरण</span><i>Dainik Jagran</i></a>
+      <a href="https://www.naidunia.com/madhya-pradesh/jabalpur-early-signs-of-disease-to-be-detected-through-sweat-analysis-8482223" target="_blank" rel="noopener"><span class="rc-hi">नईदुनिया</span><i>Nai Dunia</i></a>
       <a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener"><span class="rc-hi">राजस्थान पत्रिका</span><i>Rajasthan Patrika</i></a>
       <a href="https://www.etvbharat.com/en/health/iiitdm-jabalpur-student-patents-smart-sweatband-to-detect-disease-beyond-blood-tests-enn26020303644" target="_blank" rel="noopener"><span>ETV Bharat</span><i>National</i></a>
-      <a class="rc-vid" href="https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/" target="_blank" rel="noopener" aria-label="Watch the ETV Bharat video report"><b aria-hidden="true">&#9654;</b><i>Watch the report</i></a>
       <a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener"><span>IIITDM Jabalpur</span><i>Official</i></a>
     </div>
   </div>
@@ -419,8 +432,38 @@ body.dk{background:var(--black);color:var(--paper)}
   <div class="wrap">
     <div class="aw-hd">
       <p class="aw-k"><span>03</span> Covered</p>
-      <h2 id="cvh"><b>National news carried it.</b> On screen and in print.</h2>
-      <p class="aw-l">ETV Bharat reported the work on video and online, and Rajasthan Patrika carried it in print. Each report describes the student prototype that became VION, and each sits here with its correction beside it.</p>
+      <h2 id="cvh"><b>National news carried it.</b> Online, on screen and in print.</h2>
+      <p class="aw-l">Nai Dunia reported the work from Jabalpur and Dainik Jagran carried it on its national site, both of the Jagran group, which publishes Dainik Jagran, India’s most-read daily. ETV Bharat reported it on video and online, and Rajasthan Patrika carried it in print. Each report describes the student prototype that became VION, and each sits here with its correction beside it.</p>
+    </div>
+    <div class="cv-g cv-jg">
+      <figure class="cv-art aw-r">
+        <a class="cv-paper cv-nd" href="https://www.naidunia.com/madhya-pradesh/jabalpur-early-signs-of-disease-to-be-detected-through-sweat-analysis-8482223" target="_blank" rel="noopener" aria-label="Read the Nai Dunia article">
+          <span class="cv-mast"><span class="cv-brand"><img class="cv-wm" src="RCNDLOGO" alt="Nai Dunia" width="640" height="129"></span><i>Jabalpur · 9 December 2026</i></span>
+          <span class="cv-head" lang="hi">पसीने की जांच से मिलेगी बीमारी की आहट, नैनो तकनीक और सेंसर से लैस स्मार्ट स्वेट बैंड को मिला पेटेंट</span>
+          <span class="cv-by">By Deepti Muley · Nai Dunia, Jabalpur</span>
+          <span class="cv-ph"><img src="RCJGPHOTO" alt="Ark Patil holding the ISSS award certificate, with the band shown inset, as published with the story" width="1123" height="630"></span>
+        </a>
+        <figcaption><b>“Sweat test to give early warning of illness”</b><span>Nai Dunia · naidunia.com · read online ↗</span></figcaption>
+        <p class="ed-fix">Corrections: the band was built by Ark Patil (named “Mayur Patil”) and his team under Dr Avinash Ravi Raja (“Dr Ravirajan”). It is the Arm Ailment Band, not the “R Alignment Band”. The patent application was published, not granted, and belongs to IIITDM Jabalpur. No clinical testing has been done yet.</p>
+      </figure>
+      <div class="cv-col">
+      <figure class="cv-art aw-r" style="--d:.12s">
+        <a class="cv-paper cv-dj" href="https://www.jagran.com/madhya-pradesh/jabalpur-jabalpur-student-invents-smart-sweat-band-for-health-monitoring-40463002.html" target="_blank" rel="noopener" aria-label="Read the Dainik Jagran article">
+          <span class="cv-mast"><span class="cv-brand"><img src="RCJGLOGO" alt="Dainik Jagran logo" width="240" height="128"><b lang="hi">जागरण</b></span><i>jagran.com · 9 December 2026</i></span>
+          <span class="cv-head" lang="hi">न ब्लड सैंपल, न बार-बार जांच! जबलपुर के छात्र ने बनाया पसीने से सेहत का हाल बताने वाला स्मार्ट बैंड</span>
+          <span class="cv-by">Digital Desk, Jabalpur · Madhya Pradesh news</span>
+          <span class="cv-gl">“No blood sample, no repeated tests: a Jabalpur student builds a smart band that reads health from sweat.”</span>
+        </a>
+        <figcaption><b>The national carry</b><span>Dainik Jagran · jagran.com · read online ↗</span></figcaption>
+        <p class="ed-fix">Corrections: this carries the Nai Dunia report, so the same corrections apply. VION does not diagnose disease; it learns each person’s own normal and flags change to their doctor.</p>
+      </figure>
+      <dl class="aw-facts cv-facts aw-r" style="--d:.2s">
+        <div><dt>Reported by</dt><dd>Deepti Muley <small>Nai Dunia, Jabalpur · edited by Dheeraj Kumar Bajpai</small></dd></div>
+        <div><dt>Published</dt><dd>9 December 2026 <small>naidunia.com and jagran.com, Madhya Pradesh news</small></dd></div>
+        <div><dt>Nai Dunia</dt><dd>Founded 1947, Indore <small>Editions across Madhya Pradesh and Chhattisgarh</small></dd></div>
+        <div><dt>Jagran group</dt><dd>Jagran Prakashan Ltd <small>Publisher of Dainik Jagran, India’s most-read daily (Indian Readership Survey)</small></dd></div>
+      </dl>
+      </div>
     </div>
     <div class="cv-g">
       <figure class="cv-vid aw-r">
@@ -501,7 +544,7 @@ body.dk{background:var(--black);color:var(--paper)}
       </div>
       <div>
         <h4>IN THE PRESS</h4>
-        <ul class="one"><li><a href="https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/" target="_blank" rel="noopener">ETV Bharat &#8599;</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener">Rajasthan Patrika &#8599;</a></li><li><a href="https://www.youtube.com/watch?v=RvF5IHInav4" target="_blank" rel="noopener">Watch the demo &#8599;</a></li></ul>
+        <ul class="one"><li><a href="https://www.jagran.com/madhya-pradesh/jabalpur-jabalpur-student-invents-smart-sweat-band-for-health-monitoring-40463002.html" target="_blank" rel="noopener">Dainik Jagran &#8599;</a></li><li><a href="https://www.naidunia.com/madhya-pradesh/jabalpur-early-signs-of-disease-to-be-detected-through-sweat-analysis-8482223" target="_blank" rel="noopener">Nai Dunia &#8599;</a></li><li><a href="https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/" target="_blank" rel="noopener">ETV Bharat &#8599;</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7425470971656138752/" target="_blank" rel="noopener">Rajasthan Patrika &#8599;</a></li><li><a href="https://www.youtube.com/watch?v=RvF5IHInav4" target="_blank" rel="noopener">Watch the demo &#8599;</a></li></ul>
       </div>
       <div>
         <h4>COMPANY</h4>

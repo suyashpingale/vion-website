@@ -32,7 +32,9 @@ ark = {"@type": "Person", "@id": ARK + "#person", "name": "Ark Patil", "url": AR
        "memberOf": [{"@type": "Organization", "name": "TiE Global"}, {"@type": "Organization", "name": "Institute of Smart Structures and Systems"}],
        "knowsAbout": ["sweat sensing", "wearable health monitoring", "medical devices", "smart manufacturing"],
        "sameAs": ["https://www.linkedin.com/in/arkpatil/"],
-       "subjectOf": [{"@type": "NewsArticle", "headline": "IIITDM Jabalpur Student Patents Smart Sweatband To Detect Disease: Beyond Blood Tests",
+       "subjectOf": [{"@type": "NewsArticle", "headline": "पसीने की जांच से मिलेगी बीमारी की आहट, नैनो तकनीक और सेंसर से लैस स्मार्ट स्वेट बैंड को मिला पेटेंट", "inLanguage": "hi", "url": "https://www.naidunia.com/madhya-pradesh/jabalpur-early-signs-of-disease-to-be-detected-through-sweat-analysis-8482223", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Deepti Muley"}, "publisher": {"@type": "Organization", "name": "Nai Dunia"}},
+                     {"@type": "NewsArticle", "headline": "न ब्लड सैंपल, न बार-बार जांच! जबलपुर के छात्र ने बनाया पसीने से सेहत का हाल बताने वाला स्मार्ट बैंड", "inLanguage": "hi", "url": "https://www.jagran.com/madhya-pradesh/jabalpur-jabalpur-student-invents-smart-sweat-band-for-health-monitoring-40463002.html", "datePublished": "2026-12-09", "publisher": {"@type": "Organization", "name": "Dainik Jagran"}},
+                     {"@type": "NewsArticle", "headline": "IIITDM Jabalpur Student Patents Smart Sweatband To Detect Disease: Beyond Blood Tests",
                       "url": "https://www.etvbharat.com/en/health/iiitdm-jabalpur-student-patents-smart-sweatband-to-detect-disease-beyond-blood-tests-enn26020303644",
                       "publisher": {"@type": "Organization", "name": "ETV Bharat"}},
                      {"@type": "VideoObject", "name": "ETV Bharat video report", "contentUrl": "https://www.facebook.com/ETVBharatMadhyaPradesh/videos/1237401924514861/",
@@ -106,15 +108,15 @@ REC = SITE + 'recognition'
 rec_assets = {'RCAATRE': 'aatre', 'RCDIRECTOR': 'director', 'RCDEOGAONKAR': 'deogaonkar', 'RCSHETKAR': 'shetkar', 'RCTANDON': 'tandon',
               'RCBHANGDIYA': 'bhangdiya', 'RCISSSSTAGE': 'isss-stage', 'RCISSSTALK': 'isss-talk', 'RCISSSCERT': 'isss-certificate',
               'RCISSSMOMENT': 'isss-moment', 'RCENDORSE': 'iiitdm-endorsement', 'RCIIITDMPOST': 'iiitdm-post', 'RCETVVIDEO': 'etv-video',
-              'RCETVARTICLE': 'etv-article', 'RCETVLOGO': 'etv-logo'}
+              'RCETVARTICLE': 'etv-article', 'RCETVLOGO': 'etv-logo', 'RCNDLOGO': 'naidunia-logo', 'RCJGLOGO': 'jagran-logo', 'RCJGPHOTO': 'jagran-photo'}
 s = (root / 'preview' / 'recognition.src.html').read_text()
 for k in sorted(rec_assets, key=len, reverse=True):
     s = s.replace(k, '/assets/recognition/' + rec_assets[k] + '.webp')
 s = S.links(s, 'recognition')
 T = 'VION | Recognition: Awarded, Endorsed and Backed'
 D = ('The people who stand behind VION: All India Rank 2 at the ISSS Awards (IISc Bangalore), presented in the presence of Padma Vibhushan '
-     'Dr V. K. Aatre; endorsed by PDPM IIITDM Jabalpur; vouched for by Dr Milind Deogaonkar; guided by Dr Sudhir Shetkar; covered by ETV Bharat '
-     'and Rajasthan Patrika; backed by Shrikant Mitesh Bhangdiya.')
+     'Dr V. K. Aatre; endorsed by PDPM IIITDM Jabalpur; vouched for by Dr Milind Deogaonkar; guided by Dr Sudhir Shetkar; covered by Nai Dunia, Dainik Jagran, '
+     'ETV Bharat and Rajasthan Patrika; backed by Shrikant Mitesh Bhangdiya.')
 P = lambda name, title, same, desc=None: {k: v for k, v in {"@type": "Person", "name": name, "jobTitle": title, "sameAs": same, "description": desc}.items() if v}
 mentions = [
     P("Dr V. K. Aatre", "Former Director General, DRDO; Founder President, ISSS", ["https://en.wikipedia.org/wiki/V._K._Aatre"], "Padma Vibhushan"),
@@ -126,6 +128,8 @@ mentions = [
     P("Shrikant Mitesh Bhangdiya", "Managing Director, Sobhagya Mercantile Ltd", ["https://www.sobhagyaltd.com/about-us.php", "https://themksgroup.com/about-us.php"], "Investor in VION"),
 ]
 news = [
+    {"@type": "NewsArticle", "headline": "पसीने की जांच से मिलेगी बीमारी की आहट, नैनो तकनीक और सेंसर से लैस स्मार्ट स्वेट बैंड को मिला पेटेंट", "inLanguage": "hi", "url": "https://www.naidunia.com/madhya-pradesh/jabalpur-early-signs-of-disease-to-be-detected-through-sweat-analysis-8482223", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Deepti Muley"}, "publisher": {"@type": "Organization", "name": "Nai Dunia"}},
+    {"@type": "NewsArticle", "headline": "न ब्लड सैंपल, न बार-बार जांच! जबलपुर के छात्र ने बनाया पसीने से सेहत का हाल बताने वाला स्मार्ट बैंड", "inLanguage": "hi", "url": "https://www.jagran.com/madhya-pradesh/jabalpur-jabalpur-student-invents-smart-sweat-band-for-health-monitoring-40463002.html", "datePublished": "2026-12-09", "publisher": {"@type": "Organization", "name": "Dainik Jagran"}},
     {"@type": "NewsArticle", "headline": "IIITDM Jabalpur Student Patents Smart Sweatband To Detect Disease: Beyond Blood Tests",
      "url": "https://www.etvbharat.com/en/health/iiitdm-jabalpur-student-patents-smart-sweatband-to-detect-disease-beyond-blood-tests-enn26020303644",
      "datePublished": "2026-02-03", "publisher": {"@type": "Organization", "name": "ETV Bharat"}},
